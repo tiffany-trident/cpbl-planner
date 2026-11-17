@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 球季回顧視覺稿</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'jf-openhuninn';
+  src: url('https://cdn.jsdelivr.net/gh/marsnow/open-huninn-font@1.1/font/jf-openhuninn.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/marsnow/open-huninn-font@1.1/font/jf-openhuninn.woff') format('woff');
+  font-display: swap;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background: #F4EFE6; color: #4A3728; padding: 24px 0 60px; }
+.jf { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-weight: 500; }
+
+/* ═════ 說明區（視覺稿外框，不上 production）═════ */
+.doc { max-width: 1232px; margin: 0 auto; padding: 0 16px; }
+.doc h1 { font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 24px; color: #3D3122; letter-spacing: 1px; }
+.doc > p { font-size: 13px; color: #6B5F50; line-height: 1.75; margin-top: 6px; }
+.doc h2 { font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 18px; color: #3D3122; margin: 34px 0 6px; letter-spacing: 1px; }
+.doc h2 small { font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: #9B8E7E; font-weight: 400; margin-left: 8px; letter-spacing: 0; }
+.scenario { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+.scenario button { border: 1px solid #E8DCC8; background: #FFF; padding: 7px 14px; border-radius: 12px; font: inherit; font-size: 13px; color: #7A6E5E; cursor: pointer; }
+.scenario button.active { background: #FDF0E8; border-color: #E8B9A5; color: #C2573A; font-weight: 600; }
+.scenario button small { display: block; font-size: 10.5px; font-weight: 400; color: #9B8E7E; }
+.scen-note { font-size: 12px; color: #6B5F50; background: #FFF; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; line-height: 1.7; }
+.scen-note .real { color: #3E7D54; font-weight: 600; }
+.scen-note .sim { color: #8A5CC2; font-weight: 600; }
+.frames { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.frame-cap { font-size: 11px; color: #9B8E7E; margin-bottom: 4px; }
+.frame-desk { width: 100%; max-width: 1200px; background: #FDFCFA; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.frame-mobile { width: 375px; max-width: 100%; border: 8px solid #3D3122; border-radius: 28px; overflow: hidden; background: #FDFCFA; }
+.opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.opt { background: #FFF; border-radius: 12px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+.opt-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #FFF; background: #C2573A; border-radius: 8px; padding: 1px 9px; margin-bottom: 6px; }
+.opt-tag.b { background: #C79A2E; }
+.opt h3 { font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 15px; color: #3D3122; margin-bottom: 4px; }
+.opt p { font-size: 12px; color: #6B5F50; line-height: 1.7; margin-bottom: 10px; }
+.opt .mini { background: #FDFCFA; border: 1px solid #EEE6D8; border-radius: 10px; overflow: hidden; }
+
+/* ═════ production 節錄：nav / 我的 tabs ═════ */
+.nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px 40px; background: #FFF; border-bottom: 1px solid #EEECEA; gap: 16px; }
+.nav-title { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 2px; color: #4A3728; }
+.nav-links { display: flex; gap: 24px; justify-content: center; }
+.nav-links span { font-size: 14px; color: #9B8E7E; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+.nav-links span.active { color: #C2573A; font-weight: 600; border-bottom-color: #C2573A; }
+.nav-right { justify-self: end; font-size: 13px; color: #9B8E7E; }
+.my-view { max-width: 1200px; margin: 32px auto 40px; padding: 0 32px; }
+.my-tabs { display: flex; align-items: center; gap: 2px; border-bottom: 1px solid #E8DDBE; margin: 0 auto 24px; padding: 0 8px; overflow-x: auto; }
+.my-tab { background: transparent; border: none; padding: 12px 22px 10px; font-family: inherit; font-size: 14px; color: #9B8E7E; border-bottom: 3px solid transparent; white-space: nowrap; letter-spacing: 0.5px; }
+.my-tab.active { color: #C2573A; font-weight: 500; border-bottom-color: #C2573A; }
+.my-tab .new { display: inline-block; font-size: 9.5px; font-weight: 700; color: #FFF; background: #C2573A; border-radius: 6px; padding: 0 5px; margin-left: 4px; vertical-align: 2px; letter-spacing: .5px; }
+.m .nav { grid-template-columns: 1fr auto; padding: 12px 14px; }
+.m .nav-links { display: none; }
+.m .nav-title { font-size: 15px; letter-spacing: 1px; }
+.m .my-view { margin: 16px auto 28px; padding: 0 14px; }
+.m .my-tab { padding: 10px 12px 8px; font-size: 13px; }
+
+/* ═════ 回顧頁本體（新元件）═════ */
+.rc-cover { position: relative; background: #FFF9F0; border: 1px solid #F0DFB8; border-radius: 22px; padding: 30px 32px 26px; display: flex; align-items: center; gap: 24px; overflow: hidden; }
+.rc-cover::after { content: ''; position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; border-radius: 50%; background: var(--team-tint); opacity: .9; }
+.rc-cover-logo { position: relative; z-index: 1; width: 92px; height: 92px; border-radius: 50%; background: #FFF; border: 3px solid var(--team); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 0 rgba(61,49,34,.08); }
+.rc-cover-logo img { width: 62px; height: 62px; object-fit: contain; }
+.rc-cover-txt { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.rc-eyebrow { font-family: 'jf-openhuninn', sans-serif; font-size: 13px; letter-spacing: 2px; color: #B8A692; }
+.rc-title { font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 34px; color: #3D3122; letter-spacing: 2px; margin: 4px 0 8px; line-height: 1.2; }
+.rc-title b { color: #C2573A; font-weight: 500; font-family: 'Inter', sans-serif; font-weight: 800; }
+.rc-sub { font-size: 14px; color: #6B5F50; line-height: 1.7; }
+.rc-sub b { color: #C2573A; }
+.rc-cover-stamp { position: relative; z-index: 1; width: 96px; height: 96px; color: var(--team); opacity: .22; transform: rotate(-12deg); flex-shrink: 0; }
+
+.rc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+.rc-card { background: #FFF; border: 1px solid #F0E8DB; border-radius: 18px; padding: 20px 22px; box-shadow: 0 3px 0 rgba(212,196,171,.25); position: relative; }
+.rc-card.wide { grid-column: 1 / -1; }
+.rc-card.tint { background: var(--team-tint); border-color: var(--team-line); }
+.rc-card.gold { background: #FFF8E6; border-color: #F2DFA8; }
+.rc-k { display: flex; align-items: center; gap: 8px; font-family: 'jf-openhuninn', sans-serif; font-size: 15px; color: #6B5F50; letter-spacing: 1px; margin-bottom: 12px; }
+.rc-k svg, .rc-k img { width: 20px; height: 20px; color: #C2573A; }
+.rc-big { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 46px; line-height: 1; color: #3D3122; letter-spacing: -1px; }
+.rc-big small { font-size: 18px; font-weight: 700; color: #9B8E7E; letter-spacing: 0; margin-left: 4px; }
+.rc-line { font-size: 13.5px; color: #6B5F50; line-height: 1.75; margin-top: 10px; }
+.rc-line b { color: #C2573A; font-weight: 700; }
+
+/* 現場戰績 */
+.rc-wl { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.rc-wl-sub { font-size: 15px; color: #6B5F50; }
+.rc-wl-sub b { font-family: 'Inter', sans-serif; font-weight: 800; color: #3D3122; font-size: 18px; margin: 0 2px; }
+.rc-cmp { margin-top: 14px; display: grid; gap: 8px; }
+.rc-cmp-row { display: grid; grid-template-columns: 64px 1fr 44px; align-items: center; gap: 10px; font-size: 12px; color: #7A6E5E; }
+.rc-cmp-bar { height: 12px; border-radius: 6px; background: rgba(255,255,255,.7); overflow: hidden; }
+.rc-cmp-bar i { display: block; height: 100%; border-radius: 6px; background: #D9CCBC; }
+.rc-cmp-row.me .rc-cmp-bar i { background: var(--team); }
+.rc-cmp-row .v { font-family: 'Inter', sans-serif; font-weight: 700; color: #4A3728; text-align: right; }
+
+/* 球場巡禮 */
+.rc-venues { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.rc-venue { font-size: 12px; border-radius: 12px; padding: 3px 10px; background: #F5EFE4; color: #B8ADA0; border: 1px dashed #E0D6C4; }
+.rc-venue.on { background: #FDF0E8; color: #C2573A; border: 1px solid #EBC3B2; font-weight: 600; }
+.rc-venue.on em { font-style: normal; font-family: 'Inter', sans-serif; font-weight: 800; margin-left: 3px; }
+
+/* 每月足跡 */
+.rc-months { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end; height: 130px; margin-top: 8px; }
+.rc-mcol { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+.rc-mbar { width: 100%; max-width: 42px; border-radius: 8px 8px 4px 4px; background: #EADFCB; min-height: 4px; display: flex; justify-content: center; }
+.rc-mbar.top { background: #C2573A; }
+.rc-mbar span { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 800; color: #FFF; margin-top: 3px; }
+.rc-mbar.zero span { display: none; }
+.rc-mcol .lbl { font-size: 11px; color: #9B8E7E; }
+
+/* 最難忘的一場 */
+.rc-game { display: flex; align-items: center; gap: 14px; background: #FFF; border-radius: 14px; padding: 12px 14px; border: 1px solid #F0E8DB; }
+.rc-game-date { text-align: center; border-right: 1px dashed #E8DDBE; padding-right: 12px; min-width: 56px; }
+.rc-game-date .d { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 18px; color: #3D3122; }
+.rc-game-date .w { font-size: 11px; color: #9B8E7E; }
+.rc-game-vs { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: center; }
+.rc-game-vs img { width: 30px; height: 30px; object-fit: contain; }
+.rc-game-vs .sc { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 24px; color: #3D3122; }
+.rc-game-vs .sc .l { color: #B8ADA0; }
+.rc-game-meta { font-size: 11.5px; color: #9B8E7E; text-align: right; line-height: 1.6; }
+.rc-quote { margin-top: 12px; background: #FFFAF0; border-left: 3px solid #E0A080; border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 13.5px; color: #5A4A3A; line-height: 1.7; }
+.rc-stars { color: #E2A33B; letter-spacing: 1px; font-size: 13px; }
+.rc-stars .off { color: #E8DDCB; }
+.rc-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #8A6A10; background: #FBE9A8; border-radius: 8px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+
+/* 小統計 */
+.rc-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.rc-fact { background: #FFFAF0; border-radius: 14px; padding: 14px 12px; text-align: center; border: 1px solid #F3EADA; }
+.rc-fact .n { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 26px; color: #3D3122; line-height: 1.1; }
+.rc-fact .n small { font-size: 13px; color: #9B8E7E; font-weight: 700; margin-left: 2px; }
+.rc-fact .t { font-size: 12px; color: #7A6E5E; margin-top: 4px; }
+.rc-fact .s { font-size: 11px; color: #B8ADA0; margin-top: 2px; }
+
+/* 季後賽 */
+.rc-post { display: flex; align-items: center; gap: 18px; }
+.rc-post-trophy { width: 64px; height: 64px; flex-shrink: 0; }
+.rc-post-games { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.rc-pg { font-size: 12px; border-radius: 10px; padding: 3px 10px; background: #FFF; border: 1px solid #F2DFA8; color: #7A6E5E; }
+.rc-pg.w { color: #C2573A; font-weight: 700; }
+.rc-pg.me { box-shadow: 0 0 0 2px #C2573A inset; }
+
+/* 分享圖 */
+.rc-share { display: flex; gap: 24px; align-items: center; }
+.rc-share-txt { flex: 1; }
+.rc-share-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; border: none; background: #C2573A; color: #FFF; border-radius: 20px; padding: 10px 22px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.rc-share-btn svg { width: 16px; height: 16px; }
+.rc-share-note { font-size: 11.5px; color: #9B8E7E; margin-top: 8px; }
+.sc-card { width: 216px; height: 270px; flex-shrink: 0; border-radius: 16px; background: #FFF9F0; border: 1px solid #F0DFB8; position: relative; overflow: hidden; padding: 16px 16px 14px; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(61,49,34,.12); }
+.sc-card::before { content: ''; position: absolute; left: -30px; bottom: -50px; width: 160px; height: 160px; border-radius: 50%; background: var(--team-tint); }
+.sc-card > * { position: relative; }
+.sc-top { display: flex; align-items: center; gap: 8px; }
+.sc-top img { width: 30px; height: 30px; object-fit: contain; background: #FFF; border-radius: 50%; border: 2px solid var(--team); padding: 2px; }
+.sc-top .y { font-family: 'jf-openhuninn', sans-serif; font-size: 12px; color: #9B8E7E; letter-spacing: 1px; line-height: 1.3; }
+.sc-top .y b { display: block; color: #3D3122; font-weight: 500; font-size: 14px; }
+.sc-n { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 54px; color: #C2573A; line-height: 1; margin-top: 18px; letter-spacing: -2px; }
+.sc-n small { font-family: 'jf-openhuninn', sans-serif; font-size: 14px; color: #6B5F50; font-weight: 500; letter-spacing: 1px; margin-left: 4px; }
+.sc-rows { margin-top: 12px; display: grid; gap: 5px; }
+.sc-row { display: flex; justify-content: space-between; font-size: 11.5px; color: #6B5F50; border-bottom: 1px dashed #EADFCB; padding-bottom: 4px; }
+.sc-row b { font-family: 'Inter', sans-serif; color: #3D3122; }
+.sc-foot { margin-top: auto; font-family: 'jf-openhuninn', sans-serif; font-size: 10.5px; color: #B8A692; letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; }
+.sc-foot svg { width: 22px; height: 22px; color: var(--team); opacity: .5; }
+
+/* 空狀態 */
+.rc-empty { text-align: center; padding: 56px 20px 60px; background: #FFF9F0; border: 1px dashed #EBD9B5; border-radius: 22px; }
+.rc-empty svg { width: 64px; height: 64px; color: #D9C3A2; }
+.rc-empty h3 { font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 18px; color: #6B5F50; margin: 14px 0 8px; letter-spacing: 1px; }
+.rc-empty p { font-size: 13px; color: #9B8E7E; line-height: 1.8; }
+
+/* 手機框（class 版 RWD，視覺稿用；production 改成 @media max-width 640px） */
+.m .rc-cover { padding: 22px 18px 20px; gap: 14px; border-radius: 18px; }
+.m .rc-cover-logo { width: 64px; height: 64px; }
+.m .rc-cover-logo img { width: 42px; height: 42px; }
+.m .rc-title { font-size: 23px; letter-spacing: 1px; }
+.m .rc-sub { font-size: 12.5px; }
+.m .rc-cover-stamp { display: none; }
+.m .rc-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+.m .rc-card { padding: 16px 16px; border-radius: 16px; }
+.m .rc-big { font-size: 38px; }
+.m .rc-facts { grid-template-columns: repeat(2, 1fr); }
+.m .rc-months { height: 110px; gap: 5px; }
+.m .rc-game { flex-wrap: wrap; gap: 10px; }
+.m .rc-game-meta { width: 100%; text-align: left; border-top: 1px dashed #EEE6D8; padding-top: 6px; }
+.m .rc-share { flex-direction: column; align-items: stretch; }
+.m .sc-card { margin: 0 auto; }
+.m .rc-post-trophy { width: 48px; height: 48px; }
+
+/* 入口選項 mini */
+.mini-hero { padding: 22px 16px 18px; text-align: center; background: #FFF; }
+.mini-hero .e { font-family: 'jf-openhuninn', sans-serif; font-size: 11px; color: #B8A692; letter-spacing: 2px; }
+.mini-hero .h { font-family: 'jf-openhuninn', sans-serif; font-size: 28px; color: #3D3122; letter-spacing: 3px; margin: 4px 0 10px; }
+.mini-hero .info { display: inline-flex; gap: 8px; font-family: 'jf-openhuninn', sans-serif; background: #FFF9F0; border: 1px solid #F0DFB8; border-radius: 18px; padding: 6px 14px; font-size: 12px; color: #4A3728; }
+.mini-hero .info b { color: #C2573A; }
+.mini-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; background: #C2573A; color: #FFF; border-radius: 18px; padding: 7px 16px; font-size: 12.5px; font-weight: 600; box-shadow: 0 0 0 4px #FBE3D8; }
+.mini-cta svg { width: 14px; height: 14px; }
+.hl { box-shadow: 0 0 0 2px #C79A2E; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 正規定義：design/phase1-2-preview.html sprite（svgrepo 480624 棒球場俯瞰圖） -->
+    <symbol id="bb-checkin" viewBox="0 0 512 512">
+      <g fill="currentColor">
+        <polygon points="280.402,153.66 256.008,129.275 231.606,153.66 256.008,178.063"/>
+        <polygon points="238.754,436.426 256.008,453.656 273.254,436.426 273.254,417.37 238.754,417.37"/>
+        <polygon points="369.403,291.465 393.797,315.851 418.19,291.465 393.797,267.063"/>
+        <polygon points="118.203,267.063 93.809,291.465 118.203,315.851 142.597,291.465"/>
+        <path d="M372.088,245.361l-69.985-69.984c-11.796,11.796-28.096,19.097-46.095,19.097 c-18.015,0-34.315-7.301-46.111-19.097l-69.976,69.984c11.796,11.789,19.089,28.097,19.089,46.104 c0,17.999-7.293,34.299-19.089,46.104l69.976,69.976c11.796-11.796,28.096-19.089,46.111-19.089 c17.999,0,34.299,7.293,46.095,19.089l69.985-69.976c-11.804-11.804-19.097-28.104-19.097-46.104 C352.99,273.459,360.283,257.151,372.088,245.361z M277.052,296.458h-44.669v-12.565h44.669V296.458z"/>
+        <path d="M511.871,256.717c-1.779-67.973-30.084-129.334-74.881-174.099C390.688,36.291,326.674,7.625,256.008,7.633 C185.326,7.625,121.312,36.291,75.009,82.618C30.212,127.383,1.907,188.744,0.128,256.717L0,261.79l233.096,233.088 c6.291,6.306,14.649,9.513,22.912,9.488c8.238,0.025,16.604-3.182,22.903-9.488L512,261.79L511.871,256.717z M262.21,478.194 c-1.747,1.739-3.927,2.564-6.202,2.572c-2.292-0.008-4.472-0.834-6.219-2.581L23.978,252.382 c2.837-59.75,28.112-113.459,67.732-153.079c42.104-42.088,100.06-68.06,164.298-68.069c64.23,0.008,122.178,25.981,164.29,68.069 c39.612,39.62,64.896,93.329,67.716,153.088L262.21,478.194z"/>
+      </g>
+    </symbol>
+    <!-- Tabler（UI 輔助）：月曆、星、下載、使用者 -->
+    <symbol id="tb-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></g></symbol>
+    <symbol id="tb-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 17.75l-6.17 3.24 1.18-6.87-5-4.87 6.9-1 3.09-6.25 3.09 6.25 6.9 1-5 4.87 1.18 6.87z"/></symbol>
+    <symbol id="tb-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/></g></symbol>
+    <symbol id="tb-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></g></symbol>
+    <symbol id="tb-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2 2 2 0 0 1 2-2 2 2 0 0 1-2-2 2 2 0 0 1-2 2zm0-12a2 2 0 0 1 2 2 2 2 0 0 1 2-2 2 2 0 0 1-2-2 2 2 0 0 1-2 2zM9 18a6 6 0 0 1 6-6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1 6 6z"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="doc">
+  <h1>2026 球季回顧 · 視覺稿</h1>
+  <p>Phase 2-C「我的 2026 球季回顧」。把一整季的打卡變成一頁可以回味、可以截圖分享的故事。下面先看<b>入口放哪</b>（二選一），再看<b>回顧頁本體</b>（桌機 + 手機），最後是<b>分享圖</b>。</p>
+
+  <h2>① 入口放哪<small>二選一，或 A + B 都做</small></h2>
+  <div class="opt-grid">
+    <div class="opt">
+      <span class="opt-tag">A</span>
+      <h3>「我的」新增分頁「2026 回顧」</h3>
+      <p>休賽期排在第一個分頁並預設打開，開季後移到最後。不多佔首頁版面，但要先點進「我的」才看得到。</p>
+      <div class="mini">
+        <div class="my-tabs" style="margin:0;padding:0 6px">
+          <span class="my-tab active hl" style="padding:10px 12px 8px;font-size:13px">2026 回顧<span class="new">NEW</span></span>
+          <span class="my-tab" style="padding:10px 12px 8px;font-size:13px">統計</span>
+          <span class="my-tab" style="padding:10px 12px 8px;font-size:13px">徽章</span>
+          <span class="my-tab" style="padding:10px 12px 8px;font-size:13px">打卡紀錄</span>
+          <span class="my-tab" style="padding:10px 12px 8px;font-size:13px">收藏</span>
+        </div>
+      </div>
+    </div>
+    <div class="opt">
+      <span class="opt-tag b">B</span>
+      <h3>首頁 Hero 加一顆按鈕</h3>
+      <p>球季結束、而且你有打卡才出現，點下去直接開回顧頁（#recap=2026）。最顯眼，但首頁多一個元素；沒打卡的人看不到。</p>
+      <div class="mini">
+        <div class="mini-hero">
+          <div class="e">中華職棒季後賽 · 2026</div>
+          <div class="h">進場倒數</div>
+          <div class="info">總冠軍 <b>味全龍</b> · 2026 球季已結束</div><br>
+          <span class="mini-cta hl"><svg><use href="#tb-sparkles"/></svg>看我的 2026 回顧</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>② 回顧頁本體<small>切換情境看資料多寡時的樣子</small></h2>
+  <div class="scenario" id="scen">
+    <button data-s="full" class="active">味全迷 · 15 場<small>主要情境</small></button>
+    <button data-s="few">只打卡 2 場<small>資料少時隱藏月份圖、MVP、同行</small></button>
+    <button data-s="none">沒打卡<small>空狀態</small></button>
+  </div>
+  <div class="scen-note">
+    <span class="real">真實資料</span>：比分、勝敗、球場、MVP、味全龍全季戰績、台灣大賽結果，全部取自網站內的 2026 官方資料。
+    <span class="sim">示意假資料</span>：哪幾場有打卡、星評、心得、同行者（設定：住台北的味全迷，平常跑天母 / 大巨蛋，8 月南下高雄一趟）。頁面上的每個數字都是從這份資料即時算出來的。
+  </div>
+
+  <div class="frames">
+    <div style="flex:1 1 760px;min-width:0">
+      <div class="frame-cap">桌機（container 1200px，與 production .my-view 相同）</div>
+      <div class="frame-desk" id="desk"></div>
+    </div>
+    <div>
+      <div class="frame-cap">手機 375px</div>
+      <div class="frame-mobile m" id="mob"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TEAM_LOGO = {
+  '中信兄弟': 'https://cpbl.com.tw/files/atts/0L021497108709222204/logo_brothers.png',
+  '統一7-ELEVEn獅': 'https://cpbl.com.tw/files/atts/0L021496162893869773/logo_lions.png',
+  '樂天桃猿': 'https://cpbl.com.tw/files/atts/0L015574823122453305/2024_CPBL%E5%85%AD%E9%9A%8ALogo_R2_%E5%AE%98%E7%B6%B2.png',
+  '富邦悍將': 'https://cpbl.com.tw/files/atts/0L021495969510091777/logo_fubon.png',
+  '味全龍': 'https://cpbl.com.tw/files/atts/0L021497845061333235/logo_dragon.png',
+  '台鋼雄鷹': 'https://cpbl.com.tw/files/atts/0M259522048557486065/%E5%96%AE%E8%89%B2T-100x100.png',
+};
+// 與 index.html getTeamColor() 同步
+const TEAM_COLOR = { '中信兄弟':'#FACD01', '統一7-ELEVEn獅':'#C0611A', '樂天桃猿':'#7B1A1A', '富邦悍將':'#2B5FC3', '味全龍':'#D8252D', '台鋼雄鷹':'#16794A' };
+const VENUES = ['大巨蛋', '天母', '新莊', '樂天桃園', '洲際', '斗六', '嘉義市', '亞太主', '澄清湖', '花蓮', '台東'];
+const DAYS = ['日','一','二','三','四','五','六'];
+const SHORT = { '統一7-ELEVEn獅': '統一獅' };
+
+// ── 由 index.html RAW_DATA 產生（比分為真實資料）；CHECKINS 為示意 ──
+const GAMES = {"333": {"sno": "333", "date": "2026-09-16", "visitor": "富邦悍將", "home": "味全龍", "field": "天母", "v": 6, "h": 0, "mvp": "林岱安"}, "079": {"sno": "079", "date": "2026-05-03", "visitor": "富邦悍將", "home": "味全龍", "field": "天母", "v": 4, "h": 6, "mvp": "朱育賢"}, "C002": {"sno": "C002", "date": "2026-10-18", "visitor": "中信兄弟", "home": "味全龍", "field": "大巨蛋", "v": 1, "h": 3, "mvp": "曾聖安"}, "048": {"sno": "048", "date": "2026-04-19", "visitor": "中信兄弟", "home": "味全龍", "field": "天母", "v": 3, "h": 9, "mvp": "張祐銘"}, "C006": {"sno": "C006", "date": "2026-10-26", "visitor": "中信兄弟", "home": "味全龍", "field": "大巨蛋", "v": 0, "h": 6, "mvp": "梅賽鍶"}, "305": {"sno": "305", "date": "2026-09-02", "visitor": "味全龍", "home": "樂天桃猿", "field": "樂天桃園", "v": 4, "h": 5, "mvp": "李勛傑"}, "C004": {"sno": "C004", "date": "2026-10-21", "visitor": "味全龍", "home": "中信兄弟", "field": "大巨蛋", "v": 4, "h": 5, "mvp": "詹子賢"}, "182": {"sno": "182", "date": "2026-07-03", "visitor": "富邦悍將", "home": "味全龍", "field": "天母", "v": 6, "h": 3, "mvp": "范國宸"}, "119": {"sno": "119", "date": "2026-05-24", "visitor": "味全龍", "home": "中信兄弟", "field": "大巨蛋", "v": 5, "h": 0, "mvp": "朱育賢"}, "091": {"sno": "091", "date": "2026-05-10", "visitor": "味全龍", "home": "富邦悍將", "field": "新莊", "v": 7, "h": 8, "mvp": "#高國麟"}, "257": {"sno": "257", "date": "2026-08-11", "visitor": "味全龍", "home": "台鋼雄鷹", "field": "澄清湖", "v": 7, "h": 4, "mvp": "李凱威"}, "226": {"sno": "226", "date": "2026-07-28", "visitor": "味全龍", "home": "富邦悍將", "field": "大巨蛋", "v": 6, "h": 1, "mvp": "蔣銲"}, "C003": {"sno": "C003", "date": "2026-10-20", "visitor": "味全龍", "home": "中信兄弟", "field": "大巨蛋", "v": 6, "h": 0, "mvp": "鋼龍"}, "134": {"sno": "134", "date": "2026-05-31", "visitor": "統一7-ELEVEn獅", "home": "味全龍", "field": "天母", "v": 4, "h": 1, "mvp": "邱智呈"}, "017": {"sno": "017", "date": "2026-04-05", "visitor": "台鋼雄鷹", "home": "味全龍", "field": "天母", "v": 1, "h": 2, "mvp": "郭郁政"}, "003": {"sno": "003", "date": "2026-03-29", "visitor": "味全龍", "home": "樂天桃猿", "field": "大巨蛋", "v": 3, "h": 2, "mvp": "曾聖安"}, "C005": {"sno": "C005", "date": "2026-10-25", "visitor": "中信兄弟", "home": "味全龍", "field": "大巨蛋", "v": 4, "h": 3, "mvp": "江坤宇"}, "151": {"sno": "151", "date": "2026-06-28", "visitor": "味全龍", "home": "富邦悍將", "field": "新莊", "v": 1, "h": 4, "mvp": "孔念恩"}, "C001": {"sno": "C001", "date": "2026-10-17", "visitor": "中信兄弟", "home": "味全龍", "field": "大巨蛋", "v": 0, "h": 3, "mvp": "蔣銲"}};
+const SEASON = {"w": 67, "l": 53};  // 味全龍 2026 例行賽
+const SERIES = {"w": 4, "l": 2, "games": [{"sno": "C001", "date": "2026-10-17", "visitor": "中信兄弟", "home": "味全龍", "field": "大巨蛋", "v": 0, "h": 3, "mvp": "蔣銲"}, {"sno": "C002", "date": "2026-10-18", "visitor": "中信兄弟", "home": "味全龍", "field": "大巨蛋", "v": 1, "h": 3, "mvp": "曾聖安"}, {"sno": "C003", "date": "2026-10-20", "visitor": "味全龍", "home": "中信兄弟", "field": "大巨蛋", "v": 6, "h": 0, "mvp": "鋼龍"}, {"sno": "C004", "date": "2026-10-21", "visitor": "味全龍", "home": "中信兄弟", "field": "大巨蛋", "v": 4, "h": 5, "mvp": "詹子賢"}, {"sno": "C005", "date": "2026-10-25", "visitor": "中信兄弟", "home": "味全龍", "field": "大巨蛋", "v": 4, "h": 3, "mvp": "江坤宇"}, {"sno": "C006", "date": "2026-10-26", "visitor": "中信兄弟", "home": "味全龍", "field": "大巨蛋", "v": 0, "h": 6, "mvp": "梅賽鍶"}]};  // 台灣大賽
+const CHECKINS = {"full": [{"sno": "003", "rating": 4, "note": "開幕週！大巨蛋第一次坐到內野", "comp": "阿哲"}, {"sno": "017", "rating": 3, "note": "", "comp": ""}, {"sno": "048", "rating": 5, "note": "九分大勝，天母整晚都在唱歌", "comp": "阿哲、小安"}, {"sno": "079", "rating": 4, "note": "", "comp": ""}, {"sno": "091", "rating": 2, "note": "差一分，九局下滿壘沒打回來", "comp": "同事"}, {"sno": "119", "rating": 4, "note": "完封！", "comp": "阿哲"}, {"sno": "134", "rating": 3, "note": "", "comp": ""}, {"sno": "182", "rating": 2, "note": "下雨又輸球", "comp": ""}, {"sno": "226", "rating": 4, "note": "暑假第一場", "comp": "小安"}, {"sno": "257", "rating": 5, "note": "第一次南下澄清湖，高雄好熱", "comp": "阿哲"}, {"sno": "305", "rating": 3, "note": "", "comp": ""}, {"sno": "333", "rating": 2, "note": "被完封，安靜回家", "comp": ""}, {"sno": "C002", "rating": 5, "note": "台灣大賽兩連勝", "comp": "阿哲"}, {"sno": "C005", "rating": 3, "note": "延了兩天終於開打，可惜輸了", "comp": "阿哲"}, {"sno": "C006", "rating": 5, "note": "封王！全場一起唱龍的傳人，哭了", "comp": "阿哲、小安"}], "few": [{"sno": "151", "rating": 3, "note": "", "comp": ""}, {"sno": "C006", "rating": 5, "note": "封王！全場一起唱龍的傳人，哭了", "comp": "阿哲、小安"}], "none": []};
+
+const MAIN = '味全龍';
+
+function pct(w, l) { return w + l ? (w / (w + l)).toFixed(3).replace(/^0/, '') : '—'; }
+function res(g) {
+  const mine = g.home === MAIN ? g.h : g.v, opp = g.home === MAIN ? g.v : g.h;
+  return mine > opp ? 'W' : mine < opp ? 'L' : 'T';
+}
+function md(d) { return parseInt(d.slice(5, 7), 10) + '/' + parseInt(d.slice(8), 10); }
+function dow(d) { return new Date(d + 'T00:00:00').getDay(); }
+function stars(n) { return '<span class="rc-stars">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>'; }
+function countTop(arr) {
+  const c = {}; arr.forEach(x => { if (x) c[x] = (c[x] || 0) + 1; });
+  const max = Math.max(0, ...Object.values(c));
+  return { max, keys: Object.keys(c).filter(k => c[k] === max), counts: c };
+}
+
+function stats(cks) {
+  const games = cks.map(c => ({ ...GAMES[c.sno], ...c })).sort((a, b) => a.date < b.date ? -1 : 1);
+  const r = { games, n: games.length, w: 0, l: 0, t: 0 };
+  games.forEach(g => { const x = res(g); if (x === 'W') r.w++; else if (x === 'L') r.l++; else r.t++; });
+  r.venue = countTop(games.map(g => g.field));
+  r.venueCount = Object.keys(r.venue.counts).length;
+  r.months = [3,4,5,6,7,8,9,10].map(m => games.filter(g => parseInt(g.date.slice(5, 7), 10) === m).length);
+  r.topMonth = r.months.indexOf(Math.max(...r.months)) + 3;
+  r.mvp = countTop(games.map(g => g.mvp));
+  r.comp = countTop(games.flatMap(g => g.comp ? g.comp.split('、') : []));
+  r.weekend = games.filter(g => dow(g.date) === 0 || dow(g.date) === 6).length;
+  r.avgRating = (games.reduce((s, g) => s + g.rating, 0) / games.length).toFixed(1);
+  const wins = games.filter(g => res(g) === 'W').map(g => ({ g, m: Math.abs(g.h - g.v) }));
+  r.bigWin = wins.sort((a, b) => b.m - a.m || (a.g.date < b.g.date ? 1 : -1))[0];
+  r.best = [...games].sort((a, b) => b.rating - a.rating || (b.note ? 1 : 0) - (a.note ? 1 : 0) || (a.date < b.date ? 1 : -1))[0];
+  r.post = games.filter(g => g.sno[0] === 'C');
+  return r;
+}
+
+function gameRow(g) {
+  const vw = g.v > g.h, hw = g.h > g.v;
+  return '<div class="rc-game">' +
+    '<div class="rc-game-date"><div class="d">' + md(g.date) + '</div><div class="w">週' + DAYS[dow(g.date)] + '</div></div>' +
+    '<div class="rc-game-vs"><img src="' + TEAM_LOGO[g.visitor] + '" alt=""><span class="sc"><span class="' + (vw ? '' : 'l') + '">' + g.v + '</span> : <span class="' + (hw ? '' : 'l') + '">' + g.h + '</span></span><img src="' + TEAM_LOGO[g.home] + '" alt=""></div>' +
+    '<div class="rc-game-meta">' + g.field + (g.sno[0] === 'C' ? ' · 台灣大賽 G' + parseInt(g.sno.slice(1), 10) : '') + '<br>MVP ' + g.mvp + '</div>' +
+  '</div>';
+}
+
+function render(scen) {
+  const cks = CHECKINS[scen];
+  const color = TEAM_COLOR[MAIN];
+  const style = '--team:' + color + ';--team-tint:color-mix(in srgb,' + color + ' 10%, #FFFAF0);--team-line:color-mix(in srgb,' + color + ' 22%, #F0E8DB)';
+  const shell = body => '<div class="nav"><div class="nav-title">CPBL 2026 進場倒數</div><div class="nav-links"><span>賽程</span><span>新聞</span><span class="active">我的</span></div><div class="nav-right">味全迷</div></div>' +
+    '<div class="my-view" style="' + style + '"><div class="my-tabs"><span class="my-tab active">2026 回顧<span class="new">NEW</span></span><span class="my-tab">統計</span><span class="my-tab">徽章</span><span class="my-tab">打卡紀錄</span><span class="my-tab">收藏</span></div>' + body + '</div>';
+
+  if (!cks.length) {
+    return shell('<div class="rc-empty"><svg><use href="#bb-checkin"/></svg><h3>2026 還沒有現場紀錄</h3><p>今年沒有打卡也沒關係，2027 開季後到現場按「打卡」，<br>明年這時候這裡就會是你的球季回顧。</p></div>');
+  }
+
+  const s = stats(cks);
+  const rich = s.n >= 5;     // 資料少時隱藏需要量才有意義的卡
+  const seasonPct = pct(SEASON.w, SEASON.l), myPct = pct(s.w, s.l);
+  const better = s.w / Math.max(1, s.w + s.l) > SEASON.w / (SEASON.w + SEASON.l);
+  const venueTxt = s.venue.keys.length > 1 ? s.venue.keys.join('、') + ' 各 ' + s.venue.max + ' 次' : s.venue.keys[0] + ' ' + s.venue.max + ' 次';
+
+  let h = '';
+  // 封面
+  h += '<div class="rc-cover"><div class="rc-cover-logo"><img src="' + TEAM_LOGO[MAIN] + '" alt=""></div>' +
+    '<div class="rc-cover-txt"><div class="rc-eyebrow">我的球季回顧 · 2026</div>' +
+    '<div class="rc-title">今年你進場 <b>' + s.n + '</b> 次</div>' +
+    '<div class="rc-sub">從 ' + md(s.games[0].date) + ' 到 ' + md(s.games[s.n - 1].date) + '，走過 <b>' + s.venueCount + '</b> 座球場' + (s.post.length ? '，還親眼看到味全龍封王' : '') + '。</div></div>' +
+    '<svg class="rc-cover-stamp"><use href="#bb-checkin"/></svg></div>';
+
+  h += '<div class="rc-grid">';
+  // 現場戰績
+  h += '<div class="rc-card tint"><div class="rc-k"><svg><use href="#bb-checkin"/></svg>你在現場時的味全龍</div>' +
+    '<div class="rc-wl"><div class="rc-big">' + myPct + '</div><div class="rc-wl-sub"><b>' + s.w + '</b>勝 <b>' + s.l + '</b>敗' + (s.t ? ' <b>' + s.t + '</b>和' : '') + '</div></div>' +
+    '<div class="rc-cmp"><div class="rc-cmp-row me"><span>你在現場</span><div class="rc-cmp-bar"><i style="width:' + (s.w / Math.max(1, s.w + s.l) * 100) + '%"></i></div><span class="v">' + myPct + '</span></div>' +
+    '<div class="rc-cmp-row"><span>例行賽全季</span><div class="rc-cmp-bar"><i style="width:' + (SEASON.w / (SEASON.w + SEASON.l) * 100) + '%"></i></div><span class="v">' + seasonPct + '</span></div></div>' +
+    '<div class="rc-line">' + (better ? '你到場時勝率比全季還高，是<b>帶來勝利的球迷</b>。' : '你到場時勝率比全季低一點，明年換你帶運氣來。') + '</div></div>';
+  // 球場巡禮
+  h += '<div class="rc-card"><div class="rc-k"><img src="../icon-preview/icons/stadium-flaticon-484466.png" alt="">球場巡禮</div>' +
+    '<div class="rc-big">' + s.venueCount + '<small>/ 11 座</small></div>' +
+    '<div class="rc-venues">' + VENUES.map(v => s.venue.counts[v] ? '<span class="rc-venue on">' + v + '<em>' + s.venue.counts[v] + '</em></span>' : '<span class="rc-venue">' + v + '</span>').join('') + '</div>' +
+    '<div class="rc-line">最常去 <b>' + venueTxt + '</b>' + (s.venueCount < 11 ? '，還有 ' + (11 - s.venueCount) + ' 座等你明年去。' : '，全部集滿！') + '</div></div>';
+  // 最難忘的一場
+  const b = s.best;
+  h += '<div class="rc-card wide gold"><div class="rc-k"><svg><use href="#tb-star"/></svg>你評分最高的一場' + (b.sno === 'C006' ? '<span class="rc-tag">封王戰</span>' : '') + '</div>' +
+    gameRow(b) +
+    '<div class="rc-quote">' + stars(b.rating) + (b.note ? '　「' + b.note + '」' : '') + (b.comp ? '<br><span style="font-size:12px;color:#9B8E7E">和 ' + b.comp + ' 一起</span>' : '') + '</div></div>';
+  // 每月足跡
+  if (rich) {
+    const mx = Math.max(...s.months);
+    h += '<div class="rc-card"><div class="rc-k"><svg><use href="#tb-calendar"/></svg>每月進場</div>' +
+      '<div class="rc-months">' + s.months.map((n, i) => '<div class="rc-mcol"><div class="rc-mbar' + (n === mx ? ' top' : '') + (n ? '' : ' zero') + '" style="height:' + (n ? Math.max(14, n / mx * 100) : 4) + '%"><span>' + n + '</span></div><span class="lbl">' + (i + 3) + '月</span></div>').join('') + '</div>' +
+      '<div class="rc-line"><b>' + s.topMonth + ' 月</b>最常進場（' + mx + ' 場）' + (s.months[3] === 0 ? '，6 月一場都沒去。' : '。') + '</div></div>';
+    // MVP + 同行
+    const mvpTxt = s.mvp.max >= 2 ? s.mvp.keys.join('、') : null;
+    h += '<div class="rc-card"><div class="rc-k"><svg><use href="#tb-users"/></svg>現場的人</div>' +
+      (mvpTxt ? '<div class="rc-line" style="margin-top:0">看最多次拿 MVP 的是</div><div class="rc-big" style="font-size:32px;font-family:\'jf-openhuninn\',sans-serif;font-weight:500;letter-spacing:1px">' + mvpTxt + '<small>' + s.mvp.max + ' 次</small></div>' : '') +
+      (s.comp.max ? '<div class="rc-line" style="margin-top:16px">最常一起看球的是 <b>' + s.comp.keys.join('、') + '</b>（' + s.comp.max + ' 場）</div>' : '') +
+      '</div>';
+  }
+  // 季後賽
+  if (s.post.length) {
+    h += '<div class="rc-card wide gold"><div class="rc-post">' +
+      '<img class="rc-post-trophy" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Trophy/3D/trophy_3d.png" alt="">' +
+      '<div style="flex:1"><div class="rc-k" style="margin-bottom:4px">台灣大賽 · 味全龍 ' + SERIES.w + ' 勝 ' + SERIES.l + ' 敗封王</div>' +
+      '<div class="rc-line" style="margin-top:0">六場裡你到了 <b>' + s.post.length + ' 場</b>' + (s.post.some(g => g.sno === 'C006') ? '，包括封王的第六戰' : '') + '。</div>' +
+      '<div class="rc-post-games">' + SERIES.games.map(g => '<span class="rc-pg' + (res(g) === 'W' ? ' w' : '') + (s.post.some(p => p.sno === g.sno) ? ' me' : '') + '">G' + parseInt(g.sno.slice(1), 10) + ' ' + (res(g) === 'W' ? '勝' : '敗') + '</span>').join('') + '</div>' +
+      '<div class="rc-line" style="font-size:11.5px;color:#9B8E7E;margin-top:6px">紅框 = 你在現場</div></div></div></div>';
+  }
+  // 小統計
+  if (rich) {
+    h += '<div class="rc-card wide"><div class="rc-facts">' +
+      '<div class="rc-fact"><div class="n">' + s.weekend + '<small>/ ' + s.n + '</small></div><div class="t">在週末</div></div>' +
+      '<div class="rc-fact"><div class="n">' + s.avgRating + '<small>★</small></div><div class="t">平均星評</div></div>' +
+      '<div class="rc-fact"><div class="n">+' + s.bigWin.m + '</div><div class="t">看過最大勝分差</div><div class="s">' + md(s.bigWin.g.date) + ' ' + s.bigWin.g.v + ':' + s.bigWin.g.h + '</div></div>' +
+      '<div class="rc-fact"><div class="n">' + s.games.filter(g => g.note).length + '</div><div class="t">場寫了心得</div></div>' +
+      '</div></div>';
+  }
+  // 分享圖
+  h += '<div class="rc-card wide"><div class="rc-share">' +
+    '<div class="sc-card"><div class="sc-top"><img src="' + TEAM_LOGO[MAIN] + '" alt=""><div class="y">我的 2026<b>現場紀錄</b></div></div>' +
+      '<div class="sc-n">' + s.n + '<small>場</small></div>' +
+      '<div class="sc-rows"><div class="sc-row"><span>現場戰績</span><b>' + s.w + '-' + s.l + (s.t ? '-' + s.t : '') + '</b></div><div class="sc-row"><span>球場</span><b>' + s.venueCount + ' / 11</b></div>' +
+      (s.post.length ? '<div class="sc-row"><span>台灣大賽</span><b>' + s.post.length + ' 場</b></div>' : '<div class="sc-row"><span>平均星評</span><b>' + s.avgRating + '</b></div>') + '</div>' +
+      '<div class="sc-foot"><span>gamedaytw.com</span><svg><use href="#bb-checkin"/></svg></div></div>' +
+    '<div class="rc-share-txt"><div class="rc-k" style="margin-bottom:6px"><svg><use href="#tb-download"/></svg>分享你的球季</div>' +
+      '<div class="rc-line" style="margin-top:0">產生一張 4:5 的圖（1080×1350），適合 IG、LINE。只放數字，不會帶出心得和同行者名字。</div>' +
+      '<button class="rc-share-btn"><svg><use href="#tb-download"/></svg>下載分享圖</button>' +
+      '<div class="rc-share-note">視覺稿的按鈕不會動作；實作時用 canvas 直接畫，不靠截圖套件。</div></div>' +
+  '</div></div>';
+
+  h += '</div>';
+  return shell(h);
+}
+
+function show(scen) {
+  document.getElementById('desk').innerHTML = render(scen);
+  document.getElementById('mob').innerHTML = render(scen);
+  document.querySelectorAll('#scen button').forEach(b => b.classList.toggle('active', b.dataset.s === scen));
+}
+document.getElementById('scen').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.s); });
+show('full');
+</script>
+</body>
+</html>
