@@ -380,7 +380,7 @@ function render(scen) {
   h += '<div class="rc-card"><div class="rc-k"><img src="../icon-preview/icons/stadium-flaticon-484466.png" alt="">球場巡禮</div>' +
     '<div class="rc-big">' + s.venueCount + '<small>/ 11 座</small></div>' +
     '<div class="rc-venues">' + VENUES.map(v => s.venue.counts[v] ? '<span class="rc-venue on">' + v + '<em>' + s.venue.counts[v] + '</em></span>' : '<span class="rc-venue">' + v + '</span>').join('') + '</div>' +
-    '<div class="rc-line">最常去 <b>' + venueTxt + '</b>' + (s.venueCount < 11 ? '，還有 ' + (11 - s.venueCount) + ' 座等你明年去。' : '，全部集滿！') + '</div></div>';
+    '<div class="rc-line">' + (s.venue.max > 1 ? '最常去 <b>' + venueTxt + '</b>' : '每座各去 <b>1</b> 次') + (s.venueCount < 11 ? '，還有 ' + (11 - s.venueCount) + ' 座等你明年去。' : '，全部集滿！') + '</div></div>';
   // 最難忘的一場
   const b = s.best;
   h += '<div class="rc-card wide gold"><div class="rc-k"><svg><use href="#tb-star"/></svg>你評分最高的一場' + (b.sno === 'C006' ? '<span class="rc-tag">封王戰</span>' : '') + '</div>' +
