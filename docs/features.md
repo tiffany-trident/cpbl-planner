@@ -362,3 +362,13 @@ Tab 切換純 CSS（`.active` class toggle），無 re-render。URL hash 仍走 
 ### 廢棄 helper
 
 舊 `renderMyPlaceholder(kind)` 只剩 `timeline` 一個呼叫點，這次換掉後直接刪除整個函式（`favorites` 早已用 `renderFavoritesEmpty`）。
+
+## 個人化功能（Phase 2-C · 球季回顧）
+
+2026-11 上線，視覺稿 `design/season-recap-preview.html`（使用者選入口 A：「我的」裡的分頁）。程式在 `renderSeasonRecap()` / `buildRecapData()`。
+
+- **分頁位置**：分頁叫「球季回顧」，不寫年份。休賽期（`recapIsOffseason()` = 例行賽打完、沒有未打的季後賽）排第一個，第一次進「我的」預設打開，並顯示 NEW（看過就記在 localStorage `cpbl_recap_seen` = 球季年份，不進 userState、不同步）。開季後移到最後，封面標「球季進行中」。
+- **資料**：只看本季 `seasonCheckins()`，用 `gameBySno` 找完賽那筆，沒完賽的打卡不算。比分、勝敗、球場、MVP 全來自 RAW_DATA；全季戰績用 `computeRecords(regularGames())`，季後賽用 `seriesRowsByNo` / `seriesInfo`。
+- **卡片**：封面（場數、日期範圍、球場數、親眼看到主隊封王才加一句）→ 現場時的主隊戰績 vs 例行賽全季（主隊沒上場就不出這張，球場卡改滿版）→ 球場巡禮 X/11 → 評分最高的一場（都沒評分改「最後一次進場」；封王那場加「封王戰」標籤）→ 每月進場、現場的人（MVP 看到 2 次以上才列、同行者以頓號／逗號／空白切）→ 季後賽（每個有到場的系列一段；主隊有打用主隊勝敗，沒打用中立比分）→ 小統計 → 分享圖。打卡少於 5 場時隱藏每月、現場的人、小統計。
+- **分享圖**：canvas 直接畫 1080×1350（4:5），只放數字，不含心得和同行者。頁面上的預覽就是同一張 PNG。CPBL 隊徽圖檔沒有 CORS 標頭，畫進 canvas 會無法匯出，所以分享圖用隊色圓章＋隊名第一個字代替隊徽。手機有系統分享就叫出分享面板，否則直接下載。
+- **還沒做**：年份切換（等有兩年以上紀錄；往年賽程要先存檔，見 2027 換季待辦）。
