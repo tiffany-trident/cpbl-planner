@@ -2948,7 +2948,8 @@ function renderPostseasonZone() {
   const body = document.getElementById('po-zone-body');
   if (!zone || !body) return;
   const E = seriesInfo('E'), C = seriesInfo('C');
-  if (!E && !C) { zone.style.display = 'none'; return; }
+  // 台灣大賽分出冠軍＝季後賽結束，整塊收起（明年季後賽開打自動回來）
+  if ((!E && !C) || (C && C.champ)) { zone.style.display = 'none'; return; }
   const seeds = postseasonSeeds();
 
   const teamRow = (t, wins, o) => '<div class="po-row' + (o.ahead ? ' ahead' : '') + (o.out ? ' out' : '') + (o.tbd ? ' tbd' : '') + '">' +
