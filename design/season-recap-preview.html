@@ -84,6 +84,15 @@ body { font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; b
 .rc-line { font-size: 13.5px; color: #6B5F50; line-height: 1.75; margin-top: 10px; }
 .rc-line b { color: #C2573A; font-weight: 700; }
 
+/* 年份切換（未來才出現，視覺稿用虛線框標示） */
+.rc-years-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: -8px 0 12px; flex-wrap: wrap; }
+.rc-future { font-size: 10.5px; font-weight: 600; color: #FFF; background: #C79A2E; border-radius: 8px; padding: 1px 8px; letter-spacing: .5px; }
+.rc-years { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1.5px dashed #C79A2E; border-radius: 14px; background: #FFF; }
+.rc-years-lbl { font-size: 12px; color: #9B8E7E; padding: 0 6px 0 8px; }
+.rc-year { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: #9B8E7E; border-radius: 10px; padding: 4px 12px; }
+.rc-year.on { background: #FDF0E8; color: #C2573A; font-weight: 800; }
+.m .rc-years-wrap { margin: -4px 0 10px; justify-content: space-between; }
+
 /* 現場戰績 */
 .rc-wl { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .rc-wl-sub { font-size: 15px; color: #6B5F50; }
@@ -229,11 +238,11 @@ body { font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; b
   <div class="opt-grid">
     <div class="opt">
       <span class="opt-tag">A</span>
-      <h3>「我的」新增分頁「2026 回顧」</h3>
-      <p>休賽期排在第一個分頁並預設打開，開季後移到最後。不多佔首頁版面，但要先點進「我的」才看得到。</p>
+      <h3>「我的」新增分頁「球季回顧」</h3>
+      <p>分頁名稱不寫年份，以後每年都用同一個分頁；年份在頁面裡切換（見下方 ②）。休賽期排在第一個分頁並預設打開，開季後移到最後。不多佔首頁版面，但要先點進「我的」才看得到。</p>
       <div class="mini">
         <div class="my-tabs" style="margin:0;padding:0 6px">
-          <span class="my-tab active hl" style="padding:10px 12px 8px;font-size:13px">2026 回顧<span class="new">NEW</span></span>
+          <span class="my-tab active hl" style="padding:10px 12px 8px;font-size:13px">球季回顧<span class="new">NEW</span></span>
           <span class="my-tab" style="padding:10px 12px 8px;font-size:13px">統計</span>
           <span class="my-tab" style="padding:10px 12px 8px;font-size:13px">徽章</span>
           <span class="my-tab" style="padding:10px 12px 8px;font-size:13px">打卡紀錄</span>
@@ -244,7 +253,7 @@ body { font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; b
     <div class="opt">
       <span class="opt-tag b">B</span>
       <h3>首頁 Hero 加一顆按鈕</h3>
-      <p>球季結束、而且你有打卡才出現，點下去直接開回顧頁（#recap=2026）。最顯眼，但首頁多一個元素；沒打卡的人看不到。</p>
+      <p>球季結束、而且你有打卡才出現，點下去直接開回顧頁（#recap=2026）。按鈕上的年份由程式帶「剛結束的那一季」，明年自動變 2027。最顯眼，但首頁多一個元素；沒打卡的人看不到。</p>
       <div class="mini">
         <div class="mini-hero">
           <div class="e">中華職棒季後賽 · 2026</div>
@@ -349,7 +358,9 @@ function render(scen) {
   const color = TEAM_COLOR[MAIN];
   const style = '--team:' + color + ';--team-tint:color-mix(in srgb,' + color + ' 10%, #FFFAF0);--team-line:color-mix(in srgb,' + color + ' 22%, #F0E8DB)';
   const shell = body => '<div class="nav"><div class="nav-title">CPBL 2026 進場倒數</div><div class="nav-links"><span>賽程</span><span>新聞</span><span class="active">我的</span></div><div class="nav-right">味全迷</div></div>' +
-    '<div class="my-view" style="' + style + '"><div class="my-tabs"><span class="my-tab active">2026 回顧<span class="new">NEW</span></span><span class="my-tab">統計</span><span class="my-tab">徽章</span><span class="my-tab">打卡紀錄</span><span class="my-tab">收藏</span></div>' + body + '</div>';
+    '<div class="my-view" style="' + style + '"><div class="my-tabs"><span class="my-tab active">球季回顧<span class="new">NEW</span></span><span class="my-tab">統計</span><span class="my-tab">徽章</span><span class="my-tab">打卡紀錄</span><span class="my-tab">收藏</span></div>' +
+    '<div class="rc-years-wrap"><span class="rc-future">未來 · 有兩年以上的紀錄才出現</span><div class="rc-years"><span class="rc-years-lbl">球季</span><span class="rc-year">2027</span><span class="rc-year on">2026</span></div></div>' +
+    body + '</div>';
 
   if (!cks.length) {
     return shell('<div class="rc-empty"><svg><use href="#bb-checkin"/></svg><h3>2026 還沒有現場紀錄</h3><p>今年沒有打卡也沒關係，2027 開季後到現場按「打卡」，<br>明年這時候這裡就會是你的球季回顧。</p></div>');
