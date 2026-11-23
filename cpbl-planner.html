@@ -4979,8 +4979,8 @@ function recapSeen() {
   try { return localStorage.getItem(RECAP_SEEN_KEY) === currentSeason(); } catch (e) { return true; }
 }
 function onRecapShown() {
+  // 記下看過：這次畫面上的 NEW 保留，下次進來才消失
   try { localStorage.setItem(RECAP_SEEN_KEY, currentSeason()); } catch (e) {}
-  document.querySelectorAll('.my-tab[data-my-tab="recap"] .new').forEach(el => el.remove());
   const btn = document.getElementById('rc-share-btn');
   if (btn) btn.onclick = downloadRecapShareCard;
   refreshRecapShareImg();
