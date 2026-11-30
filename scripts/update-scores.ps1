@@ -5,7 +5,13 @@ param(
     [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
     # Cap how many *new* box scores to fetch this run (0 = no cap). Handy for a
     # quick verification run so we don't pull ~180 games at once.
-    [int]$BoxLimit = 0
+    [int]$BoxLimit = 0,
+    # Season (year) to fetch. Default = the season the site shows right now (year of the first
+    # RAW_DATA row in index.html), so the site never switches seasons on its own. To move the
+    # site to a new season, run once with e.g. -Season 2027. See docs/season-rollover.md.
+    [string]$Season = '',
+    # Skip the per-game getlive calls (briefings + box scores). For verification runs.
+    [switch]$SkipLive
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,6 +20,16 @@ $CpblBase = 'https://www.cpbl.com.tw'
 $UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'
 
 function Write-Step($msg) { Write-Host "[step] $msg" }
+
+# Resolve the season: an explicit -Season wins; otherwise whatever season index.html shows now.
+if (-not $Season) {
+    $seasonHtml = [IO.File]::ReadAllText((Join-Path $RepoRoot 'index.html'), [Text.Encoding]::UTF8)
+    $seasonMatch = [regex]::Match($seasonHtml, 'const RAW_DATA = \[\s*\["(\d{4})-')
+    if ($seasonMatch.Success) { $Season = $seasonMatch.Groups[1].Value } else { $Season = (Get-Date).Year.ToString() }
+    $seasonHtml = $null
+}
+if ($Season -notmatch '^\d{4}$') { throw "Bad -Season '$Season' (expected a 4-digit year)" }
+Write-Step "Season $Season."
 
 # When this task is triggered by logon / session-unlock right after the laptop
 # wakes from sleep, Wi-Fi is often still reconnecting and the very first request
@@ -99,6 +115,9 @@ if ($tokenMatches.Count -eq 0) {
 $token = $tokenMatches[$tokenMatches.Count - 1].Groups[1].Value
 Write-Step "Token acquired."
 
+# The year/kind params must be lower-case (calendar / kindCode), exactly what the /schedule page
+# sends. The API silently ignores the capitalised CalendarDate / KindCode and answers with the
+# CURRENT calendar year instead -- verified 2026-11-30: asking for 2025 that way returned 2026.
 Write-Step "Fetching game data from API..."
 $apiRes = Invoke-CpblWeb `
     -Uri "$CpblBase/schedule/getgamedatas" `
@@ -108,7 +127,7 @@ $apiRes = Invoke-CpblWeb `
         'X-Requested-With'         = 'XMLHttpRequest'
     } `
     -ContentType 'application/x-www-form-urlencoded' `
-    -Body 'CalendarDate=2026%2F06%2F01&GameSno=01&KindCode=A&Location=' `
+    -Body "calendar=$Season%2F01%2F01&location=&kindCode=A&teamNo=" `
     -Session $session
 
 $data = $apiRes.Content | ConvertFrom-Json
@@ -119,11 +138,14 @@ $games = $data.GameDatas | ConvertFrom-Json
 if (-not $games -or $games.Count -eq 0) {
     throw "Game list is empty"
 }
+if ([string]$games[0].Year -ne $Season) {
+    throw "CPBL API returned season $($games[0].Year) but $Season was requested"
+}
 Write-Step "API response OK ($($games.Count) games)."
 
 # -- Postseason: E = playoff challenge series, C = Taiwan Series (championship) --
 # GameSno restarts at 1 per KindCode, so postseason keys get a kind prefix (E001 / C001)
-# to avoid colliding with regular-season 001..360 in RAW_DATA, BRIEFINGS, data/box and
+# to avoid colliding with regular-season 001..360 in RAW_DATA, BRIEFINGS, the box files and
 # the user's favorites/checkins. An empty list just means "not published yet".
 # Note the year/kind params are lower-case (calendar/kindCode) -- that's what the
 # /schedule page itself sends; see docs/data-source.md.
@@ -158,7 +180,7 @@ function Default([object]$val, [object]$fallback) {
 function Pad3([object]$sno) {
     return ([int]$sno).ToString().PadLeft(3, '0')
 }
-# Key used everywhere (RAW_DATA sno column, BRIEFINGS, data/box/<key>.json):
+# Key used everywhere (RAW_DATA sno column, BRIEFINGS, data/seasons/<year>/box/<key>.json):
 # regular season '001'..'360' (unchanged), postseason 'E001' / 'C001'.
 function Get-SnoKey($g) {
     $k = [string]$g.KindCode
@@ -296,7 +318,8 @@ function Build-Box($json) {
     return $box
 }
 
-$lines = foreach ($g in $allGames) {
+function ConvertTo-RawRows($gameList) {
+  foreach ($g in $gameList) {
     $gr = $g.GameResult
     if ($null -eq $gr) { $grStr = '' } else { $grStr = [string]$gr }
     $row = @(
@@ -315,12 +338,33 @@ $lines = foreach ($g in $allGames) {
         (Get-SnoKey $g)
     )
     ConvertTo-Json -InputObject $row -Compress
+  }
 }
+$lines = @(ConvertTo-RawRows $allGames)
 $rawData = "const RAW_DATA = [`n" + ($lines -join ",`n") + "`n];"
+
+# Per-season snapshot of the same rows: data/seasons/<year>/games.json. It stays on disk after
+# the site moves to a later season -- a check-in only stores seat/rating/note, the game itself
+# (date, teams, score) is looked up here. No timestamp inside, so an unchanged schedule
+# produces no git diff.
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+function Write-SeasonGames([string]$year, $rowLines) {
+    $dir = Join-Path $RepoRoot "data/seasons/$year"
+    if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    $cols = '["date","time","visitor","home","field","vScore","hScore","wp","lp","sv","mvp","gameResult","sno"]'
+    $json = '{' + "`n" + '"season": "' + $year + '",' + "`n" + '"columns": ' + $cols + ',' + "`n" +
+        '"games": [' + "`n" + ($rowLines -join ",`n") + "`n" + ']' + "`n" + '}' + "`n"
+    [System.IO.File]::WriteAllText((Join-Path $dir 'games.json'), $json, $utf8NoBom)
+}
+Write-SeasonGames $Season $lines
+Write-Step "Season snapshot data/seasons/$Season/games.json written ($($lines.Count) rows)."
 
 # ── Briefings + box scores: one getlive per finished game feeds both caches ──
 Write-Step "Loading briefings cache..."
-$briefingsPath = Join-Path $RepoRoot 'data/briefings.json'
+# Briefings and box scores are keyed by sno, and sno restarts at 001 every season, so both
+# caches live under the season folder. A shared cache would hand next season's game 001 the
+# previous season's briefing and box score.
+$briefingsPath = Join-Path $RepoRoot "data/seasons/$Season/briefings.json"
 $briefings = @{}
 if (Test-Path $briefingsPath) {
     $cacheRaw = Get-Content -Path $briefingsPath -Raw -Encoding UTF8
@@ -333,10 +377,10 @@ if (Test-Path $briefingsPath) {
 }
 Write-Step "Cache has $($briefings.Count) briefings."
 
-# Box scores are stored one JSON file per game under data/box/NNN.json, so the
+# Box scores are stored one JSON file per game under data/seasons/<year>/box/NNN.json, so the
 # front end fetches only the game the user opened (~5 KB) instead of the whole
 # season. "Cached" simply means the per-game file already exists.
-$boxDir = Join-Path $RepoRoot 'data/box'
+$boxDir = Join-Path $RepoRoot "data/seasons/$Season/box"
 if (-not (Test-Path $boxDir)) { New-Item -ItemType Directory -Path $boxDir -Force | Out-Null }
 $existingBox = @(Get-ChildItem -Path $boxDir -Filter '*.json' -ErrorAction SilentlyContinue).Count
 Write-Step "Box cache has $existingBox game files."
@@ -347,6 +391,7 @@ $boxSession = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $newBrief = 0
 $newBox = 0
 foreach ($g in $allGames) {
+    if ($SkipLive) { break }
     if ([string]$g.GameResult -ne '0') { continue }
     $sno = Get-SnoKey $g
     $boxPath = Join-Path $boxDir "$sno.json"
@@ -429,3 +474,39 @@ $htmlFile = $htmlFile.Substring(0, $bStart) + $briefingsBlock + $htmlFile.Substr
 [System.IO.File]::WriteAllText($indexPath, $htmlFile, $utf8NoBom)
 Copy-Item -Path $indexPath -Destination $plannerPath -Force
 Write-Step "index.html + cpbl-planner.html updated."
+
+# -- Next-season pre-fetch -----------------------------------------------------------------
+# Once every game of this season is in the past, ask the API for next year's regular-season
+# schedule. As soon as CPBL publishes it, it is saved to data/seasons/<next>/games.json.
+# The site itself stays on $Season until this script is run with -Season <next>.
+# Never fatal: any error here is logged and ignored.
+try {
+    $todayStr = Get-Date -Format 'yyyy-MM-dd'
+    $futureCount = @($allGames | Where-Object { $_.GameDate.Substring(0, 10) -ge $todayStr }).Count
+    if ($futureCount -eq 0) {
+        $nextSeason = ([int]$Season + 1).ToString()
+        $nextRes = Invoke-CpblWeb `
+            -Uri "$CpblBase/schedule/getgamedatas" `
+            -Method Post `
+            -Headers @{
+                'RequestVerificationToken' = $token
+                'X-Requested-With'         = 'XMLHttpRequest'
+            } `
+            -ContentType 'application/x-www-form-urlencoded' `
+            -Body "calendar=$nextSeason%2F01%2F01&location=&kindCode=A&teamNo=" `
+            -Session $session
+        $nextData = $nextRes.Content | ConvertFrom-Json
+        $nextGames = @()
+        if ($nextData.Success -and $nextData.GameDatas) { $nextGames = @(($nextData.GameDatas | ConvertFrom-Json)) | ForEach-Object { $_ } }
+        $nextGames = @($nextGames | Where-Object { $_ -and [string]$_.KindCode -eq 'A' -and [string]$_.Year -eq $nextSeason })
+        if ($nextGames.Count -gt 0) {
+            $nextLines = @(ConvertTo-RawRows $nextGames)
+            Write-SeasonGames $nextSeason $nextLines
+            Write-Step "NEXT SEASON: $nextSeason schedule is published ($($nextGames.Count) rows) -> data/seasons/$nextSeason/games.json. Site stays on $Season until run with -Season $nextSeason."
+        } else {
+            Write-Step "Next season $nextSeason schedule not published yet."
+        }
+    }
+} catch {
+    Write-Step "Next-season check failed (ignored): $($_.Exception.Message)"
+}

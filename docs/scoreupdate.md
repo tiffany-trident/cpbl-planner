@@ -15,8 +15,21 @@
   - 依據是 `logs/last-run-date.txt`，**push 成功後才寫**，所以失敗的那次下個觸發會重試。
   - gate 自己出錯一律放行，不能擋到正常更新。
 - **為什麼休賽期比分也照跑一次**：讓抓取流程（CDN cookie 挑戰、token）整個冬天每天都有在測，API 改版能在開季前發現。
-- **開季恢復**：RAW_DATA 一出現未來場次就自動回到每小時。但 `update-scores.ps1` 的 API 呼叫寫死 `CalendarDate=2026/06/01`，**2027 賽程不會自己抓進來**，換季時要手動改年份（見 memory 休賽期清單）。
+- **開季恢復**：RAW_DATA 一出現未來場次就自動回到每小時。（原本這裡寫「腳本寫死 2026、2027 賽程不會自己抓進來」，2026-11-30 查證是錯的，見上方 2026-11-30 條目；現在換季走 [season-rollover.md](season-rollover.md)。）
 - **測試**：`powershell -File scripts\offseason-gate.ps1 -Today 2026-11-09` 可指定日期；測過休賽期無 stamp 會跑、同日已 stamp 會跳過、隔日 stamp 會跑、球季中會跑。
+
+### 2026-11-30 — 球季不再寫死、每季資料分資料夾
+
+- **起因**：準備 2027 換季時發現兩件事。
+  1. 主請求用的大寫 `CalendarDate=2026/06/01` 其實被 API 忽略，API 一律回傳「今年」。舊腳本到 2027 年，新賽程一公布就會自己把網站切過去（公布前則是每天 `Game list is empty` 失敗）。上面 2026-11-09 寫的「2027 賽程不會自己抓進來」是錯的。
+  2. 賽事記錄（`data/briefings.json`）和單場戰績（`data/box/NNN.json`）只用 sno 當 key，sno 每季從 001 重編，切過去後新球季的場次會沿用 2026 的內容。
+- **修正**：
+  - `update-scores.ps1` 球季預設取 `index.html` 的 RAW_DATA 年份，`-Season` 可指定；請求改小寫參數並檢查回傳年份。網站只在手動跑 `-Season <新年份>` 時換季。
+  - 快取搬到 `data/seasons/<年>/`（`briefings.json`、`box/`），另外每次寫 `games.json`（該季賽程存檔）。前端戰績表路徑跟著改。
+  - 本季打完後每次執行順便查下一年賽程，公布了就存 `data/seasons/<下一年>/games.json`（log 有 `NEXT SEASON:`），失敗不影響主流程。
+  - `update-scores.bat` 的 `git add` / `git checkout --` 改成 `data/news.json data/seasons`。
+- **驗證**：對 API 重抓 2026，產出的 index.html 與原本逐字相同、0 筆新記錄。在暫存資料夾用 `-Season 2025 -SkipLive` 模擬：切到 2025（393+4+7 列），並抓到「下一季」2026 的 403 列，與真實 2026 例行賽列完全相同；之後不帶參數再跑仍停在 2025。
+- 換季步驟見 [season-rollover.md](season-rollover.md)。
 
 ### 2026-06-29 — 「電腦打開就更新」：加 logon/unlock 觸發 + 抓取前等網路
 
@@ -72,7 +85,7 @@
 - **修正**（commit `7c7645e`、`8d94d16`）：`update-scores.bat` 加入分支守衛
   - 記住原分支、檢查 working tree 是否乾淨（tracked files dirty → abort，**不自動 stash**，避免遺失使用者進行中的工作，由人工處理）
   - 若不在 main 則 `git checkout main && git pull`，執行完再切回原分支
-  - 切回前 `git checkout -- index.html cpbl-planner.html data/briefings.json` 清掉 ps1 寫入的 line-ending 殘留（PowerShell `` `n `` 是 LF，Windows Git autocrlf 會認為 working tree 有差異；不清會讓下次 dirty check abort）
+  - 切回前 `git checkout -- index.html cpbl-planner.html data/briefings.json`（2026-11-30 起為 `data/news.json data/seasons`）清掉 ps1 寫入的 line-ending 殘留（PowerShell `` `n `` 是 LF，Windows Git autocrlf 會認為 working tree 有差異；不清會讓下次 dirty check abort）
 - **測試方法**：在 test branch 上跑兩輪 `update-scores.bat`，驗證切換邏輯 + working tree 最終乾淨
 
 ### 2026-04-20 — Task Scheduler 錯過補跑 + 賽事記錄

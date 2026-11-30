@@ -31,7 +31,7 @@ CPBL API `POST /box/getlive`，回傳物件的 `CurtGameDetailJson.Briefing` 欄
 
 ## 快取策略
 
-`data/briefings.json`，以 3 位零填 GameSno 為 key：
+`data/seasons/<年>/briefings.json`（2026-11-30 以前是 `data/briefings.json`），以 3 位零填 GameSno 為 key：
 
 ```json
 {
@@ -79,5 +79,5 @@ const hasBriefing = g.completed && g.sno && BRIEFINGS[g.sno];
 ## 相關檔案
 
 - [scripts/update-scores.ps1](../scripts/update-scores.ps1) — 抓取 + 快取 + 注入 HTML
-- [data/briefings.json](../data/briefings.json) — 快取檔
+- [data/seasons/2026/briefings.json](../data/seasons/2026/briefings.json) — 快取檔（每季一份）
 - [index.html](../index.html) — UI（搜尋 `BRIEFINGS-START` / `btn-briefing` / `briefing-popover`）

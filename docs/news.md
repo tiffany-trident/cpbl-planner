@@ -66,7 +66,7 @@ Windows Task Scheduler
   └─ scripts/update-scores.bat
        ├─ scripts/update-scores.ps1   (比分 → RAW_DATA / briefings)
        └─ scripts/fetch-news.ps1      (RSS → data/news.json)   ← 新聞為次要步驟，失敗不擋比分 commit
-  → git add index.html cpbl-planner.html data/briefings.json data/news.json → commit → push
+  → git add index.html cpbl-planner.html data/news.json data/seasons → commit → push
 主頁載入時 fetch('data/news.json')（同 theme_days.json 的 runtime 載入模式）→ renderNewsView()
 ```
 
