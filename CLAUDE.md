@@ -19,6 +19,7 @@
 | 現有功能清單 | [docs/features.md](docs/features.md) |
 | 資料來源 / API / RAW_DATA 格式 | [docs/data-source.md](docs/data-source.md) |
 | 自動更新 / 部署方案 | [docs/scoreupdate.md](docs/scoreupdate.md) / [docs/scoreupdate-history.md](docs/scoreupdate-history.md) |
+| 換季（切到新球季、每季資料存放、國定假日更新） | [docs/season-rollover.md](docs/season-rollover.md) |
 | 天氣預報 | [docs/weather.md](docs/weather.md) |
 | 賽事記錄 | [docs/briefings.md](docs/briefings.md) |
 | Box 單場戰績頁（點卡片開 #box=NNN） | [docs/box.md](docs/box.md) |
@@ -89,7 +90,7 @@
 | 路徑 | 用途 |
 |-----|------|
 | `index.html` / `cpbl-planner.html` | 主程式檔（兩者需保持同步） |
-| `data/` | 資料 JSON 與快取（`games_data.json`、`briefings.json`） |
+| `data/` | 資料 JSON 與快取；每季資料在 `data/seasons/<年>/`（`games.json` 賽程存檔、`briefings.json`、`box/`） |
 | `scripts/` | 自動更新抓取腳本（`fetch-scores.sh`、`update-scores.ps1`、`update-scores.bat`、`fetch-news.ps1` 新聞） |
 | `data/news.json` | 中職相關新聞聚合（標題/來源/時間/連結，見 docs/news.md） |
 | `docs/` | 功能規格、架構、設計文件 |

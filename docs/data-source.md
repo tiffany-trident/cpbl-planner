@@ -9,6 +9,16 @@
   2. 從回應 cookie 與頁面內嵌抽出 token
   3. 帶 token 再呼叫 `getgamedatas`
 
+### 年份參數要小寫（2026-11-30 查證）
+
+`getgamedatas` 的參數是 `calendar=YYYY/01/01&location=&kindCode=A&teamNo=`，跟官網 /schedule 頁送的一樣。大寫的 `CalendarDate` / `KindCode` 會被忽略，API 改回傳「今年」的賽程（實測：用大寫要 2025，回來的是 2026）。`update-scores.ps1` 例行賽、季後賽現在都用小寫，並檢查回傳年份與要求的一致。
+
+## 每季資料存放
+
+- `data/seasons/<年>/games.json`：該季全部場次，`{season, columns, games}`，`games` 每列欄位同下方 RAW_DATA。腳本每次執行重寫；2026 版已對 API 重抓比對，與 RAW_DATA 完全相同（415 列）
+- `data/seasons/<年>/briefings.json`、`data/seasons/<年>/box/<sno>.json`：賽事記錄與單場戰績，分季存（sno 每季重編）
+- 下一季賽程公布後會自動存成 `data/seasons/<下一年>/games.json`，網站不自動切換。換季流程見 [season-rollover.md](season-rollover.md)
+
 ## 2026 球季基本資料
 
 - 總場次：**364 場**（含延賽）
@@ -45,7 +55,7 @@
 
 - 抓取：`update-scores.ps1` 在例行賽（`KindCode=A`）之後再打兩次 `getgamedatas`，參數 `calendar=YYYY/01/01&location=&kindCode=E|C&teamNo=`（小寫，與官網 /schedule 頁相同）。回空陣列 = 尚未公布
 - 官方會預先列出「必要時才打」的場次與已確定的對戰隊伍（2026 挑戰賽 4 場一次全列）
-- Box / 賽事記錄：`/box?kindCode=E&gameSno=001`，存成 `data/box/E001.json`
+- Box / 賽事記錄：`/box?kindCode=E&gameSno=001`，存成 `data/seasons/<年>/box/E001.json`
 - 前端 `loadData()` 由 sno 前綴推出 `kind` / `isPost` / `gameNo`；`regularGames()` 只取例行賽，戰績、半季、季後賽席次、例行賽季末判斷都只用它
 - 賽制：全年勝率最高的半季冠軍直接進台灣大賽；另一半季冠軍（先取 1 勝、主場 3 場，1-1-2）對外卡打四戰三勝挑戰賽；台灣大賽七戰四勝。同隊包辦兩冠時改由全年第 2、3 名打五戰三勝（[維基百科](https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E8%8F%AF%E8%81%B7%E6%A3%92%E5%AD%A3%E5%BE%8C%E6%8C%91%E6%88%B0%E8%B3%BD)，已對照 2025 API 實際賽程）
 

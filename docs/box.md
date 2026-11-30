@@ -16,7 +16,7 @@
 
 ## 存放：每場一檔
 
-`data/box/NNN.json`（3 位零填 sno）。前端點某場才 fetch 該檔（同源、約 5KB），不需下載全季。抓取增量判斷＝該檔是否已存在。
+`data/seasons/<年>/box/NNN.json`（3 位零填 sno；2026-11-30 以前是 `data/box/NNN.json`，改成分季存，見 [season-rollover.md](season-rollover.md)）。前端用 `currentSeason()` 組路徑。前端點某場才 fetch 該檔（同源、約 5KB），不需下載全季。抓取增量判斷＝該檔是否已存在。
 
 ### 每場 JSON schema
 
