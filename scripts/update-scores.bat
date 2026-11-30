@@ -88,9 +88,9 @@ if errorlevel 1 (
 )
 
 REM Stage everything the updater produces, INCLUDING the per-game box files under
-REM data/box/ (untracked new files -- git diff alone can't see them, so add first
+REM data/seasons/<year>/box/ (untracked new files -- git diff alone can't see them, so add first
 REM then test the staged set with diff --cached).
-"%GIT%" add index.html cpbl-planner.html data/briefings.json data/news.json data/box >> "%LOG%" 2>&1
+"%GIT%" add index.html cpbl-planner.html data/news.json data/seasons >> "%LOG%" 2>&1
 "%GIT%" diff --cached --quiet
 if errorlevel 1 (
   "%GIT%" commit -m "auto update scores !TS!" >> "%LOG%" 2>&1
@@ -115,7 +115,7 @@ REM Stamp for the offseason gate (only after a successful push, so a failed run 
 :restore_branch
 if "!SWITCHED!"=="1" (
   REM Clear any unstaged ps1 residue (line-ending noise) so checkout back is clean
-  "%GIT%" checkout -- index.html cpbl-planner.html data/briefings.json data/news.json >> "%LOG%" 2>&1
+  "%GIT%" checkout -- index.html cpbl-planner.html data/news.json data/seasons >> "%LOG%" 2>&1
   echo [info] switching back to !ORIG_BRANCH! >> "%LOG%"
   "%GIT%" checkout !ORIG_BRANCH! >> "%LOG%" 2>&1
   if errorlevel 1 (

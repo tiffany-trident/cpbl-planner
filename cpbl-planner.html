@@ -4368,7 +4368,7 @@ function renderBoxView(sno) {
   if (boxCache[sno]) { body.innerHTML = backBar + buildBoxHtml(sno, boxCache[sno]); bind(); return; }
   body.innerHTML = backBar + '<div class="box-loading">載入戰績表中…</div>';
   bind();
-  fetch('data/box/' + sno + '.json', { cache: 'no-cache' })
+  fetch('data/seasons/' + currentSeason() + '/box/' + sno + '.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(data => {
       boxCache[sno] = data;
