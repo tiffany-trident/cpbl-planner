@@ -1,7 +1,61 @@
 {
-    "updated":  "2026-12-14T11:07:29+08:00",
+    "updated":  "2026-12-15T10:41:00+08:00",
     "count":  100,
     "items":  [
+                  {
+                      "title":  "中市府小內閣 牽動中職新會長布局",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1782356",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-15T05:30:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "玉山青棒跑壘研習營 張家兄弟分享經驗",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1782362",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-15T05:30:00+08:00",
+                      "teams":  [
+                                    "中信兄弟"
+                                ]
+                  },
+                  {
+                      "title":  "台日交流賽明年登場 中職票房流量密碼",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1782355",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-15T05:30:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "棒球》中職12/8場勘新竹棒球場提專業建議 市府：努力推動棒球場活化",
+                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5672723",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-14T20:52:57+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "新北U18陳星佑復出中繼最速143公里　改握法變速球再進化",
+                      "url":  "https://www.cna.com.tw/news/aspt/202612140171.aspx",
+                      "source":  "中央社",
+                      "pubDate":  "2026-12-14T16:09:53+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "新北U18彰化吳承翰敲3安3打點　揮棒速度「準職棒水準」",
+                      "url":  "https://www.cna.com.tw/news/aspt/202612140165.aspx",
+                      "source":  "中央社",
+                      "pubDate":  "2026-12-14T15:57:40+08:00",
+                      "teams":  [
+
+                                ]
+                  },
                   {
                       "title":  "落榜到新人王 鍾允華「薪」情受矚目",
                       "url":  "https://sports.ltn.com.tw/news/paper/1782232",
@@ -93,8 +147,17 @@
                                 ]
                   },
                   {
-                      "title":  "MLB春訓若停擺 曾峻岳難複製建仔模式",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1781766",
+                      "title":  "千萬年薪男》獅薪瘋超值 陳傑憲唯一獲獎",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1781765",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-11T05:30:00+08:00",
+                      "teams":  [
+                                    "統一7-ELEVEn獅"
+                                ]
+                  },
+                  {
+                      "title":  "千萬年薪CP值 江少慶9人之末",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1781764",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-11T05:30:00+08:00",
                       "teams":  [
@@ -111,21 +174,12 @@
                                 ]
                   },
                   {
-                      "title":  "千萬年薪CP值 江少慶9人之末",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1781764",
+                      "title":  "MLB春訓若停擺 曾峻岳難複製建仔模式",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1781766",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-11T05:30:00+08:00",
                       "teams":  [
 
-                                ]
-                  },
-                  {
-                      "title":  "千萬年薪男》獅薪瘋超值 陳傑憲唯一獲獎",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1781765",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-11T05:30:00+08:00",
-                      "teams":  [
-                                    "統一7-ELEVEn獅"
                                 ]
                   },
                   {
@@ -237,8 +291,8 @@
                                 ]
                   },
                   {
-                      "title":  "冬盟觀察》中職「痛苦球」 日打者無感",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1781621",
+                      "title":  "冬盟5菜投 卡位明年一軍",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1781620",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-09T05:30:00+08:00",
                       "teams":  [
@@ -246,8 +300,8 @@
                                 ]
                   },
                   {
-                      "title":  "冬盟5菜投 卡位明年一軍",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1781620",
+                      "title":  "冬盟觀察》中職「痛苦球」 日打者無感",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1781621",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-09T05:30:00+08:00",
                       "teams":  [
@@ -372,8 +426,8 @@
                                 ]
                   },
                   {
-                      "title":  "林鋅杰經驗談 預見曾峻岳怪物身手",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1780850",
+                      "title":  "加盟海盜 傳達共識 平鎮左投劉任右 簽約金破5900萬",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1780822",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-03T05:30:00+08:00",
                       "teams":  [
@@ -381,8 +435,8 @@
                                 ]
                   },
                   {
-                      "title":  "加盟海盜 傳達共識 平鎮左投劉任右 簽約金破5900萬",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1780822",
+                      "title":  "林鋅杰經驗談 預見曾峻岳怪物身手",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1780850",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-03T05:30:00+08:00",
                       "teams":  [
@@ -561,8 +615,8 @@
                                 ]
                   },
                   {
-                      "title":  "近3年進中職15人 無緣一軍即被戰力外",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1780765",
+                      "title":  "冬盟大學隊 越級打怪脫一層皮",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1780767",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-02T05:30:00+08:00",
                       "teams":  [
@@ -570,8 +624,8 @@
                                 ]
                   },
                   {
-                      "title":  "冬盟大學隊 越級打怪脫一層皮",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1780767",
+                      "title":  "近3年進中職15人 無緣一軍即被戰力外",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1780765",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-02T05:30:00+08:00",
                       "teams":  [
@@ -724,8 +778,8 @@
                                 ]
                   },
                   {
-                      "title":  "戰力外淘寶「即戰力」 考驗各隊慧眼",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1780624",
+                      "title":  "中職戰力外92人新高 自由球員市場開張",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1780623",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-01T05:30:00+08:00",
                       "teams":  [
@@ -733,8 +787,8 @@
                                 ]
                   },
                   {
-                      "title":  "中職戰力外92人新高 自由球員市場開張",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1780623",
+                      "title":  "王勝偉婉拒引退 3老將被簽回",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1780625",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-01T05:30:00+08:00",
                       "teams":  [
@@ -760,8 +814,8 @@
                                 ]
                   },
                   {
-                      "title":  "王勝偉婉拒引退 3老將被簽回",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1780625",
+                      "title":  "戰力外淘寶「即戰力」 考驗各隊慧眼",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1780624",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-01T05:30:00+08:00",
                       "teams":  [
@@ -845,60 +899,6 @@
                       "url":  "https://www.cna.com.tw/news/aspt/202611300201.aspx",
                       "source":  "中央社",
                       "pubDate":  "2026-11-30T17:19:25+08:00",
-                      "teams":  [
-                                    "味全龍"
-                                ]
-                  },
-                  {
-                      "title":  "兄弟有16人不在60人名單　張志豪、鄭凱文等人確定簽回",
-                      "url":  "https://www.cna.com.tw/news/aspt/202611300197.aspx",
-                      "source":  "中央社",
-                      "pubDate":  "2026-11-30T17:11:17+08:00",
-                      "teams":  [
-                                    "中信兄弟"
-                                ]
-                  },
-                  {
-                      "title":  "中職》兄弟確定簽回鄭凱文等4人 釋出名單與後續佈局待評估",
-                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5658550",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-11-30T17:06:39+08:00",
-                      "teams":  [
-                                    "中信兄弟"
-                                ]
-                  },
-                  {
-                      "title":  "快訊／兄弟球迷放心了！　球團證實鄭凱文、張志豪等4人簽回",
-                      "url":  "https://sports.ettoday.net/news/3281077",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-11-30T16:53:00+08:00",
-                      "teams":  [
-                                    "中信兄弟"
-                                ]
-                  },
-                  {
-                      "title":  "中職》各隊提交60人契約保留名單 92人被釋出創新高",
-                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5658531",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-11-30T16:51:44+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "獅隊60人名單外陳鏞基轉任教練　王鏡銘等8人預計簽回",
-                      "url":  "https://www.cna.com.tw/news/aspt/202611300183.aspx",
-                      "source":  "中央社",
-                      "pubDate":  "2026-11-30T16:46:46+08:00",
-                      "teams":  [
-                                    "統一7-ELEVEn獅"
-                                ]
-                  },
-                  {
-                      "title":  "味全奪冠後14人戰力外！林凱威提旅外獲保留　昔隊長吳東融轉教練",
-                      "url":  "https://sports.ettoday.net/news/3281078",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-11-30T16:46:00+08:00",
                       "teams":  [
                                     "味全龍"
                                 ]
