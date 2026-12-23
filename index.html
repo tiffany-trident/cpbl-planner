@@ -190,6 +190,46 @@ svg.section-icon { width: 28px; height: 28px; }
   .ps-team-name { font-size: 18px; }
 }
 .ps-legend i { display: inline-block; width: 14px; height: 6px; border-radius: 3px; background: #C2573A; opacity: .3; vertical-align: middle; margin-right: 4px; }
+/* ══ 下一季開幕預告（休賽期，Hero 下方的精簡版看板；視覺稿 design/season-2027-preview.html 第 2 節做法 B）══ */
+.ob-wrap { padding: 2px 40px 30px; background: #FFF; }
+.ob-wrap:empty { display: none; }   /* 沒內容（不在顯示期間）就整塊收起；display 交給 switchView 管（只在賽程頁出現） */
+.ob { background: #FFF9F0; border: 1px solid #F0DFB8; border-radius: 20px; box-shadow: 0 3px 0 rgba(212,196,171,.25); display: grid; grid-template-columns: auto 1fr 1.15fr; overflow: hidden; }
+.ob-zone { padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; justify-content: center; min-width: 0; }
+.ob-zone + .ob-zone { border-left: 1.5px dashed #EBD9B4; }
+.ob-k { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; color: #9B8E7E; }
+.ob-cd { align-items: center; padding: 20px 32px; gap: 10px; }
+.ob-count { display: inline-flex; align-items: center; gap: 6px; }
+.ob-tile { position: relative; width: 58px; height: 74px; border-radius: 14px; background: #FFF; border: 1.5px solid #F0DFB8; box-shadow: 0 3px 0 rgba(212,196,171,.4); display: inline-flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 50px; color: #C2573A; line-height: 1; }
+.ob-tile::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: rgba(240,223,184,.95); }
+.ob-tile.today { width: auto; padding: 0 22px; white-space: nowrap; font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-weight: 500; font-size: 36px; letter-spacing: 6px; text-indent: 6px; }
+.ob-tile.today::after { display: none; }
+.ob-unit { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 22px; font-weight: 500; letter-spacing: 2px; margin-left: 6px; color: #3D3122; }
+.ob-chip { display: inline-block; margin-left: 10px; font-family: 'Noto Sans TC', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: .5px; color: color-mix(in srgb, var(--tc) 58%, #3D3122); background: color-mix(in srgb, var(--tc) 10%, #FFFAF0); border: 1px solid color-mix(in srgb, var(--tc) 38%, #F0E8DB); border-radius: 10px; padding: 1px 9px; vertical-align: 1px; }
+.ob-date { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 25px; color: #C2573A; letter-spacing: -.5px; line-height: 1.2; }
+.ob-vs { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 15px; color: #3D3122; font-weight: 500; }
+.ob-team { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ob-team img { width: 22px; height: 22px; object-fit: contain; }
+.ob-team i { font-style: normal; color: #B8A692; margin: 0 4px 0 5px; font-size: 12px; font-weight: 400; }
+.ob-meta { font-size: 12.5px; color: #9B8E7E; }
+.ob-note { gap: 2px; }
+.ob-note .ob-k { margin-bottom: 10px; }
+.ob-note p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.7; color: #6B5D4D; }
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ob-wrap { padding: 2px 24px 24px; }
+}
+@media (max-width: 768px) {
+  .ob-wrap { padding: 0 16px 18px; }
+  .ob { grid-template-columns: auto 1fr; }
+  .ob-zone { padding: 14px 16px; }
+  .ob-cd { padding: 14px 14px; gap: 6px; }
+  .ob-tile { width: 40px; height: 52px; font-size: 34px; border-radius: 10px; box-shadow: 0 2px 0 rgba(212,196,171,.4); }
+  .ob-tile.today { font-size: 26px; padding: 0 14px; letter-spacing: 3px; text-indent: 3px; }
+  .ob-unit { font-size: 16px; margin-left: 4px; }
+  .ob-chip { display: table; margin: 5px 0 0; }
+  .ob-date { font-size: 20px; }
+  .ob-vs { font-size: 13.5px; }
+  .ob-zone.ob-note { grid-column: 1 / -1; border-left: none; border-top: 1.5px dashed #EBD9B4; padding: 8px 16px; }
+}
 /* ══ 季後賽專區（Hero 下方，只放對戰樹；視覺稿 design/postseason-page-preview.html）══ */
 .po-wrap { padding: 32px 40px 32px; background: #FFFCF7; border-bottom: 1px solid #F3EADB; }
 .po-bracket { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; }
@@ -1192,6 +1232,8 @@ button.card-weather.clickable:active { transform: scale(0.96); }
     <img class="baseball-img" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Baseball/3D/baseball_3d.png" alt="">
   </div>
 </div>
+
+<div class="ob-wrap" id="next-opener"></div>
 
 <div class="po-wrap" id="po-zone" style="display:none">
   <div class="section-header">
@@ -3136,6 +3178,45 @@ function buildHeroPostseason(todayStr) {
   set('hero-status', status);
 }
 
+// ── 下一季開幕預告（休賽期，Hero 下方的精簡版看板）──
+// 官方先公布開幕戰、賽程 API 還沒有下一季資料的這段時間用。這一筆是手動填的；
+// 網站切到新球季（RAW_DATA 換年）後 currentSeason() 追上來，這塊就自動不顯示。
+// 來源：CPBL 官網 2026/11/24 公告「2027 中華職棒例行賽賽程」（日程對戰圖：有日期、對戰、主客場；場地與開賽時間未公布）
+//       https://www.cpbl.com.tw/news/cont?sid=0Q328606205264427553
+const NEXT_OPENER = { season: '2027', date: '2027-03-27', visitor: '中信兄弟', home: '味全龍' };
+
+function renderNextOpener() {
+  const el = document.getElementById('next-opener');
+  if (!el) return;
+  const o = NEXT_OPENER;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = o ? Math.round((new Date(o.date + 'T00:00:00') - today) / 86400000) : -1;
+  // 只在「本季已結束、網站還沒切到下一季、開幕日還沒過」時顯示。
+  // 這裡只管內容：清空後由 CSS :empty 收起；display 留給 switchView（只在賽程頁出現，「我的」「新聞」、Box 頁不出現）
+  if (!o || currentSeason() >= o.season || !recapIsOffseason() || days < 0) {
+    el.innerHTML = '';
+    return;
+  }
+  const mine = userState.profile.mainTeam;
+  const team = (t, tail) => '<span class="ob-team">' + (TEAM_LOGO[t] ? '<img src="' + TEAM_LOGO[t] + '" alt="">' : '') + (TEAM_SHORT[t] || t) + (tail || '') + '</span>';
+  // 主隊剛好打開幕戰才加標籤
+  const chip = mine && (mine === o.visitor || mine === o.home)
+    ? '<span class="ob-chip" style="--tc:' + getTeamColor(mine) + '">' + (TEAM_SHORT[mine] || mine) + '首戰・' + (mine === o.home ? '主場' : '客場') + '</span>'
+    : '';
+  const count = days > 0
+    ? String(days).split('').map(n => '<span class="ob-tile">' + n + '</span>').join('') + '<span class="ob-unit">天</span>'
+    : '<span class="ob-tile today">今天</span>';
+  el.innerHTML = '<div class="ob">' +
+    '<div class="ob-zone ob-cd"><div class="ob-k">' + (days > 0 ? '距離 ' + o.season + ' 開幕' : o.season + ' 開幕日') + '</div><div class="ob-count">' + count + '</div></div>' +
+    '<div class="ob-zone ob-open"><div class="ob-k">' + o.season + ' 開幕戰' + chip + '</div>' +
+      '<div class="ob-date">' + poMd(o.date) + '（' + poDow(o.date) + '）</div>' +
+      '<div class="ob-vs">' + team(o.visitor, '<i>vs</i>') + team(o.home) + '</div>' +
+      '<div class="ob-meta">場地與開賽時間待官方公布</div></div>' +
+    '<div class="ob-zone ob-note"><div class="ob-k">' + o.season + ' 賽程</div>' +
+      '<p>官方已公布日程對戰，場地與時間還沒公布。</p><p>完整賽程出來後，整個網站會換成 ' + o.season + '。</p></div>' +
+  '</div>';
+}
+
 // ── 戰績計算 ──
 // 半季歸屬：一律用 sno 判斷（補賽沿用原 sno，故自動算回原半季，比用日期切穩）
 function gameHalf(g) {
@@ -3829,6 +3910,7 @@ function updateMainTeamUI() {
   updateNavMainTeamUI();
   updateHeroMainTeamStats();
   updateHeroGreet();
+  renderNextOpener();   // 開幕戰的主隊標籤跟著主隊走
 }
 
 // ── 篩選記憶（Phase 1）──
@@ -4445,7 +4527,7 @@ document.getElementById('btn-reset').addEventListener('click', function() {
 });
 
 // ── Phase 2-B: 「我的」tab 切換 + empty state ──
-const MAIN_VIEW_SECTION_IDS = ['standings-wrap', 'filters', 'stats', 'games'];
+const MAIN_VIEW_SECTION_IDS = ['next-opener', 'standings-wrap', 'filters', 'stats', 'games'];
 
 function switchView(view) {
   const showMy = view === 'my';

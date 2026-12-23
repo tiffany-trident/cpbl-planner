@@ -22,6 +22,14 @@ data/seasons/<年>/box/<sno>.json  單場戰績
 - **下一季賽程預抓**：本季所有場次都過去之後，每次執行會順便問下一年的例行賽賽程。官方一公布就存成 `data/seasons/<下一年>/games.json`，log 會有一行 `NEXT SEASON: ...`。網站不會因此切換。
 - `-SkipLive`：不打單場 getlive（賽事記錄、戰績表），驗證時用。
 
+## 切換前：下一季開幕預告（`NEXT_OPENER`）
+
+2026-11-24 官方先公布了 2027 的日程對戰（日期、對戰、主客場），場地和開賽時間沒有，賽程 API 到 2026-12-23 也還是空的。這段時間網站維持上一季，只在賽程頁 Hero 下方多一塊精簡版看板（倒數、開幕戰、說明），畫面說明見 [features.md](features.md)「下一季開幕預告」。
+
+- 資料是 `index.html` 裡手動填的 `NEXT_OPENER`（球季、開幕日、客隊、主隊），註解寫了來源。**不是 API 來的**，官方改期或改對戰要手動改，兩份 HTML 都要改。
+- 切到新球季後 `currentSeason()` 追上 `NEXT_OPENER.season`，看板自動收起，不用處理。
+- 之後每年：官方公布再下一季的開幕戰後，把 `NEXT_OPENER` 換成新的一筆，看板就會在休賽期再出現。
+
 ## 換季步驟
 
 官方公布新賽程後（`data/seasons/<新年份>/games.json` 出現），照這個順序：
@@ -32,7 +40,7 @@ data/seasons/<年>/box/<sno>.json  單場戰績
 4. **國定假日**：`HOLIDAYS` 目前有 2026、2027。之後每年要補；來源是人事行政總處「政府行政機關辦公日曆表」（每年 6 月前後公布次年版本），逐日核對，不要用推算的。
 5. **主題日**：`data/theme_days.json` 是當季內容，換成新球季（方法見 [theme-days.md](theme-days.md)）。
 6. 切資料：`powershell -File scripts\update-scores.ps1 -Season <新年份>`。
-7. 本機開瀏覽器驗證：賽程、篩選、戰績表、打卡、「我的」。
+7. 本機開瀏覽器驗證：賽程、篩選、戰績表、打卡、「我的」；確認 Hero 下方的開幕預告看板已經收起。
 8. 使用者看過才 merge。
 
 沒在用的舊腳本 `scripts/fetch-scores.sh`（GitHub Actions，排程已停用）還寫死 2026，也還是用大寫參數；要重新啟用得先改。
