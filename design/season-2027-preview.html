@@ -135,7 +135,7 @@ a { color: #C2573A; }
   </ul>
 </div>
 <div class="stages">
-  <div class="stage now"><b>階段 0</b><i>現在 → API 有賽程</i><p>網站維持 2026。要不要先放開幕倒數，見第 2 節。<span class="tag pend">待你決定</span></p></div>
+  <div class="stage now"><b>階段 0</b><i>現在 → API 有賽程</i><p>網站維持 2026，標題區下方先放精簡版開幕看板（第 2 節的 B）。<span class="tag ok">已確認</span></p></div>
   <div class="stage s1"><b>階段 1</b><i>切換 → 開幕戰打完</i><p>首頁是開幕看板；「我的」多一排球季切換。這份視覺稿主要畫這一段（第 1、3、4 節）。</p></div>
   <div class="stage"><b>階段 2</b><i>開幕戰打完 → 你第一次進場</i><p>看板收起，資訊列和戰績表換回現在的樣子。「我的」不變。</p></div>
   <div class="stage"><b>階段 3</b><i>第一次打卡之後</i><p>跳「本季第一場」；統計分頁換回現在的大卡。</p></div>
@@ -184,17 +184,18 @@ a { color: #C2573A; }
 </div>
 
 <!-- ═════ 2 階段 0 ═════ -->
-<h2 id="stage0">2　現在到切換前<small>階段 0</small> <span class="tag pend">待你決定</span></h2>
-<p class="sec-p">開幕戰日期已經公布，但網站要等 API 有完整賽程才會切換。這段時間要不要先讓人看到開幕倒數，有三種做法。</p>
+<h2 id="stage0">2　現在到切換前<small>階段 0 · 選 B</small> <span class="tag ok">已確認</span></h2>
+<p class="sec-p">開幕戰日期已經公布，但網站要等 API 有完整賽程才會切換。這段時間要不要先讓人看到開幕倒數，有三種做法。<b>2026-12-23 你選了 B。</b>B 另外在分支 feat/next-opener-board 實作，可以比換季先上線；切到 2027 後這塊會自動收起。</p>
 <div class="opt-grid">
   <div class="opt">
-    <span class="opt-tag">A</span><h3>資訊列多一格</h3> <span class="tag mine">我的建議</span>
+    <span class="opt-tag">A</span><h3>資訊列多一格</h3> <span class="tag mine">我原本的建議，沒選</span>
     <p>現有的資訊列加上「2027 開幕 3/27（六）還有 94 天」。不佔高度，改動最小。</p>
     <div class="mini"><img src="season-2027/stage0-desktop.webp" width="2560" height="940" loading="lazy" alt="做法 A：資訊列多一格"></div>
   </div>
   <div class="opt">
-    <span class="opt-tag b">B</span><h3>先放精簡版看板</h3>
+    <span class="opt-tag b">B</span><h3>先放精簡版看板</h3> <span class="tag ok">已確認</span>
     <p>只有倒數和開幕戰，場地時間寫「待官方公布」。比較醒目，但上面是 2027、下面的戰績和賽程還是 2026，同一頁兩個年份。</p>
+    <p><span class="tag mine">我補的</span> 只在賽程頁出現，「我的」「新聞」和單場戰績頁不放；主隊剛好打開幕戰才加主隊標籤；沒有收藏按鈕。</p>
     <div class="mini"><img src="season-2027/stage0-lite-desktop.webp" width="2560" height="1440" loading="lazy" alt="做法 B：精簡版看板"></div>
   </div>
   <div class="opt wide">
@@ -290,7 +291,6 @@ a { color: #C2573A; }
 <!-- ═════ 6 待決定 ═════ -->
 <h2 id="ask">6　還要你決定的</h2>
 <div class="asks">
-  <div class="ask"><b>現在到切換前，用 A、B 還是 C？</b>（第 2 節）<p>我建議 A。</p></div>
   <div class="ask"><b>切換後，2026 的戰績表、季後賽對戰圖、完整賽程要放哪？</b><p>資料都留著，只是切換後沒有畫面可以看。我建議這次先不做，先確保「我的」裡 2026 的紀錄都能照常開；要不要做「歷年球季」頁之後再說。</p></div>
   <div class="ask"><b>「我補的」那些細節，有沒有要改的？</b>（第 1、3、4 節）</div>
 </div>
