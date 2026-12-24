@@ -5400,8 +5400,8 @@ function renderMyShell(hasCheckins, past) {
 }
 
 // ══ Phase 2-C 球季回顧（視覺稿 design/season-recap-preview.html）══════════════
-// 只看當季（seasonCheckins）；比分、勝敗、球場、MVP 全部來自 RAW_DATA。
-// 年份切換等有兩年以上紀錄再做（視覺稿標「未來」）。
+// 一次只看一季（seasonCheckins）；比分、勝敗、球場、MVP 全部來自那一季的賽程資料。
+// 看往年：renderMyView 用 withSeason() 換到那一季再呼叫這裡的函式，這裡不用知道是哪一季。
 const RECAP_SERIES_NAME = { E: '挑戰賽', C: '台灣大賽' };
 const RECAP_SEEN_KEY = 'cpbl_recap_seen';
 let recapLast = null;   // 最近一次算出的回顧資料（分享圖用）

@@ -28,6 +28,7 @@
   - 設計探索（2026-04-27，分支 `feat/phase2d-confetti-preview`，merged `4b54f86`）— confetti / toast 佈局 / 三類 inline icon / 動畫節奏 / 防重播全部收斂
   - 主程式（2026-04-28，分支 `feat/phase2d-milestone-toast`，4 commits）— schema v1→v2、`shownMilestones` 防重播、`detectMilestonesAfterCheckin()` 偵測 + 排隊 toast；接到 `saveCheckinForm` / 刪除倒退
   - 場數門檻 `CHECKIN_THRESHOLDS = [5, 10]`（將來只往上加）；動畫選 ③ 派對狂歡；刪除語意採狀態反映而非永久解鎖
+  - 2026-12 改版（使用者定案，換季用）：場數里程碑**每季重算**並加「本季第一場」→ `[1, 5, 10]`、id `checkin-<球季>-<n>`；球場巡禮改**生涯累計**。細節見 [features.md](features.md)「我的：球季切換與往年球季」
   - **③ 主隊晉級擱置**：CPBL 上下半季規則尚未在 code 建模，且 2026 賽季 4 月才開季，最早 6 月底才會觸發
 - **Phase 2-C** — 尚未開始（年度回顧頁）
 - **Phase 4 ✅ 4-B 已上線**（2026-05-08，分支 `feat/phase4-cf-worker-auth`，9 commits 累積）
@@ -110,7 +111,7 @@
   - 年底 12 月彈出「你的年度回顧已生成」toast
 - ✅ **里程碑動畫**（Phase 2-D，2026-04-28 主程式上線）：
   - ✅ 第一次去新球場（`venue-{name}` toast）
-  - ✅ 累積打卡 5 / 10 場（`checkin-{N}` toast，閾值將來只往上加）
+  - ✅ 累積打卡 5 / 10 場（`checkin-{N}` toast，閾值將來只往上加）→ 2026-12 起每季重算、加「本季第一場」（`checkin-{球季}-{N}`）
   - ✅ 11 座球場全達標（`venue-all`）
   - ⬜ 支持球隊晉級（待 CPBL 上下半季規則 / 季後賽資格在 code 建模後再做）
 

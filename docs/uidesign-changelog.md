@@ -4,6 +4,24 @@ CPBL 2026 進場倒數網站的 commit 實作摘要、Bug 修正、開發教訓�
 
 ## Commit 實作紀錄
 
+### 2026-12-24 — 「我的」球季切換、每季重算的里程碑（分支 `feat/season-2027-rollover`，**還沒 merge**）
+
+2027 換季的準備。視覺稿 `design/season-2027-preview.html` 第 3、4 節，使用者 2026-12-23 定案（決定 1 選 D、決定 3 選 C＋「本季第一場」）。功能說明在 [features.md](features.md)「我的：球季切換與往年球季」。
+
+| 項目 | 做法 |
+|------|------|
+| 看往年 | `withSeason(年, fn)` 暫時把 `allGames`／`currentSeason()` 換成那一季，「我的」原有的統計、回顧、打卡紀錄直接重用，不另寫一套 |
+| 往年場次 | 讀 `data/seasons/<年>/games.json`，只有往年有打卡紀錄的人才讀 |
+| 新樣式 | `.my-seasonrow`／`.my-seg*`（球季切換）、`.sn-*`（本季卡、往年卡、打卡紀錄空白）、`.sm-*`（里程碑進度條）、`.vp-scope`／`.vp-yeartag`（球場巡禮的標籤）。圖示只用既有的 `bb-checkin`、`bb-favorite` 和隊徽 |
+| 場數門檻 | `[5, 10]` → `[1, 5, 10]`。2026-04 寫的「加更低值會讓老用戶補跳」實測不會：偵測只在「存檔前不到 n、存檔後達到 n」那一刻觸發，已經超過 1 場的人不會再跨過 1 |
+| 里程碑 id | `checkin-{N}` → `checkin-{球季}-{N}`（schema v4 遷移）；`venue-*` 不變，改看生涯 |
+
+#### 開發教訓
+
+- **Git Bash 的 `sed -i` 會把 CRLF 整份換成 LF**：`index.html` 工作區是 CRLF，用 `sed -i` 改完整份變 LF（git 因為 autocrlf 看不出差別，但工作區的檔已經變了）。改完跑 `unix2dos` 換回來，或一律用編輯工具改。
+- **「我的」的列表原本不會自己更新**：文件寫「存檔後列表自動更新」，實際上 `saveCheckinForm`／`deleteCheckinForm` 只呼叫 `render()`，沒有重畫「我的」。這次補上。文件寫的行為要實際點過才算數。
+- **預覽不放假比分**：模擬「已切到 2027」的預覽只放還沒打的場次；要驗證 2027 打卡後的行為，用自動測試裡的假資料跑，不放進給人看的頁面。
+
 ### 2026-04-28 — Phase 2-D 主程式實作（分支 `feat/phase2d-milestone-toast`）
 
 把 Phase 2-D 從「設計收斂」推進到「主程式上線」。設計分支 `feat/phase2d-confetti-preview` 已 merge 進 main（`4b54f86`），此分支從 main 拉出寫主程式，4 個 commit 推完。
