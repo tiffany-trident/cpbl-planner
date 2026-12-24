@@ -761,6 +761,87 @@ button.card-weather.clickable:active { transform: scale(0.96); }
 .my-placeholder-desc { font-size: 13px; line-height: 1.8; max-width: 360px; margin: 0 auto; }
 
 /* Phase 2-C 球季回顧（視覺稿 design/season-recap-preview.html） */
+/* ══ 「我的」球季切換＋這一季還沒打卡時的本季卡／往年卡、打卡紀錄空白提示（視覺稿 design/season-2027-preview.html 第 3 節）══ */
+.my-seasonrow { display: flex; align-items: center; gap: 14px; margin: 0 8px 14px; }
+.my-seasonrow-label { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 13px; font-weight: 500; color: #9B8E7E; letter-spacing: 2px; flex-shrink: 0; }
+.my-seg { display: inline-flex; background: #F0E9DD; border-radius: 12px; padding: 3px; gap: 2px; max-width: 100%; overflow-x: auto; }
+.my-seg-btn { border: none; background: transparent; padding: 7px 18px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 500; color: #7A6E5E; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+.my-seg-btn:hover { color: #4A3728; }
+.my-seg-btn.active { background: #FFF; color: #C2573A; box-shadow: 0 1px 3px rgba(0,0,0,0.08); font-weight: 600; cursor: default; }
+.my-seg-n { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: #9B8E7E; background: #FFF; border-radius: 9px; padding: 1px 7px; }
+.my-seg-btn.active .my-seg-n { background: #FDF6EE; color: #C2573A; }
+.sn-wrap { max-width: 1136px; margin: 0 auto; }
+.sn-shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sn-shelf.one { grid-template-columns: minmax(0, 580px); }
+.sn-card { position: relative; background: #FFF; border: 1px solid #F0E8DB; border-radius: 20px; padding: 22px 24px 20px; box-shadow: 0 3px 0 rgba(212,196,171,.25); min-height: 262px; display: flex; flex-direction: column; }
+.sn-card.album { overflow: hidden; background: var(--team-tint); border-color: var(--team-line); }
+.sn-top { display: flex; align-items: center; gap: 12px; position: relative; }
+.sn-ic { width: 48px; height: 48px; border-radius: 50%; background: #FFF5E6; border: 1px solid #F0D9B5; display: flex; align-items: center; justify-content: center; color: #C2573A; flex-shrink: 0; }
+.sn-ic svg { width: 26px; height: 26px; }
+.sn-ic.big { width: 64px; height: 64px; margin: 0 auto; }
+.sn-ic.big svg { width: 34px; height: 34px; }
+.sn-logo { width: 48px; height: 48px; border-radius: 50%; background: #FFF; border: 2px solid var(--team); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sn-logo img { margin-right: 0 !important; }
+.sn-logo.sm { width: 34px; height: 34px; border-width: 1.5px; }
+.sn-year { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 30px; color: #3D3122; letter-spacing: -1px; line-height: 1; }
+.sn-yearsub { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 12px; font-weight: 500; color: #9B8E7E; letter-spacing: 3px; margin-top: 5px; }
+.sn-tag { margin-left: auto; font-size: 12px; font-weight: 600; color: #4A8B5C; background: #EFF7EF; border: 1px solid #B7D9B7; border-radius: 12px; padding: 3px 12px; white-space: nowrap; }
+.sn-tag.prev { color: #8A7A64; background: rgba(255,255,255,.75); border-color: var(--team-line); }
+.sn-title { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-weight: 500; font-size: 24px; color: #3D3122; letter-spacing: 1.5px; margin-top: 20px; position: relative; }
+.sn-title b { font-family: 'Inter', sans-serif; font-weight: 800; color: #C2573A; }
+.sn-sub { font-size: 13.5px; color: #6B5F50; line-height: 1.75; margin-top: 6px; position: relative; }
+.sn-fav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 14px; font-size: 13.5px; color: #4A3728; background: #FFF9F0; border: 1px solid #F0DFB8; border-radius: 14px; padding: 8px 14px; align-self: flex-start; }
+.sn-fav svg { width: 18px; height: 18px; color: #C2573A; flex-shrink: 0; }
+.sn-fav b { color: #C2573A; font-weight: 700; }
+.sn-fav .sep { color: #D4C4AB; }
+.sn-foot { margin-top: auto; padding-top: 16px; position: relative; display: flex; align-items: center; gap: 16px; }
+.sn-btn { display: inline-block; padding: 10px 24px; background: #C2573A; color: #FFF; border: none; border-radius: 20px; font-size: 14px; font-family: inherit; text-decoration: none; cursor: pointer; transition: background 0.2s; }
+.sn-btn:hover { background: #A0432A; }
+.sn-btn.ghost { background: #FFF; color: #C2573A; border: 1px solid #E5D3B0; padding: 8px 18px; font-size: 13px; }
+.sn-btn.ghost:hover { background: #FFF5E6; }
+.sn-link { background: none; border: none; padding: 0; font-family: inherit; font-size: 14px; color: #C2573A; text-decoration: underline; cursor: pointer; }
+.sn-stamp { position: absolute; right: -16px; top: -12px; width: 128px; height: 128px; color: var(--team); opacity: .16; transform: rotate(-12deg); pointer-events: none; }
+.sn-empty { text-align: center; padding: 30px 8px 8px; }
+.sn-empty .t { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-weight: 500; font-size: 18px; color: #3D3122; letter-spacing: 1px; margin: 14px 0 6px; }
+.sn-empty .d { font-size: 13.5px; color: #6B5F50; line-height: 1.7; }
+.sn-prevrow { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 520px; margin: 26px auto 0; padding: 12px 18px; background: var(--team-tint); border: 1px solid var(--team-line); border-radius: 16px; font-family: inherit; font-size: 14px; color: #4A3728; text-align: left; cursor: pointer; }
+.sn-prevrow b { font-family: 'Inter', sans-serif; font-weight: 800; color: #C2573A; }
+.sn-go { margin-left: auto; font-size: 13px; color: #C2573A; font-weight: 600; white-space: nowrap; }
+@media (max-width: 768px) {
+  .my-seasonrow { margin: 0 4px 10px; }
+  .sn-shelf { grid-template-columns: 1fr; gap: 12px; }
+  .sn-card { min-height: 0; padding: 18px 18px 16px; }
+  .sn-title { margin-top: 14px; font-size: 22px; }
+  .sn-fav { row-gap: 2px; }
+  .sn-fav .sep { display: none; }
+  .sn-fav .wrap { flex-basis: 100%; padding-left: 24px; }
+}
+/* ══ 徽章分頁：本季進場里程碑（每季重算）＋球場巡禮改生涯累計（視覺稿第 4 節）══ */
+.vp-scope { font-size: 11.5px; font-weight: 600; letter-spacing: .5px; border-radius: 10px; padding: 2px 10px; white-space: nowrap; color: #7A5B2E; background: #FFF1D6; border: 1px solid #F0D9B5; }
+.vp-scope.season { color: #2F6B45; background: #EFF7EF; border-color: #B7D9B7; }
+.bd-wrap .vp-header-l { flex-wrap: wrap; }
+.sm-card { background: #FFF; border: 1px solid #F0E8DB; border-radius: 24px; padding: 24px 28px 22px; box-shadow: 0 2px 12px rgba(138,120,99,.08); margin-bottom: 18px; }
+.sm-card .vp-header { margin-bottom: 0; }
+.sm-card .vp-header-l svg { width: 26px; height: 26px; color: #C2573A; flex-shrink: 0; }
+.sm-track { position: relative; margin: 26px 56px 0 10px; height: 70px; }
+.sm-line { position: absolute; left: 0; right: 0; top: 9px; height: 6px; border-radius: 4px; background: #F0E3CA; }
+.sm-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #E2A36C 0%, #C2573A 100%); }
+.sm-node { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; white-space: nowrap; }
+.sm-node .dot { width: 24px; height: 24px; border-radius: 50%; background: #FFF; border: 3px solid #E0D2B4; box-sizing: border-box; }
+.sm-node.done .dot { background: #C2573A; border-color: #C2573A; box-shadow: 0 0 0 4px rgba(194,87,58,.15); }
+.sm-node .n { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-weight: 500; font-size: 14px; color: #4A3728; letter-spacing: .5px; margin-top: 2px; }
+.sm-node .m { font-size: 11.5px; color: #9B8E7E; margin-top: -3px; }
+.sm-node.done .m { color: #C2573A; font-weight: 600; }
+.vp-yeartag { position: absolute; top: 10px; left: 10px; font-size: 10.5px; font-weight: 700; color: #A86A2B; background: rgba(255,255,255,.8); border: 1px solid #F0D9B5; border-radius: 9px; padding: 1px 7px; letter-spacing: .3px; z-index: 2; }
+.vp-meta .s { font-style: normal; }
+.vp-retry { background: none; border: none; padding: 0; margin-left: 4px; font-family: inherit; font-size: 13px; color: #C2573A; text-decoration: underline; cursor: pointer; }
+@media (max-width: 768px) {
+  .sm-card { padding: 18px 16px 16px; border-radius: 20px; margin-bottom: 14px; }
+  .sm-track { margin: 22px 40px 0 6px; }
+  .vp-yeartag { top: 4px; left: 5px; font-size: 9px; padding: 0 5px; }
+  .vp-meta.split .s { display: none; }
+  .vp-meta.split span { display: block; }
+}
 .my-tab .new { display: inline-block; font-size: 9.5px; font-weight: 700; color: #FFF; background: #C2573A; border-radius: 6px; padding: 0 5px; margin-left: 4px; vertical-align: 2px; letter-spacing: .5px; }
 .rc-wrap { max-width: 1136px; margin: 0 auto; }
 .rc-cover { position: relative; background: #FFF9F0; border: 1px solid #F0DFB8; border-radius: 22px; padding: 30px 32px 26px; display: flex; align-items: center; gap: 24px; overflow: hidden; }
@@ -1423,7 +1504,7 @@ button.card-weather.clickable:active { transform: scale(0.96); }
     <svg class="deco-wave" viewBox="0 0 40 10" fill="none" aria-hidden="true"><path d="M1 5 Q 5 1, 10 5 T 20 5 T 30 5 T 39 5" stroke="#8A7863" stroke-width="1.6" stroke-linecap="round"/></svg>
     <img class="tw-emoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/2b50.svg" alt="">
   </div>
-  <div>CPBL 2026 · 享受每一場比賽的美好時光</div>
+  <div id="footer-season">CPBL 2026 · 享受每一場比賽的美好時光</div>
   <div class="footer-copy">資料來源：中華職棒大聯盟</div>
   <div class="footer-copy">球場圖示：<a href="https://www.flaticon.com/free-icon/stadium_484466" target="_blank" rel="noopener" style="color:#6B5F50; text-decoration:underline;">Freepik</a>（來自 Flaticon）</div>
 </div>
@@ -1559,7 +1640,14 @@ const WEATHER_CACHE_TTL = 3 * 60 * 60 * 1000; // 3 小時
 
 let allGames = [];
 // 半季戰績：sno ≤ 180 為上半季、≥ 181 為下半季（分界依 2026 賽程實測，補賽沿用原 sno 故自動歸回原半季）
-const FIRST_HALF_MAX_SNO = 180;
+// 分季記錄（「我的」看往年的球季回顧時要用那一季的分界）；沒列到的球季沿用最近一季，換季時對照新賽程補一行
+const FIRST_HALF_MAX_SNO = { '2026': 180 };
+function firstHalfMaxSno() {
+  const y = currentSeason();
+  if (FIRST_HALF_MAX_SNO[y]) return FIRST_HALF_MAX_SNO[y];
+  const known = Object.keys(FIRST_HALF_MAX_SNO).sort();
+  return FIRST_HALF_MAX_SNO[known.filter(k => k <= y).pop() || known[0]];
+}
 let currentHalf = null;        // 'first' | 'second' | 'full'，null 時 buildStandings 依當天日期決定預設
 let standingsTabsBound = false;
 let statusFilter = 'future'; // 'all' | 'future' | 'past'
@@ -1567,10 +1655,10 @@ let weatherCache = {};      // { stadium: { data, ts } }
 let weatherLoading = false;
 let themeDaysData = {};     // { "YYYY-MM-DD": [{home_team, title, subtitle, source_url}, ...] }
 
-// ── 使用者個人化資料（Phase 1 Schema v1，Phase 2-D 升 v2 加 shownMilestones，v3 場次 key 加球季年份）──
+// ── 使用者個人化資料（Phase 1 Schema v1，Phase 2-D 升 v2 加 shownMilestones，v3 場次 key 加球季年份，v4 進場里程碑 id 加球季）──
 // 儲存於 localStorage，未來 Phase 4 跨裝置同步會沿用此 schema
 const USER_STORE_KEY = 'cpbl_planner_v1';
-const USER_STORE_VERSION = 3;
+const USER_STORE_VERSION = 4;
 
 function defaultUserState() {
   return {
@@ -1579,7 +1667,8 @@ function defaultUserState() {
     favorites: [],                   // ['2026-001', ...] 場次收藏（Phase 1-⭐），key 見 userGameKey()
     checkins: {},                    // { '2026-001': {seat, companions, rating, note, photo, createdAt} }（Phase 1-📍）
     lastFilter: null,                // 上次篩選條件（Phase 1-篩選記憶）
-    shownMilestones: {}              // { milestoneId: timestamp } 已跳過的里程碑（Phase 2-D，防重播）
+    shownMilestones: {}              // { milestoneId: timestamp } 已跳過的里程碑（Phase 2-D，防重播）。
+                                     // 進場場數每季重算：'checkin-2027-5'；球場是生涯累計、不分季：'venue-天母'、'venue-all'
   };
 }
 
@@ -1587,12 +1676,18 @@ function migrateUserState(data) {
   // 升版規則：v1 → v2 補 shownMilestones（預設空物件 = 全部尚未觸發）
   //          v2 → v3 打卡／收藏 key 加球季年份（'001' → '2026-001'）。v3 以前只有 2026 球季，
   //          沒年份的 key 一律視為 2026；已帶年份的不動，所以重跑（例如 syncPull 拉到舊資料）也安全
+  //          v3 → v4 進場里程碑改成每季重算，紀錄 id 加球季（'checkin-5' → 'checkin-2026-5'）。
+  //          v4 以前只有 2026 球季；球場的 id（'venue-…'）是生涯累計，不動。同樣可重跑
   const defaults = defaultUserState();
   if (!data || typeof data !== 'object') return defaults;
   const seasonize = k => /^\d{4}-/.test(k) ? k : '2026-' + k;
   const checkins = {};
   Object.keys(data.checkins || {}).forEach(k => { checkins[seasonize(k)] = data.checkins[k]; });
   const favorites = [...new Set((Array.isArray(data.favorites) ? data.favorites : []).map(seasonize))];
+  const shown = {};
+  Object.keys(data.shownMilestones || {}).forEach(k => {
+    shown[/^checkin-\d+$/.test(k) ? k.replace('checkin-', 'checkin-2026-') : k] = data.shownMilestones[k];
+  });
   // 合併：預設欄位打底 + 已存欄位覆蓋，並強制當前 version
   return {
     ...defaults,
@@ -1600,7 +1695,7 @@ function migrateUserState(data) {
     profile: { ...defaults.profile, ...(data.profile || {}) },
     favorites,
     checkins,
-    shownMilestones: { ...defaults.shownMilestones, ...(data.shownMilestones || {}) },
+    shownMilestones: { ...defaults.shownMilestones, ...shown },
     version: USER_STORE_VERSION
   };
 }
@@ -1634,29 +1729,86 @@ function saveUserState(state) {
 let userState = loadUserState();
 
 // 打卡／收藏的 key = 球季年份 + sno。CPBL 每季 sno 從 001 重編，只存 sno 會讓新球季撞到舊紀錄
-// 球季取賽程第一場的年份（RAW_DATA 在下方宣告，這些函式只在載入完成後呼叫）
-function currentSeason() {
+// siteSeason()：網站現在顯示的球季 = 賽程第一場的年份（RAW_DATA 在下方宣告，這些函式只在載入完成後呼叫）
+// currentSeason()：現在在算哪一季。平常等於 siteSeason()；「我的」切到往年時，withSeason() 執行期間是那一季
+function siteSeason() {
   return RAW_DATA.length ? RAW_DATA[0][0].slice(0, 4) : String(new Date().getFullYear());
 }
+let seasonCtx = null;            // withSeason() 執行期間的球季，平常是 null
+let siteGames = [];              // 網站這一季的場次（loadData 建好後不變；allGames 平常就指向它）
+const seasonGamesCache = {};     // 往年場次 { '2026': [...] }：讀 data/seasons/<年>/games.json 後整理成和 allGames 一樣的物件
+const seasonGamesState = {};     // { '2026': 'loading' | 'ready' | 'error' }
+function currentSeason() { return seasonCtx || siteSeason(); }
+
+// 在某一季的資料上執行 fn：把 allGames 和 currentSeason() 暫時換成那一季，跑完換回來。
+// 「我的」的統計、回顧、打卡紀錄都直接讀 allGames／seasonCheckins()，所以看往年不用另外寫一套。
+// fn 必須是同步的，裡面不要呼叫 render()（賽程頁永遠是 siteSeason）。
+// 該季場次還沒讀到時用空陣列，寧可找不到場次，也不要拿別季同編號的場次來用。
+function withSeason(season, fn) {
+  if (!season || season === currentSeason()) return fn();
+  const prevCtx = seasonCtx, prevGames = allGames;
+  seasonCtx = season === siteSeason() ? null : season;
+  allGames = season === siteSeason() ? siteGames : (seasonGamesCache[season] || []);
+  try { return fn(); } finally { seasonCtx = prevCtx; allGames = prevGames; }
+}
+
 // 同一 sno 可能有多筆：延賽（gr=1）、保留（gr=2）、補賽／續賽完賽（gr=0），見 docs/data-source.md。
 // 打卡、收藏、戰績頁用 sno 找場次時一律取代表那筆：完賽 > 最新一筆未延賽 > 任一筆
 function gameBySno(sno) {
   const rows = allGames.filter(g => g.sno === sno);
   return rows.find(g => g.completed) || rows.filter(g => !g.postponed).pop() || rows.pop() || null;
 }
-function userGameKey(sno) { return currentSeason() + '-' + sno; }
-// 本季的打卡 { sno: checkin } — 畫面與統計只看本季，往年紀錄留在 userState 不動
-function seasonCheckins() {
-  const prefix = currentSeason() + '-';
+function userGameKey(sno, season) { return (season || currentSeason()) + '-' + sno; }
+// 某一季的打卡 { sno: checkin }（不給球季 = currentSeason()）。畫面與統計一次只看一季
+function seasonCheckins(season) {
+  const prefix = (season || currentSeason()) + '-';
   const out = {};
   Object.keys(userState.checkins).forEach(k => {
     if (k.startsWith(prefix)) out[k.slice(prefix.length)] = userState.checkins[k];
   });
   return out;
 }
-function seasonFavorites() {
-  const prefix = currentSeason() + '-';
+function seasonFavorites(season) {
+  const prefix = (season || currentSeason()) + '-';
   return userState.favorites.filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length));
+}
+
+// ── 往年球季（「我的」的球季切換、球場巡禮的生涯累計用）──
+// 有打卡紀錄的往年球季，新到舊；不含網站現在這一季
+function pastCheckinSeasons() {
+  const site = siteSeason(), seen = new Set();
+  Object.keys(userState.checkins).forEach(k => {
+    if (/^\d{4}-/.test(k) && k.slice(0, 4) < site) seen.add(k.slice(0, 4));
+  });
+  return [...seen].sort().reverse();
+}
+// 往年場次只在有打卡紀錄時才讀（一季一個檔，讀過就留在記憶體）。讀完或失敗都重畫「我的」
+// retryFailed：上次讀取失敗的再試一次。只在使用者有動作時傳（進「我的」、開打卡視窗、按重試），
+// 重畫時不傳，免得一直失敗時無限重抓
+function ensurePastSeasonsLoaded(retryFailed) {
+  pastCheckinSeasons().forEach(y => {
+    if (seasonGamesState[y] && !(retryFailed && seasonGamesState[y] === 'error')) return;
+    seasonGamesState[y] = 'loading';
+    fetch('data/seasons/' + y + '/games.json')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(data => {
+        seasonGamesCache[y] = buildGames(data.games || []);
+        seasonGamesState[y] = 'ready';
+      })
+      .catch(() => { seasonGamesState[y] = 'error'; })
+      .then(onPastSeasonLoaded);
+  });
+}
+function retryPastSeason() {
+  ensurePastSeasonsLoaded(true);
+  renderMyView();
+}
+function onPastSeasonLoaded() {
+  const myEl = document.getElementById('my-view');
+  if (myEl && myEl.style.display !== 'none') renderMyView();
+}
+function pastSeasonsReady() {
+  return pastCheckinSeasons().every(y => seasonGamesState[y] === 'ready');
 }
 
 // ── Phase 4 sync layer（slice #7 後：HTTP backend + session 管理；未登入時 sync 為 no-op）──
@@ -2862,18 +3014,19 @@ const RAW_DATA = [
 ];
 
 // ── 載入資料 ──
-function loadData() {
+// 把賽程列整理成場次物件、依日期時間排序。rows = RAW_DATA（網站這一季）或 data/seasons/<年>/games.json 的 games（往年）
+function buildGames(rows) {
   const today = new Date(); today.setHours(0,0,0,0);
   const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
   // 補賽偵測：被延賽（gr=1）的場次編號，其同 sno 的另一筆（gr≠1）就是補賽
-  const postponedSnos = new Set(RAW_DATA.filter(r => r[11] === '1').map(r => r[12]));
+  const postponedSnos = new Set(rows.filter(r => r[11] === '1').map(r => r[12]));
   // 保留比賽（gr=2）：比賽已開打但中止，擇日從中止點續打。官方同 sno 會再給一筆 gr=0 續賽完賽紀錄
   // （該筆 GameDateTimeS 仍是原本那天、GameDateTimeE 才是續賽日），故 gr=2 那筆是「半場紀錄」。
   const suspendedSnos = new Map();   // sno -> 保留（中止）當天日期
-  RAW_DATA.filter(r => r[11] === '2').forEach(r => suspendedSnos.set(r[12], r[0]));
+  rows.filter(r => r[11] === '2').forEach(r => suspendedSnos.set(r[12], r[0]));
   const finalDates = new Map();      // sno -> 完賽日期（含續賽）
-  RAW_DATA.filter(r => r[11] === '0').forEach(r => finalDates.set(r[12], r[0]));
-  allGames = RAW_DATA.map(r => {
+  rows.filter(r => r[11] === '0').forEach(r => finalDates.set(r[12], r[0]));
+  return rows.map(r => {
     const [date, time, visitor, home, field, vScore, hScore, wp, lp, sv, mvp, gr, sno] = r;
     const d = new Date(date + 'T00:00:00');
     const dow = d.getDay();
@@ -2907,6 +3060,23 @@ function loadData() {
       suspendedDate: isResumed ? suspendedSnos.get(sno) : '',
     };
   }).sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.time < b.time ? -1 : 1);
+}
+
+// 畫面上固定寫年份的地方（頁籤標題、Nav、Hero 小標、季後賽區標題、頁尾）跟著網站這一季走。
+// HTML 裡仍寫著年份當預設值；換季時一併改掉，免得載入瞬間先閃一下舊年份（見 docs/season-rollover.md）
+function applySeasonLabels() {
+  const y = siteSeason();
+  document.title = 'CPBL ' + y + ' 進場倒數';
+  const set = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+  set('.nav-title', 'CPBL ' + y);
+  set('#hero-eyebrow', '中華職棒一軍例行賽 · ' + y);
+  set('#po-zone .section-header-title', y + ' 季後賽');
+  set('#footer-season', 'CPBL ' + y + ' · 享受每一場比賽的美好時光');
+}
+
+function loadData() {
+  allGames = siteGames = buildGames(RAW_DATA);
+  applySeasonLabels();
   bindStandingsTabs();
   buildStandings();
   buildHeroInfo();
@@ -3097,7 +3267,7 @@ function renderPostseasonZone() {
     const order = C.teams.slice().sort((x, y) => (x === seeds.bye ? -1 : y === seeds.bye ? 1 : seeds.rank(x) - seeds.rank(y)));
     order.kind = 'C';
     const st = stateOf('C', C);
-    cHtml = '<div class="po-series ' + st + '">' + (C.champ ? '<div class="po-stamp">總冠軍<small>2026</small></div>' : '') +
+    cHtml = '<div class="po-series ' + st + '">' + (C.champ ? '<div class="po-stamp">總冠軍<small>' + siteSeason() + '</small></div>' : '') +
       '<div class="po-s-head"><div><div class="po-s-title">台灣大賽</div><div class="po-s-fmt">七戰四勝・' + dateRange('C') + '</div></div>' +
       '<span class="po-pill">' + (st === 'done' ? '已結束' : st === 'live' ? '進行中' : dateRange('C').split('–')[0] + ' 開打') + '</span></div>' +
       order.map(t => teamRow(t, C.wins[t], { ahead: C.wins[t] > C.wins[order.find(x => x !== t)], out: C.champ && C.champ !== t, meta: t === seeds.bye ? byeMeta(t) : eResult(t) })).join('') +
@@ -3112,7 +3282,7 @@ function renderPostseasonZone() {
   }
 
   const champBanner = C && C.champ
-    ? '<div class="po-champ"><img src="' + (TEAM_LOGO[C.champ] || '') + '" alt=""><div><div class="k">2026 中華職棒總冠軍</div>' +
+    ? '<div class="po-champ"><img src="' + (TEAM_LOGO[C.champ] || '') + '" alt=""><div><div class="k">' + siteSeason() + ' 中華職棒總冠軍</div>' +
       '<div class="t" style="color:' + (C.champ === '中信兄弟' ? '#B58A00' : getTeamColor(C.champ)) + '">' + (TEAM_SHORT[C.champ] || C.champ) + '</div></div></div>'
     : '';
   body.innerHTML = '<div class="po-bracket">' + (eHtml || '<div></div>') + '<div class="po-link"></div>' + cHtml + '</div>' + champBanner;
@@ -3155,14 +3325,14 @@ function buildHeroPostseason(todayStr) {
   const set = (id, html, show) => { const el = document.getElementById(id); if (!el) return; if (html !== null) el.innerHTML = html; el.style.display = show === false ? 'none' : ''; };
   const eyebrow = document.getElementById('hero-eyebrow');
   if (C && C.champ) {
-    if (eyebrow) eyebrow.textContent = '中華職棒 · 2026';
+    if (eyebrow) eyebrow.textContent = '中華職棒 · ' + siteSeason();
     set('hero-today-item', '🏆 總冠軍 <span class="hero-info-status">' + (TEAM_SHORT[C.champ] || C.champ) + '</span>');
     set('hero-remain-item', null, false);
     set('hero-remain-sep', null, false);
-    set('hero-status', '2026 球季已結束');
+    set('hero-status', siteSeason() + ' 球季已結束');
     return;
   }
-  if (eyebrow) eyebrow.textContent = '中華職棒季後賽 · 2026';
+  if (eyebrow) eyebrow.textContent = '中華職棒季後賽 · ' + siteSeason();
   const todayCount = allGames.filter(g => g.isPost && g.date === todayStr && !g.postponed).length;
   set('hero-today-item', '⚾ 今日 <span class="hero-info-num" id="hero-today-count">' + todayCount + '</span> 場');
   const nx = nextPostGame();
@@ -3193,7 +3363,7 @@ function renderNextOpener() {
   const days = o ? Math.round((new Date(o.date + 'T00:00:00') - today) / 86400000) : -1;
   // 只在「本季已結束、網站還沒切到下一季、開幕日還沒過」時顯示。
   // 這裡只管內容：清空後由 CSS :empty 收起；display 留給 switchView（只在賽程頁出現，「我的」「新聞」、Box 頁不出現）
-  if (!o || currentSeason() >= o.season || !recapIsOffseason() || days < 0) {
+  if (!o || siteSeason() >= o.season || !recapIsOffseason() || days < 0) {
     el.innerHTML = '';
     return;
   }
@@ -3221,7 +3391,7 @@ function renderNextOpener() {
 // 半季歸屬：一律用 sno 判斷（補賽沿用原 sno，故自動算回原半季，比用日期切穩）
 function gameHalf(g) {
   if (g.isPost) return 'post';   // 季後賽不屬於任一半季
-  return parseInt(g.sno, 10) <= FIRST_HALF_MAX_SNO ? 'first' : 'second';
+  return parseInt(g.sno, 10) <= firstHalfMaxSno() ? 'first' : 'second';
 }
 // 某半季是否已有隊伍「數學封王」（勝率第一無法再被追過），回傳該隊名或 null。
 // 判定：第一名在「自己剩餘全輸、對手剩餘全贏」的最壞情況下，勝率仍嚴格高於所有對手 → 封王。
@@ -3317,7 +3487,7 @@ function buildStandings() {
   const hasPost = allGames.some(g => g.isPost);
   renderPostseasonSeats(secondHalfStart && todayStr >= secondHalfStart && !hasPost);
   const subEl = document.getElementById('standings-sub');
-  if (subEl) subEl.textContent = isPostseasonPeriod() ? '2026 例行賽・已結束' : '2026 例行賽';
+  if (subEl) subEl.textContent = siteSeason() + (isPostseasonPeriod() ? ' 例行賽・已結束' : ' 例行賽');
   const poMarks = {};
   if (hasPost && currentHalf === 'full') {
     const seeds = postseasonSeeds();
@@ -3589,16 +3759,24 @@ function getSelectedTeams(containerId) {
 
 // ── 觀戰打卡（Phase 1）──
 let currentCheckinSno = null;
+let currentCheckinSeason = null;   // 打卡視窗開的是哪一季的場次（賽程頁 = 網站這一季；「我的」切到往年時是那一季）
 
 function isCheckedIn(sno) {
   return !!sno && !!userState.checkins[userGameKey(sno)];
 }
+function isMyViewOpen() {
+  const el = document.getElementById('my-view');
+  return !!el && el.style.display !== 'none';
+}
 
-function openCheckinModal(sno) {
-  const g = gameBySno(sno);
+function openCheckinModal(sno, season) {
+  season = season || siteSeason();
+  const g = withSeason(season, () => gameBySno(sno));
   if (!g) return;
+  ensurePastSeasonsLoaded(true);   // 球場里程碑要看生涯紀錄：往年場次上次沒讀到的話，趁現在再試一次
   currentCheckinSno = sno;
-  const existing = userState.checkins[userGameKey(sno)];
+  currentCheckinSeason = season;
+  const existing = userState.checkins[userGameKey(sno, season)];
 
   // 場次資訊
   const info = document.getElementById('ci-game-info');
@@ -3653,39 +3831,46 @@ function closeCheckinModal() {
   document.getElementById('ci-overlay').setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   currentCheckinSno = null;
+  currentCheckinSeason = null;
 }
 
 function saveCheckinForm() {
   if (!currentCheckinSno) return;
   const sno = currentCheckinSno;
+  const season = currentCheckinSeason || siteSeason();
   const seats = [...document.querySelectorAll('#ci-seats .ci-chip.active')].map(c => c.dataset.seat);
   const companions = document.getElementById('ci-companions').value.trim();
   const note = document.getElementById('ci-note').value.trim();
   const rating = document.querySelectorAll('#ci-stars .ci-star.active').length;
-  const prev = userState.checkins[userGameKey(sno)];
-  // Phase 2-D：偵測里程碑前的快照（本季打卡，後續只看 keys 與 sno→field）
-  const prevCheckins = seasonCheckins();
-  userState.checkins[userGameKey(sno)] = {
-    seat: seats,
-    companions,
-    rating,
-    note,
-    photo: null,
-    createdAt: prev?.createdAt || Date.now(),
-    updatedAt: Date.now()
-  };
-  saveUserState(userState);
-
-  // Phase 2-D：偵測新里程碑（編輯既有打卡時 prevCount/newCount 相同 → 自然不會觸發）
-  const newMilestones = detectMilestonesAfterCheckin(sno, prevCheckins);
-  if (newMilestones.length > 0) {
-    const now = Date.now();
-    newMilestones.forEach(id => { userState.shownMilestones[id] = now; });
+  // 這場屬於哪一季，就在那一季的資料上存檔、算里程碑（進場場數每季重算）
+  const newMilestones = withSeason(season, () => {
+    const prev = userState.checkins[userGameKey(sno)];
+    // Phase 2-D：偵測里程碑前的快照（該季打卡，後續只看 keys）
+    const prevCheckins = seasonCheckins();
+    userState.checkins[userGameKey(sno)] = {
+      seat: seats,
+      companions,
+      rating,
+      note,
+      photo: null,
+      createdAt: prev?.createdAt || Date.now(),
+      updatedAt: Date.now()
+    };
     saveUserState(userState);
-  }
+
+    // Phase 2-D：偵測新里程碑（編輯既有打卡時場數不變 → 自然不會觸發）
+    const found = detectMilestonesAfterCheckin(sno, prevCheckins);
+    if (found.length > 0) {
+      const now = Date.now();
+      found.forEach(id => { userState.shownMilestones[id] = now; });
+      saveUserState(userState);
+    }
+    return found;
+  });
 
   closeCheckinModal();
   render();
+  if (isMyViewOpen()) renderMyView();   // 從「我的 → 打卡紀錄」改的，列表要跟著更新
 
   if (newMilestones.length > 0) enqueueMilestones(newMilestones);
 }
@@ -3694,34 +3879,37 @@ function deleteCheckinForm() {
   if (!currentCheckinSno) return;
   if (!confirm('確定刪除這場比賽的打卡紀錄嗎？')) return;
   const sno = currentCheckinSno;
-  const deletedGame = gameBySno(sno);
-  const deletedVenue = deletedGame ? deletedGame.field : null;
-  delete userState.checkins[userGameKey(sno)];
-  // Phase 2-D：刪除後同步倒退 shownMilestones，讓不再達標的可重新觸發
-  cleanupShownMilestonesAfterDelete(deletedVenue);
-  saveUserState(userState);
+  const season = currentCheckinSeason || siteSeason();
+  withSeason(season, () => {
+    const deletedGame = gameBySno(sno);
+    const deletedVenue = deletedGame ? deletedGame.field : null;
+    delete userState.checkins[userGameKey(sno)];
+    // Phase 2-D：刪除後同步倒退 shownMilestones，讓不再達標的可重新觸發
+    cleanupShownMilestonesAfterDelete(deletedVenue);
+    saveUserState(userState);
+  });
   closeCheckinModal();
   render();
+  if (isMyViewOpen()) renderMyView();
 }
 
+// 在被刪那筆打卡所屬的球季裡執行（withSeason）
 function cleanupShownMilestonesAfterDelete(deletedVenue) {
   const shown = userState.shownMilestones;
   if (!shown) return;
-  const checkins = seasonCheckins();
-  const newCount = Object.keys(checkins).length;
-  // 場數倒退：低於門檻的清掉
+  const season = currentSeason();
+  const newCount = Object.keys(seasonCheckins()).length;
+  // 場數倒退：該季低於門檻的清掉
   CHECKIN_THRESHOLDS.forEach(n => {
-    if (newCount < n) delete shown['checkin-' + n];
+    if (newCount < n) delete shown['checkin-' + season + '-' + n];
   });
-  // 球場倒退：被刪的球場現在 0 場 → 清掉
-  if (deletedVenue && VENUES_2026.includes(deletedVenue)) {
-    if (countCheckinsForVenue(checkins, deletedVenue) === 0) {
-      delete shown['venue-' + deletedVenue];
-    }
-  }
+  // 球場是生涯累計：要每一季的場次都讀到了才判斷，免得把往年去過的球場誤當成沒去過
+  if (!pastSeasonsReady()) return;
+  const visited = careerVenueCounts();
+  // 球場倒退：被刪的球場生涯變 0 場 → 清掉
+  if (deletedVenue && !visited[deletedVenue]) delete shown['venue-' + deletedVenue];
   // 大滿貫倒退：任一球場破洞就清掉
-  const hasAllVenues = VENUES_2026.every(v => countCheckinsForVenue(checkins, v) > 0);
-  if (!hasAllVenues) delete shown['venue-all'];
+  if (!careerVenueList().every(v => visited[v])) delete shown['venue-all'];
 }
 
 // ── 場次收藏（Phase 1）──
@@ -3729,10 +3917,12 @@ function isFavorited(sno) {
   return !!sno && userState.favorites.includes(userGameKey(sno));
 }
 
-function toggleFavorite(sno) {
+// season：從「我的」往年球季的收藏清單取消時傳那一季；賽程頁不傳 = 網站這一季
+function toggleFavorite(sno, season) {
   if (!sno) return;
-  const idx = userState.favorites.indexOf(userGameKey(sno));
-  if (idx === -1) userState.favorites.push(userGameKey(sno));
+  const key = userGameKey(sno, season || siteSeason());
+  const idx = userState.favorites.indexOf(key);
+  if (idx === -1) userState.favorites.push(key);
   else userState.favorites.splice(idx, 1);
   saveUserState(userState);
   render();
@@ -4206,11 +4396,11 @@ function render() {
         : (statusFilter === 'future' && kindFilter === 'post' && !allGames.some(g => g.isPost))
           ? '季後賽賽程尚未公布'
         : (statusFilter === 'future' && isSeasonOver() && kindFilter === 'regular' && allGames.some(g => g.isPost && g.isFuture && !g.postponed))
-          ? '2026 例行賽已全部結束 — 切到「季後賽」看接下來的比賽'
+          ? siteSeason() + ' 例行賽已全部結束 — 切到「季後賽」看接下來的比賽'
         : (statusFilter === 'future' && isSeasonOver() && !allGames.some(g => g.isPost))
-          ? '2026 例行賽已全部結束 — 切到「已結束」回顧整季比賽'
+          ? siteSeason() + ' 例行賽已全部結束 — 切到「已結束」回顧整季比賽'
         : (statusFilter === 'future' && isSeasonOver())
-          ? '2026 球季比賽已全部結束 — 切到「已結束」回顧整季比賽'
+          ? siteSeason() + ' 球季比賽已全部結束 — 切到「已結束」回顧整季比賽'
           : '沒有符合條件的場次';
     emptyTable.style.display = '';
     emptyCard.style.display = '';
@@ -4473,17 +4663,43 @@ document.getElementById('sync-overlay').addEventListener('click', function(e) {
 document.getElementById('my-view-body').addEventListener('click', function(e) {
   const action = e.target.closest('[data-main-action]')?.dataset.mainAction;
   if (action === 'setup' || action === 'switch') { showMainTeamModal(); return; }
+  // 球季切換（最上面那排、往年卡的「打開這一季」、打卡紀錄空白時的「切到 2026」）
+  const seasonBtn = e.target.closest('[data-my-season]');
+  if (seasonBtn) {
+    e.preventDefault();
+    switchMySeason(seasonBtn.dataset.mySeason, seasonBtn.dataset.myTabTarget);
+    return;
+  }
+  const gotoTab = e.target.closest('[data-my-goto]');
+  if (gotoTab) {
+    e.preventDefault();
+    const tabBtn = document.querySelector('.my-tab[data-my-tab="' + gotoTab.dataset.myGoto + '"]');
+    if (tabBtn) tabBtn.click();
+    return;
+  }
+  const retryBtn = e.target.closest('[data-my-retry]');
+  if (retryBtn) { retryPastSeason(); return; }
+  // 本季卡的「看賽程」：回主畫面並捲到賽程總覽（#games 在「我的」開著時是隱藏的，瀏覽器自己捲不到）
+  if (e.target.closest('[data-my-schedule]')) {
+    e.preventDefault();
+    switchView('main');
+    history.replaceState(null, '', location.pathname + location.search);
+    const gamesEl = document.getElementById('games');
+    if (gamesEl) gamesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  // 收藏、打卡紀錄都屬於「我的」正在看的那一季
   const favBtn = e.target.closest('.card-fav-btn');
   if (favBtn) {
     e.preventDefault();
     e.stopPropagation();
-    toggleFavorite(favBtn.dataset.favSno);
+    toggleFavorite(favBtn.dataset.favSno, myViewSeason());
     return;
   }
   const ckRow = e.target.closest('.ck-row');
   if (ckRow && ckRow.dataset.ckSno) {
     e.preventDefault();
-    openCheckinModal(ckRow.dataset.ckSno);
+    openCheckinModal(ckRow.dataset.ckSno, myViewSeason());
     return;
   }
 });
@@ -4492,7 +4708,7 @@ document.getElementById('my-view-body').addEventListener('keydown', function(e) 
   const ckRow = e.target.closest('.ck-row');
   if (ckRow && ckRow.dataset.ckSno) {
     e.preventDefault();
-    openCheckinModal(ckRow.dataset.ckSno);
+    openCheckinModal(ckRow.dataset.ckSno, myViewSeason());
   }
 });
 
@@ -4550,7 +4766,7 @@ function switchView(view) {
   if (newsLink) newsLink.classList.toggle('active', showNews);
   const schedLink = document.getElementById('nav-schedule-link');
   if (schedLink) schedLink.classList.toggle('active', !showMy && !showNews);
-  if (showMy) renderMyView();
+  if (showMy) { ensurePastSeasonsLoaded(true); renderMyView(); }
   if (showNews) renderNewsView();
 }
 
@@ -4588,7 +4804,7 @@ function renderBoxView(sno) {
   if (boxCache[sno]) { body.innerHTML = backBar + buildBoxHtml(sno, boxCache[sno]); bind(); return; }
   body.innerHTML = backBar + '<div class="box-loading">載入戰績表中…</div>';
   bind();
-  fetch('data/seasons/' + currentSeason() + '/box/' + sno + '.json', { cache: 'no-cache' })
+  fetch('data/seasons/' + siteSeason() + '/box/' + sno + '.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(data => {
       boxCache[sno] = data;
@@ -5021,44 +5237,151 @@ function calcMainTeamFieldStats() {
 
 let currentMyTab = 'stats';
 let myTabChosen = false;   // 使用者本次瀏覽是否自己點過「我的」分頁
+let mySeasonSel = null;    // 「我的」正在看的往年球季；null = 網站這一季（預設）
+
+function myViewSeason() { return mySeasonSel || siteSeason(); }
+
+// 換球季：分頁回到那一季的預設（往年、休賽期 → 球季回顧；其餘 → 統計），除非指定要開哪一頁
+function switchMySeason(season, tab) {
+  const next = season === siteSeason() ? null : season;
+  if (next === mySeasonSel && !tab) return;
+  mySeasonSel = next;
+  myTabChosen = !!tab;
+  currentMyTab = tab || 'stats';
+  renderMyView();
+}
 
 function renderMyView() {
   const body = document.getElementById('my-view-body');
   if (!body) return;
   const mainTeam = userState.profile.mainTeam;
-  const checkinsCount = Object.keys(seasonCheckins()).length;
   if (!mainTeam) {
     body.innerHTML = renderMyEmptyState('noTeam');
     return;
   }
-  if (checkinsCount === 0) {
-    body.innerHTML = renderMyEmptyState('noCheckins');
+  ensurePastSeasonsLoaded();
+  const past = pastCheckinSeasons();
+  if (mySeasonSel && !past.includes(mySeasonSel)) mySeasonSel = null;   // 那一季的打卡刪光了 → 回到本季
+  const season = myViewSeason();
+  const seasonRow = renderMySeasonRow(season, past);
+  if (season !== siteSeason() && seasonGamesState[season] !== 'ready') {
+    body.innerHTML = seasonRow + renderMySeasonPending(season);
     return;
   }
-  // 休賽期第一次打開「我的」預設停在球季回顧（使用者自己點過分頁就尊重選擇）
-  if (!myTabChosen && recapIsOffseason()) currentMyTab = 'recap';
-  body.innerHTML = renderMyShell();
+  body.innerHTML = seasonRow + withSeason(season, () => {
+    const hasCheckins = Object.keys(seasonCheckins()).length > 0;
+    // 休賽期（往年一律算）第一次打開預設停在球季回顧；使用者自己點過分頁就尊重選擇
+    if (!myTabChosen && hasCheckins && recapIsOffseason()) currentMyTab = 'recap';
+    if (!hasCheckins && currentMyTab === 'recap') currentMyTab = 'stats';   // 還沒打卡的球季沒有回顧分頁
+    return renderMyShell(hasCheckins, past);
+  });
   bindMyTabEvents();
   if (currentMyTab === 'recap') onRecapShown();
 }
 
-function renderMyShell() {
-  const stats = calcMainTeamFieldStats();
-  const statsPanelHtml = stats.total === 0
-    ? renderMyEmptyState('noMainTeamCheckins')
-    : renderMainTeamBigCard(stats);
-  const badgesPanelHtml = renderVenuePilgrimage();
-  const timelinePanelHtml = renderCheckinsList();
+// 最上面一排球季切換。只有往年有打卡紀錄的人才看得到（從沒打過卡、或只有本季紀錄 → 不出現）
+function renderMySeasonRow(active, past) {
+  if (!past.length) return '';
+  const btn = y => {
+    const n = Object.keys(seasonCheckins(y)).length;
+    return '<button type="button" class="my-seg-btn' + (y === active ? ' active' : '') + '" data-my-season="' + y + '"' +
+      (y === active ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + y +
+      (n ? '<span class="my-seg-n">' + n + ' 場</span>' : '') + '</button>';
+  };
+  return '<div class="my-seasonrow"><span class="my-seasonrow-label">球季</span>' +
+    '<div class="my-seg" role="group" aria-label="球季">' + [siteSeason()].concat(past).map(btn).join('') + '</div></div>';
+}
+
+// 往年場次還在讀、或讀取失敗時的畫面
+function renderMySeasonPending(season) {
+  const failed = seasonGamesState[season] === 'error';
+  return '<div class="my-placeholder">' +
+    '<div class="my-placeholder-title">' + (failed ? season + ' 球季的賽程資料讀取失敗' : '讀取 ' + season + ' 球季資料中…') + '</div>' +
+    (failed ? '<div class="my-placeholder-desc">請確認網路後再試一次。</div>' +
+      '<button type="button" class="my-empty-action" data-my-retry="' + season + '">重試</button>' : '') +
+  '</div>';
+}
+
+const myTeamStyle = team => {
+  const color = getTeamColor(team);
+  return '--team:' + color + ';--team-tint:color-mix(in srgb,' + color + ' 10%, #FFFAF0);--team-line:color-mix(in srgb,' + color + ' 22%, #F0E8DB)';
+};
+
+// 統計分頁（這一季還沒打卡時）：本季卡＋最近一個有紀錄的往年卡。視覺稿 design/season-2027-preview.html 第 3 節
+function renderSeasonShelf(past) {
+  const team = userState.profile.mainTeam, season = currentSeason();
+  const svgCk = '<svg aria-hidden="true"><use href="#bb-checkin"/></svg>';
+  // 本季卡的說明跟著球季進度：開幕前／進行中／打完了
+  const started = regularGames().some(g => g.completed);
+  const sub = recapIsOffseason() ? '這一季沒有進場紀錄。'
+    : (started ? '' : '開幕後') + '到球場打第一張卡，這一季的統計就從這裡開始。';
+  const favs = seasonFavorites().map(gameBySno).filter(g => g && g.isFuture && !g.postponed)
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const favPill = favs.length
+    ? '<div class="sn-fav"><svg aria-hidden="true"><use href="#bb-favorite"/></svg><span>已收藏 <b>' + favs.length + '</b> 場</span><span class="sep">·</span>' +
+      '<span class="wrap">最近一場 <b>' + poMd(favs[0].date) + '（' + favs[0].dayName + '）</b> ' + escapeHtml(favs[0].field) + '</span></div>'
+    : '';
+  const startCard = '<div class="sn-card">' +
+    '<div class="sn-top"><div class="sn-ic">' + svgCk + '</div>' +
+      '<div><div class="sn-year">' + season + '</div><div class="sn-yearsub">球季</div></div><span class="sn-tag">本季</span></div>' +
+    '<div class="sn-title">還沒有進場紀錄</div>' +
+    '<div class="sn-sub">' + sub + '</div>' +
+    favPill +
+    '<div class="sn-foot"><a class="sn-btn" href="#games" data-my-schedule>看 ' + season + ' 賽程</a>' +
+      (favs.length ? '<button type="button" class="sn-link" data-my-goto="favorites">看收藏</button>' : '') + '</div>' +
+  '</div>';
+  const prev = past[0];
+  return '<div class="sn-wrap" style="' + myTeamStyle(team) + '"><div class="sn-shelf' + (prev ? '' : ' one') + '">' +
+    startCard + (prev ? renderSeasonAlbum(prev) : '') + '</div></div>';
+}
+
+// 往年卡：那一季進場幾次、日期範圍、球場數、現場戰績，按鈕切到那一季
+function renderSeasonAlbum(y) {
+  const team = userState.profile.mainTeam;
+  const tag = String(Number(siteSeason()) - 1) === y ? '上一季' : '往年';
+  const ready = seasonGamesState[y] === 'ready';
+  const r = ready ? withSeason(y, buildRecapData) : null;
+  const n = r && r.n ? r.n : Object.keys(seasonCheckins(y)).length;
+  let sub;
+  if (r && r.n) {
+    sub = (r.n > 1 ? recapMd(r.games[0].g.date) + ' – ' + recapMd(r.games[r.n - 1].g.date) : recapMd(r.games[0].g.date)) +
+      ' · 走過 ' + r.venueCount + ' 座球場' +
+      (r.teamGames ? '<br>在現場看' + escapeHtml(recapTeamName(team)) + ' ' + r.w + ' 勝 ' + r.l + ' 敗' + (r.t ? ' ' + r.t + ' 和' : '') : '');
+  } else {
+    sub = ready ? '' : seasonGamesState[y] === 'error' ? '賽程資料讀取失敗，打開這一季可以重試。' : '讀取這一季的資料中…';
+  }
+  return '<div class="sn-card album">' +
+    '<svg class="sn-stamp" aria-hidden="true"><use href="#bb-checkin"/></svg>' +
+    '<div class="sn-top"><div class="sn-logo">' + logoImg(team, 30) + '</div>' +
+      '<div><div class="sn-year">' + y + '</div><div class="sn-yearsub">球季</div></div><span class="sn-tag prev">' + tag + '</span></div>' +
+    '<div class="sn-title">進場 <b>' + n + '</b> 次</div>' +
+    '<div class="sn-sub">' + sub + '</div>' +
+    '<div class="sn-foot"><button type="button" class="sn-btn ghost" data-my-season="' + y + '">打開這一季</button></div>' +
+  '</div>';
+}
+
+// hasCheckins：正在看的這一季有沒有打卡。沒有 → 統計放本季卡／往年卡、打卡紀錄放空白提示，也沒有球季回顧分頁
+function renderMyShell(hasCheckins, past) {
+  const viewingPast = currentSeason() !== siteSeason();
+  let statsPanelHtml;
+  if (!hasCheckins) {
+    statsPanelHtml = renderSeasonShelf(past);
+  } else {
+    const stats = calcMainTeamFieldStats();
+    statsPanelHtml = stats.total === 0 ? renderMyEmptyState('noMainTeamCheckins') : renderMainTeamBigCard(stats);
+  }
+  const badgesPanelHtml = renderBadgesPanel();
+  const timelinePanelHtml = hasCheckins ? renderCheckinsList(past) : renderCheckinsEmpty(past);
   const favoritesPanelHtml = renderFavoritesList();
-  const recapPanelHtml = renderSeasonRecap();
+  const recapPanelHtml = hasCheckins ? renderSeasonRecap() : '';
 
   const cls = tab => 'my-tab' + (currentMyTab === tab ? ' active' : '');
   const panelCls = tab => 'my-tab-panel' + (currentMyTab === tab ? ' active' : '');
 
-  // 球季回顧：休賽期排第一個，開季後移到最後（分頁名稱不寫年份，年份在頁面裡）
+  // 球季回顧：休賽期和往年排第一個，球季進行中移到最後（分頁名稱不寫年份，年份在頁面裡）。NEW 只給網站這一季
   const offseason = recapIsOffseason();
-  const recapTab = '<button type="button" class="' + cls('recap') + '" data-my-tab="recap">球季回顧' +
-    (offseason && !recapSeen() ? '<span class="new">NEW</span>' : '') + '</button>';
+  const recapTab = !hasCheckins ? '' : '<button type="button" class="' + cls('recap') + '" data-my-tab="recap">球季回顧' +
+    (offseason && !viewingPast && !recapSeen() ? '<span class="new">NEW</span>' : '') + '</button>';
   return '<nav class="my-tabs">' +
       (offseason ? recapTab : '') +
       '<button type="button" class="' + cls('stats') + '" data-my-tab="stats">統計</button>' +
@@ -5088,11 +5411,11 @@ function recapIsOffseason() {
   return isSeasonOver() && !allGames.some(g => g.isPost && g.isFuture && !g.postponed);
 }
 function recapSeen() {
-  try { return localStorage.getItem(RECAP_SEEN_KEY) === currentSeason(); } catch (e) { return true; }
+  try { return localStorage.getItem(RECAP_SEEN_KEY) === siteSeason(); } catch (e) { return true; }
 }
 function onRecapShown() {
-  // 記下看過：這次畫面上的 NEW 保留，下次進來才消失
-  try { localStorage.setItem(RECAP_SEEN_KEY, currentSeason()); } catch (e) {}
+  // 記下看過：這次畫面上的 NEW 保留，下次進來才消失。只記網站這一季（往年的回顧沒有 NEW）
+  if (myViewSeason() === siteSeason()) { try { localStorage.setItem(RECAP_SEEN_KEY, siteSeason()); } catch (e) {} }
   const btn = document.getElementById('rc-share-btn');
   if (btn) btn.onclick = downloadRecapShareCard;
   refreshRecapShareImg();
@@ -5190,13 +5513,14 @@ function renderSeasonRecap() {
   }
   const tName = recapTeamName(r.team);
   const offseason = recapIsOffseason();
+  const isPast = r.season !== siteSeason();   // 往年的回顧：拿掉「明年…」的說法
   const rich = r.n >= 5;   // 場數少時隱藏需要量才有意義的卡
   let h = '<div class="rc-wrap" style="' + style + '">';
 
   // 封面
   h += '<div class="rc-cover"><div class="rc-cover-logo">' + logoImg(r.team, 62) + '</div>' +
     '<div class="rc-cover-txt"><div class="rc-eyebrow">我的球季回顧 · ' + r.season + (offseason ? '' : '（球季進行中）') + '</div>' +
-    '<div class="rc-title">今年你進場 <b>' + r.n + '</b> 次</div>' +
+    '<div class="rc-title">這一季你進場 <b>' + r.n + '</b> 次</div>' +
     '<div class="rc-sub">' + (r.n > 1 ? '從 ' + recapMd(r.games[0].g.date) + ' 到 ' + recapMd(r.games[r.n - 1].g.date) + '，' : '') +
       '走過 <b>' + r.venueCount + '</b> 座球場' + (r.sawTitle ? '，還親眼看到' + escapeHtml(tName) + '封王' : '') + '。</div></div>' +
     '<svg class="rc-cover-stamp" aria-hidden="true"><use href="#bb-checkin"/></svg></div>';
@@ -5208,21 +5532,22 @@ function renderSeasonRecap() {
     const line = r.w + r.l === 0 ? '你看到的都是和局。'
       : Math.abs(myP - seasonP) < 0.0005 ? '你到場時的勝率和全季一樣。'
       : myP > seasonP ? '你到場時勝率比全季還高，是<b>帶來勝利的球迷</b>。'
-      : '你到場時勝率比全季低一點，明年換你帶運氣來。';
+      : '你到場時勝率比全季低一點' + (isPast ? '。' : '，明年換你帶運氣來。');
     h += '<div class="rc-card tint"><div class="rc-k"><svg aria-hidden="true"><use href="#bb-checkin"/></svg>你在現場時的' + escapeHtml(tName) + '</div>' +
       '<div class="rc-wl"><div class="rc-big">' + recapPct(r.w, r.l) + '</div><div class="rc-wl-sub"><b>' + r.w + '</b>勝 <b>' + r.l + '</b>敗' + (r.t ? ' <b>' + r.t + '</b>和' : '') + '</div></div>' +
       '<div class="rc-cmp"><div class="rc-cmp-row me"><span>你在現場</span><div class="rc-cmp-bar"><i style="width:' + (myP * 100).toFixed(1) + '%"></i></div><span class="v">' + recapPct(r.w, r.l) + '</span></div>' +
       '<div class="rc-cmp-row"><span>例行賽全季</span><div class="rc-cmp-bar"><i style="width:' + (seasonP * 100).toFixed(1) + '%"></i></div><span class="v">' + recapPct(r.seasonW, r.seasonL) + '</span></div></div>' +
       '<div class="rc-line">' + line + '</div></div>';
   }
-  // 球場巡禮
-  const total = VENUES_2026.length;
+  // 球場巡禮（這一季的球場清單；生涯累計的在徽章分頁）
+  const venues = seasonVenues(r.season);
+  const total = venues.length;
   const venueTxt = r.venue.keys.length > 1 ? r.venue.keys.join('、') + ' 各 ' + r.venue.max + ' 次' : r.venue.keys[0] + ' ' + r.venue.max + ' 次';
   h += '<div class="rc-card' + (r.teamGames ? '' : ' wide') + '"><div class="rc-k"><img src="icon-preview/icons/stadium-flaticon-484466.png" alt="">球場巡禮</div>' +
     '<div class="rc-big">' + r.venueCount + '<small>/ ' + total + ' 座</small></div>' +
-    '<div class="rc-venues">' + VENUES_2026.map(v => r.venue.counts[v] ? '<span class="rc-venue on">' + v + '<em>' + r.venue.counts[v] + '</em></span>' : '<span class="rc-venue">' + v + '</span>').join('') + '</div>' +
+    '<div class="rc-venues">' + venues.map(v => r.venue.counts[v] ? '<span class="rc-venue on">' + v + '<em>' + r.venue.counts[v] + '</em></span>' : '<span class="rc-venue">' + v + '</span>').join('') + '</div>' +
     '<div class="rc-line">' + (r.venue.max > 1 ? '最常去 <b>' + escapeHtml(venueTxt) + '</b>' : r.venueCount > 1 ? '每座各去 <b>1</b> 次' : '去了 <b>' + escapeHtml(r.venue.keys[0]) + '</b>') +
-      (r.venueCount < total ? '，還有 ' + (total - r.venueCount) + ' 座等你明年去。' : '，全部集滿！') + '</div></div>';
+      (r.venueCount < total ? '，還有 ' + (total - r.venueCount) + (isPast ? ' 座還沒去。' : ' 座等你明年去。') : '，全部集滿！') + '</div></div>';
   // 評分最高的一場
   const b = r.best;
   const comp = (b.ck.companions || '').trim(), note = (b.ck.note || '').trim();
@@ -5347,7 +5672,7 @@ async function drawRecapShareCanvas(r) {
   // 數字列
   const rows = [];
   if (r.teamGames) rows.push(['現場' + recapTeamName(r.team) + '戰績', r.w + '-' + r.l + (r.t ? '-' + r.t : '')]);
-  rows.push(['球場', r.venueCount + ' / ' + VENUES_2026.length]);
+  rows.push(['球場', r.venueCount + ' / ' + seasonVenues(r.season).length]);
   const cs = r.series.find(s => s.kind === 'C');
   if (cs) rows.push(['台灣大賽', cs.attended.length + ' 場']);
   else if (r.avgRating) rows.push(['平均星評', r.avgRating]);
@@ -5419,22 +5744,30 @@ function escapeHtml(s) {
     .replace(/'/g, '&#39;');
 }
 
-function renderCheckinsEmpty() {
-  return '<div class="my-placeholder">' +
-    '<div class="my-placeholder-icon" style="display:inline-flex;align-items:center;justify-content:center;color:#C2573A;"><svg width="48" height="48" aria-hidden="true"><use href="#bb-checkin"/></svg></div>' +
-    '<div class="my-placeholder-title">還沒有打卡紀錄</div>' +
-    '<div class="my-placeholder-desc">在已結束的比賽卡片點「打卡」，留下座位、評分、心得，這裡會記下你每一場進場的時刻</div>' +
-  '</div>';
+// 這一季還沒有打卡紀錄。往年有紀錄的話多一條通往最近那一季（視覺稿 design/season-2027-preview.html 第 3 節）
+function renderCheckinsEmpty(past) {
+  const season = currentSeason();
+  const team = userState.profile.mainTeam;
+  const prev = past && past[0];
+  const prevN = prev ? Object.keys(seasonCheckins(prev)).length : 0;
+  return '<div class="sn-wrap" style="' + myTeamStyle(team) + '"><div class="sn-empty">' +
+    '<div class="sn-ic big"><svg aria-hidden="true"><use href="#bb-checkin"/></svg></div>' +
+    '<div class="t">' + season + ' 還沒有打卡紀錄</div>' +
+    '<div class="d">進場後在賽程卡片上打卡，紀錄會出現在這裡。</div>' +
+    (prev ? '<button type="button" class="sn-prevrow" data-my-season="' + prev + '" data-my-tab-target="timeline">' +
+      '<span class="sn-logo sm">' + logoImg(team, 20) + '</span><span>' + prev + ' 球季有 <b>' + prevN + '</b> 筆紀錄</span>' +
+      '<span class="sn-go">切到 ' + prev + '</span></button>' : '') +
+  '</div></div>';
 }
 
-function renderCheckinsList() {
+function renderCheckinsList(past) {
   const checkins = seasonCheckins();
   const snos = Object.keys(checkins);
-  if (snos.length === 0) return renderCheckinsEmpty();
+  if (snos.length === 0) return renderCheckinsEmpty(past);
   const rows = snos.map(sno => ({ sno, ck: checkins[sno], g: gameBySno(sno) }))
     .filter(r => r.g)
     .sort((a, b) => a.g.date < b.g.date ? 1 : a.g.date > b.g.date ? -1 : 0);
-  if (rows.length === 0) return renderCheckinsEmpty();
+  if (rows.length === 0) return renderCheckinsEmpty(past);
 
   const total = rows.length;
   const venueCount = {};
@@ -5597,7 +5930,42 @@ function bindMyTabEvents() {
 }
 
 // Phase 2-A 球場巡禮徽章
-const VENUES_2026 = ['大巨蛋', '天母', '新莊', '樂天桃園', '洲際', '斗六', '嘉義市', '亞太主', '澄清湖', '花蓮', '台東'];
+// 各球季的球場清單。球季回顧的「X / N 座」用那一季的清單；徽章分頁的球場巡禮是生涯累計，用全部球季的聯集。
+// 換季時對照新賽程加一行（見 docs/season-rollover.md）；沒列到的球季沿用最近一季
+const SEASON_VENUES = {
+  '2026': ['大巨蛋', '天母', '新莊', '樂天桃園', '洲際', '斗六', '嘉義市', '亞太主', '澄清湖', '花蓮', '台東'],
+};
+function seasonVenues(season) {
+  const y = season || currentSeason();
+  if (SEASON_VENUES[y]) return SEASON_VENUES[y];
+  const known = Object.keys(SEASON_VENUES).sort();
+  return SEASON_VENUES[known.filter(k => k <= y).pop() || known[0]];
+}
+// 生涯球場清單：最新一季的排前面，往年有、現在沒有的球場接在後面
+function careerVenueList() {
+  const out = [];
+  Object.keys(SEASON_VENUES).sort().reverse().forEach(y => {
+    SEASON_VENUES[y].forEach(v => { if (!out.includes(v)) out.push(v); });
+  });
+  return out;
+}
+// 生涯（不分球季）的打卡場次 [{ season, sno, g }]。往年場次還沒讀到的球季先略過，讀到後「我的」會重畫
+function careerCheckinGames() {
+  const out = [];
+  Object.keys(userState.checkins).forEach(k => {
+    const m = k.match(/^(\d{4})-(.+)$/);
+    if (!m) return;
+    const g = withSeason(m[1], () => gameBySno(m[2]));
+    if (g) out.push({ season: m[1], sno: m[2], g });
+  });
+  return out;
+}
+// 生涯各球場去過幾次 { 球場: 次數 }
+function careerVenueCounts() {
+  const counts = {};
+  careerCheckinGames().forEach(x => { counts[x.g.field] = (counts[x.g.field] || 0) + 1; });
+  return counts;
+}
 const VENUE_HOME_TEAM = {
   '天母': '味全龍',
   '新莊': '富邦悍將',
@@ -5607,31 +5975,29 @@ const VENUE_HOME_TEAM = {
   '澄清湖': '台鋼雄鷹',
 };
 
-function calcVenueStats(venue) {
+// 某座球場的生涯紀錄。games = careerCheckinGames()（呼叫端算一次傳進來）
+// firstSeason：第一次去是哪一季（徽章上的「2026 解鎖」）；W-L 只計主隊出賽且已完賽的場次
+function calcVenueStats(venue, games) {
   const mainTeam = userState.profile.mainTeam;
   let count = 0;
-  let lastDate = null;
+  let lastDate = null, firstDate = null, firstSeason = null;
   let wins = 0, losses = 0;
-  Object.keys(seasonCheckins()).forEach(sno => {
-    const g = gameBySno(sno);
-    if (!g || g.field !== venue) return;
+  games.forEach(({ season, g }) => {
+    if (g.field !== venue) return;
     count++;
     if (!lastDate || g.date > lastDate) lastDate = g.date;
+    if (!firstDate || g.date < firstDate) { firstDate = g.date; firstSeason = season; }
     if (!mainTeam || !g.completed || g.postponed) return;
     const result = gameResultForTeam(g, mainTeam);
     if (result === 'win') wins++;
     else if (result === 'loss') losses++;
   });
-  return { count, lastDate, wins, losses };
+  return { count, lastDate, firstSeason, wins, losses };
 }
 
+// 生涯最常去的球場
 function findTopCheckinVenue() {
-  const counts = {};
-  Object.keys(seasonCheckins()).forEach(sno => {
-    const g = gameBySno(sno);
-    if (!g) return;
-    counts[g.field] = (counts[g.field] || 0) + 1;
-  });
+  const counts = careerVenueCounts();
   let top = null, topCount = 0;
   Object.keys(counts).forEach(v => {
     if (counts[v] > topCount) { top = v; topCount = counts[v]; }
@@ -5639,84 +6005,89 @@ function findTopCheckinVenue() {
   return top ? { venue: top, count: topCount } : null;
 }
 
-// ── Phase 2-D 里程碑偵測（純邏輯，不含 UI；toast UI 與觸發在後續 commit 加入）──
-const CHECKIN_THRESHOLDS = [5, 10]; // 將來只往上加（25/50/...），加更低值會讓老用戶補跳
+// ── Phase 2-D 里程碑偵測（純邏輯，不含 UI）──
+// 進場場數每季重新計算（使用者 2026-12-23 定案）：紀錄 id = 'checkin-<球季>-<n>'，1 = 本季第一場。
+// 只在「存檔前不到 n 場、存檔後達到 n 場」那一刻觸發，所以多加一個門檻不會替已經超過的人補跳
+const CHECKIN_THRESHOLDS = [1, 5, 10];
 
-function countCheckinsForVenue(checkins, venue) {
-  let n = 0;
-  Object.keys(checkins).forEach(sno => {
-    const g = gameBySno(sno);
-    if (g && g.field === venue) n++;
-  });
-  return n;
-}
-
-// 在 saveCheckinForm 寫入後呼叫；prevCheckins 是寫入前的快照
+// 在 saveCheckinForm 寫入後呼叫（在那場比賽所屬的球季裡，見 withSeason）；prevCheckins 是寫入前該季的快照
 // 回傳本次新觸發的 milestone ID 陣列（已過濾 shownMilestones）
 function detectMilestonesAfterCheckin(addedSno, prevCheckins) {
   const newMilestones = [];
-  const newCheckins = seasonCheckins();
+  const season = currentSeason();
   const shown = userState.shownMilestones || {};
 
-  // ① 打卡達標：累積場數跨過閾值
+  // ① 進場場數（每季重算）：該季累積場數跨過門檻
   const prevCount = Object.keys(prevCheckins).length;
-  const newCount = Object.keys(newCheckins).length;
+  const newCount = Object.keys(seasonCheckins()).length;
   CHECKIN_THRESHOLDS.forEach(n => {
     if (prevCount < n && newCount >= n) {
-      const id = 'checkin-' + n;
+      const id = 'checkin-' + season + '-' + n;
       if (!shown[id]) newMilestones.push(id);
     }
   });
 
-  // ② 球場巡禮（單座首次解鎖）：本次寫入的 sno 所在球場是否從 0 → 1+
+  // ② 球場巡禮（生涯累計）：這次是新打卡，而且生涯其他打卡都沒去過這座球場。
+  //    往年場次還沒讀到時不判斷（寧可少跳一次，也不要對去過好幾次的球場說「第一次去」）
   const g = gameBySno(addedSno);
-  if (g && VENUES_2026.includes(g.field)) {
-    const prevVenueCount = countCheckinsForVenue(prevCheckins, g.field);
-    const newVenueCount = countCheckinsForVenue(newCheckins, g.field);
-    if (prevVenueCount === 0 && newVenueCount > 0) {
-      const id = 'venue-' + g.field;
-      if (!shown[id]) newMilestones.push(id);
-    }
+  const career = careerCheckinGames();
+  const venues = careerVenueList();
+  if (g && venues.includes(g.field) && !(addedSno in prevCheckins) && pastSeasonsReady()) {
+    const beenBefore = career.some(x => x.g.field === g.field && !(x.season === season && x.sno === addedSno));
+    const id = 'venue-' + g.field;
+    if (!beenBefore && !shown[id]) newMilestones.push(id);
   }
 
-  // ③ 球場巡禮（全 11 座達標）
-  const newVisited = VENUES_2026.filter(v => countCheckinsForVenue(newCheckins, v) > 0).length;
-  if (newVisited === VENUES_2026.length && !shown['venue-all']) {
+  // ③ 球場大滿貫：清單上的球場生涯全部去過
+  const visited = new Set(career.map(x => x.g.field));
+  if (venues.every(v => visited.has(v)) && !shown['venue-all']) {
     newMilestones.push('venue-all');
   }
 
   return newMilestones;
 }
 
-// 將 milestone ID 轉成 toast 顯示內容（commit 2 純 render，無動畫無排隊）
+// 將 milestone ID 轉成 toast 顯示內容
 function getMilestoneContent(id) {
-  const totalCheckins = Object.keys(seasonCheckins()).length;
-  const m = id.match(/^checkin-(\d+)$/);
+  const m = id.match(/^checkin-(\d{4})-(\d+)$/);
   if (m) {
-    const n = parseInt(m[1], 10);
+    const season = m[1], n = parseInt(m[2], 10);
+    const total = Object.keys(seasonCheckins(season)).length;
+    const iconHtml = '<svg class="ms-inline-icon svg" aria-hidden="true"><use href="#bb-checkin"/></svg>';
+    if (n === 1) {
+      const next = CHECKIN_THRESHOLDS.find(x => x > 1);
+      return {
+        iconHtml,
+        titleText: '本季第一場',
+        descText: season + ' 球季的第一次現場見證！',
+        countText: next ? '🏆 下一個里程碑：' + next + ' 場' : '🏆 本季已打卡 ' + total + ' 場'
+      };
+    }
     return {
-      iconHtml: '<svg class="ms-inline-icon svg" aria-hidden="true"><use href="#bb-checkin"/></svg>',
+      iconHtml,
       titleText: n + ' 場打卡達成',
-      descText: '恭喜累計 ' + n + ' 場現場見證！',
-      countText: '🏆 本季已打卡 ' + totalCheckins + ' 場'
+      descText: season + ' 球季第 ' + n + ' 場現場見證！',
+      countText: '🏆 本季已打卡 ' + total + ' 場'
     };
   }
   if (id === 'venue-all') {
+    const total = careerVenueList().length;
     return {
       iconHtml: '<img class="ms-inline-icon" src="icon-preview/icons/stadium-flaticon-484466.png" alt="">',
       titleText: '球場大滿貫',
-      descText: '11 座球場全部走訪！',
-      countText: '🏆 完整走訪 11 座球場'
+      descText: total + ' 座球場全部走訪！',
+      countText: '🏆 完整走訪 ' + total + ' 座球場'
     };
   }
   if (id.startsWith('venue-')) {
     const venueName = id.slice(6);
-    const visited = VENUES_2026.filter(v => countCheckinsForVenue(seasonCheckins(), v) > 0).length;
+    const counts = careerVenueCounts();
+    const visited = careerVenueList().filter(v => counts[v]).length;
     return {
       iconHtml: '<img class="ms-inline-icon" src="icon-preview/icons/stadium-flaticon-484466.png" alt="">',
       titleText: '球場巡禮 +1',
       descText: '第一次去 ' + venueName + '！',
-      countText: '🏆 你已走訪 ' + Math.max(1, visited) + ' 座球場'
+      countText: '🏆 生涯已走訪 ' + Math.max(1, visited) + ' 座球場'
     };
   }
   return null;
@@ -5788,36 +6159,79 @@ document.getElementById('ms-overlay').addEventListener('click', e => {
   if (e.target === e.currentTarget) hideMilestoneToast();
 });
 
+// 徽章分頁：上面是正在看的那一季的進場里程碑（每季重算），下面是球場巡禮（生涯累計，每一季看到的都是同一份）
+function renderBadgesPanel() {
+  return '<div class="bd-wrap">' + renderSeasonMilestones() + renderVenuePilgrimage() + '</div>';
+}
+
+// 本季進場里程碑：第一場／5 場／10 場。達成日 = 那一季依比賽日期排的第 n 場
+function renderSeasonMilestones() {
+  const season = currentSeason();
+  const dates = Object.keys(seasonCheckins()).map(gameBySno).filter(Boolean).map(g => g.date).sort();
+  const n = dates.length;
+  const max = CHECKIN_THRESHOLDS[CHECKIN_THRESHOLDS.length - 1];
+  const node = k => {
+    const done = n >= k;
+    return '<div class="sm-node' + (done ? ' done' : '') + '" style="left:' + (k / max * 100) + '%"><span class="dot"></span>' +
+      '<span class="n">' + (k === 1 ? '第一場' : k + ' 場') + '</span>' +
+      '<span class="m">' + (done ? recapMd(dates[k - 1]) + ' 達成' : '還差 ' + (k - n) + ' 場') + '</span></div>';
+  };
+  return '<div class="sm-card">' +
+    '<div class="vp-header">' +
+      '<div class="vp-header-l"><svg aria-hidden="true"><use href="#bb-checkin"/></svg>' +
+        '<h3>' + (season === siteSeason() ? '本季進場里程碑' : '進場里程碑') + '</h3>' +
+        '<span class="vp-scope season">' + season + ' 球季 · 每季重新計算</span></div>' +
+      '<div class="vp-header-r"><span class="vp-progress-num">' + n + '<span class="sml"> 場</span></span></div>' +
+    '</div>' +
+    '<div class="sm-track"><div class="sm-line"><div class="sm-fill" style="width:' + Math.min(100, n / max * 100) + '%"></div></div>' +
+      CHECKIN_THRESHOLDS.map(node).join('') +
+    '</div>' +
+  '</div>';
+}
+
+// 球場巡禮：生涯累計、不分球季（使用者 2026-12-23 定案）。每格標第一次去的球季，最近一次的日期帶年份
 function renderVenuePilgrimage() {
   const mainTeam = userState.profile.mainTeam;
   const mainTeamShort = mainTeam ? (TEAM_SHORT[mainTeam] || mainTeam) : null;
-  const visitedCount = VENUES_2026.filter(v => calcVenueStats(v).count > 0).length;
-  const total = VENUES_2026.length;
+  const venues = careerVenueList();
+  const career = careerCheckinGames();
+  const statsOf = {};
+  venues.forEach(v => { statsOf[v] = calcVenueStats(v, career); });
+  const visitedCount = venues.filter(v => statsOf[v].count > 0).length;
+  const total = venues.length;
   const progressPct = Math.round((visitedCount / total) * 100);
   const topVenue = findTopCheckinVenue();
-  const fieldNoteHtml = topVenue ?
-    '<div class="vp-field-note"><span class="vp-field-dot"></span>你最常去 <b>' + topVenue.venue + '</b>，已達成 <b>' + topVenue.count + ' 次</b></div>' : '';
+  let fieldNoteHtml = topVenue ?
+    '<div class="vp-field-note"><span class="vp-field-dot"></span>你最常去 <b>' + topVenue.venue + '</b>，累計 <b>' + topVenue.count + ' 次</b></div>' : '';
+  // 往年場次還沒讀到：下面的次數少算了往年，要講清楚，不要讓人以為紀錄不見了
+  const pendingPast = pastCheckinSeasons().filter(y => seasonGamesState[y] !== 'ready');
+  if (pendingPast.length) {
+    const failed = pendingPast.some(y => seasonGamesState[y] === 'error');
+    fieldNoteHtml = '<div class="vp-field-note"><span class="vp-field-dot"></span>' +
+      (failed ? pendingPast.join('、') + ' 球季的紀錄沒讀到，下面先不含那一季。<button type="button" class="vp-retry" data-my-retry="1">重試</button>'
+              : pendingPast.join('、') + ' 球季的紀錄讀取中…') + '</div>';
+  }
 
   const stadiumIconUrl = 'icon-preview/icons/stadium-flaticon-484466.png';
   let cellsHtml = '';
-  VENUES_2026.forEach(venue => {
+  venues.forEach(venue => {
     const homeTeam = VENUE_HOME_TEAM[venue];
     const logoUrl = homeTeam ? TEAM_LOGO[homeTeam] : null;
     const logoHtml = logoUrl ? '<img src="' + logoUrl + '" alt="">' : '';
-    const stats = calcVenueStats(venue);
+    const stats = statsOf[venue];
     if (stats.count > 0) {
-      const lastShort = stats.lastDate ? stats.lastDate.slice(5).replace('-', '/') : '';
-      let meta = '最近 ' + lastShort;
+      const metaParts = ['最近 ' + (stats.lastDate ? stats.lastDate.replace(/-/g, '/') : '')];
       if (mainTeam && (stats.wins + stats.losses) > 0) {
-        meta += ' · ' + mainTeamShort + ' ' + stats.wins + '-' + stats.losses;
+        metaParts.push(mainTeamShort + ' ' + stats.wins + '-' + stats.losses);
       }
       cellsHtml +=
         '<div class="vp-cell">' +
+          '<span class="vp-yeartag">' + stats.firstSeason + ' 解鎖</span>' +
           '<span class="vp-chip"><svg><use href="#bb-checkin"/></svg></span>' +
           '<div class="vp-icon"><img src="' + stadiumIconUrl + '" alt=""></div>' +
           '<div class="vp-title">' + logoHtml + venue + '</div>' +
           '<div class="vp-count">' + stats.count + '<span class="unit">次</span></div>' +
-          '<div class="vp-meta">' + meta + '</div>' +
+          '<div class="vp-meta split">' + metaParts.map(p => '<span>' + p + '</span>').join('<i class="s"> · </i>') + '</div>' +
         '</div>';
     } else {
       cellsHtml +=
@@ -5840,7 +6254,7 @@ function renderVenuePilgrimage() {
         '<div class="vp-ring-txt">' + visitedCount + '/' + total + '</div>' +
       '</div>' +
       '<div class="vp-title">集滿 ' + total + ' 座</div>' +
-      '<div class="vp-meta">年度巡禮徽章</div>' +
+      '<div class="vp-meta">球場大滿貫</div>' +
     '</div>';
 
   return '<div class="vp-card">' +
@@ -5848,6 +6262,7 @@ function renderVenuePilgrimage() {
       '<div class="vp-header-l">' +
         '<img src="' + stadiumIconUrl + '" alt="" class="vp-header-ic">' +
         '<h3>球場巡禮</h3>' +
+        '<span class="vp-scope">生涯累計 · 不分球季</span>' +
       '</div>' +
       '<div class="vp-header-r">' +
         '<span class="vp-progress-num">' + visitedCount + '<span class="sml"> / ' + total + '</span></span>' +
@@ -6039,12 +6454,6 @@ function renderMyEmptyState(kind) {
       desc: '先選一隊作為你的主隊，我們才能幫你追蹤現場戰績與連勝紀錄。',
       action: '<button class="my-empty-action" data-main-action="setup">設定主隊</button>'
     },
-    noCheckins: {
-      icon: '📍',
-      title: '還沒打卡紀錄',
-      desc: '去<a href="#games" data-view="main">賽程</a>挑一場主隊比賽打卡，累積你的看球故事。',
-      action: ''
-    },
     noMainTeamCheckins: {
       icon: '🏟️',
       title: '主隊還沒出現在你的現場',
@@ -6064,6 +6473,7 @@ function renderMyEmptyState(kind) {
 // Phase 4 #5：先抓 #session= URL fragment（從 Worker /auth/callback 跳回來）
 captureSessionFromUrlFragment();
 loadData();
+ensurePastSeasonsLoaded();   // 往年有打卡紀錄的人：先把那幾季的場次讀進來（「我的」的球季切換、球場巡禮要用）
 updateNavSyncUI();
 initMyViewFromHash();
 // 開站時嘗試 sync（未登入走 mock，登入走 CF Worker；離線時會自動標記狀態，不 throw）
