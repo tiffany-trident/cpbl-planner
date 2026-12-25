@@ -1,12 +1,183 @@
 {
-    "updated":  "2026-12-24T09:00:10+08:00",
+    "updated":  "2026-12-25T09:00:11+08:00",
     "count":  100,
     "items":  [
+                  {
+                      "title":  "中職》日職不像台灣愛選高中大物 名校監督解釋原因",
+                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5683165",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-25T07:06:55+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "中職》台灣大學棒球沒以前興盛 日名校監督說實話",
+                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5683169",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-25T07:06:46+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "菅野智之8億日圓重返巨人！登明年日職本土最高薪",
+                      "url":  "https://sports.ettoday.net/news/3294527",
+                      "source":  "ETtoday",
+                      "pubDate":  "2026-12-25T06:52:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "慶應教頭觀點 台灣大學棒球競爭力下滑",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1783629",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-25T05:30:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "費爾柴德打12強並非沒機會！　從WBSC規章看重披中華隊戰袍契機",
+                      "url":  "https://sports.ettoday.net/news/3294507",
+                      "source":  "ETtoday",
+                      "pubDate":  "2026-12-25T05:00:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "深耕高球、籃球、電競還有五級棒球　中國信託橫掃7大獎",
+                      "url":  "https://sports.ettoday.net/news/3294470",
+                      "source":  "ETtoday",
+                      "pubDate":  "2026-12-24T21:55:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "中職統一獅續約2洋投　陳重羽、潘傑楷達合約共識",
+                      "url":  "https://www.cna.com.tw/news/aspt/202612240317.aspx",
+                      "source":  "中央社",
+                      "pubDate":  "2026-12-24T19:15:25+08:00",
+                      "teams":  [
+                                    "統一7-ELEVEn獅"
+                                ]
+                  },
+                  {
+                      "title":  "陳鏞基接獅隊二軍打擊教練　胡金龍拚赴美進修",
+                      "url":  "https://www.cna.com.tw/news/aspt/202612240296.aspx",
+                      "source":  "中央社",
+                      "pubDate":  "2026-12-24T18:36:40+08:00",
+                      "teams":  [
+                                    "統一7-ELEVEn獅"
+                                ]
+                  },
+                  {
+                      "title":  "中職》季後炙手可熱  喬登續留統一獅",
+                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5682966",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-24T17:55:51+08:00",
+                      "teams":  [
+                                    "統一7-ELEVEn獅"
+                                ]
+                  },
+                  {
+                      "title":  "中職》統一獅公布全新教練團陣容  馬修爾有新任務",
+                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5682956",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-24T17:50:01+08:00",
+                      "teams":  [
+                                    "統一7-ELEVEn獅"
+                                ]
+                  },
+                  {
+                      "title":  "快訊／統一獅教新練團公布！林岳平續掌兵符　胡金龍拚赴美執教",
+                      "url":  "https://sports.ettoday.net/news/3293954",
+                      "source":  "ETtoday",
+                      "pubDate":  "2026-12-24T17:30:00+08:00",
+                      "teams":  [
+                                    "統一7-ELEVEn獅"
+                                ]
+                  },
+                  {
+                      "title":  "快訊／布雷克、喬登確定續留！統一獅規劃導入專業運動科學系統",
+                      "url":  "https://sports.ettoday.net/news/3294369",
+                      "source":  "ETtoday",
+                      "pubDate":  "2026-12-24T17:23:00+08:00",
+                      "teams":  [
+                                    "統一7-ELEVEn獅"
+                                ]
+                  },
+                  {
+                      "title":  "中職》范國宸結束自主訓練返台 明年希望率領悍將闖進季後賽",
+                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5682903",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-24T17:20:44+08:00",
+                      "teams":  [
+                                    "富邦悍將"
+                                ]
+                  },
+                  {
+                      "title":  "巧遇桌球一姐鄭怡靜又驚有喜！悍將隊長范國宸變小粉絲只敢遠觀",
+                      "url":  "https://sports.ettoday.net/news/3294340",
+                      "source":  "ETtoday",
+                      "pubDate":  "2026-12-24T16:57:00+08:00",
+                      "teams":  [
+                                    "富邦悍將"
+                                ]
+                  },
+                  {
+                      "title":  "家暴醜聞後獲緩起訴　阿部慎之助將回歸巨人隊",
+                      "url":  "https://www.cna.com.tw/news/aspt/202612240223.aspx",
+                      "source":  "中央社",
+                      "pubDate":  "2026-12-24T16:24:02+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "李灝宇、鄧愷威、鄭宗哲談旅美初心　簽約金非唯一考量",
+                      "url":  "https://www.cna.com.tw/news/aspt/202612240111.aspx",
+                      "source":  "中央社",
+                      "pubDate":  "2026-12-24T12:39:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "費仔加盟韓華不一定守中外野！柳志炫親揭補強內幕　看好20轟20盜",
+                      "url":  "https://sports.ettoday.net/news/3294047",
+                      "source":  "ETtoday",
+                      "pubDate":  "2026-12-24T11:06:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "阿部慎之助重返巨人！曾因涉家暴請辭監督　轉任新設高層職務",
+                      "url":  "https://sports.ettoday.net/news/3293946",
+                      "source":  "ETtoday",
+                      "pubDate":  "2026-12-24T09:20:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
                   {
                       "title":  "韓職FA市場膨脹40倍！球員身價狂飆　韓媒憂國際競爭力下滑",
                       "url":  "https://sports.ettoday.net/news/3293919",
                       "source":  "ETtoday",
                       "pubDate":  "2026-12-24T08:30:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "最佳進步獎破咒 詹智堯點出眉角",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1783412",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-24T05:30:00+08:00",
                       "teams":  [
 
                                 ]
@@ -32,15 +203,6 @@
                   {
                       "title":  "無懼魔咒考驗 曾家輝瞄準防禦率王",
                       "url":  "https://sports.ltn.com.tw/news/paper/1783411",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-24T05:30:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "最佳進步獎破咒 詹智堯點出眉角",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1783412",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-24T05:30:00+08:00",
                       "teams":  [
@@ -246,21 +408,21 @@
                                 ]
                   },
                   {
-                      "title":  "陳重羽改寫獅隊捕手「薪」高 高志綱︰價值被看見",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1783369",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-23T05:30:00+08:00",
-                      "teams":  [
-                                    "統一7-ELEVEn獅"
-                                ]
-                  },
-                  {
                       "title":  "約定7年逾5千萬 陳重羽拚捕手最頂薪",
                       "url":  "https://sports.ltn.com.tw/news/paper/1783368",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-23T05:30:00+08:00",
                       "teams":  [
 
+                                ]
+                  },
+                  {
+                      "title":  "陳重羽改寫獅隊捕手「薪」高 高志綱︰價值被看見",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1783369",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-23T05:30:00+08:00",
+                      "teams":  [
+                                    "統一7-ELEVEn獅"
                                 ]
                   },
                   {
@@ -363,6 +525,24 @@
                                 ]
                   },
                   {
+                      "title":  "戰力外乏人問津 徐博瑋準備破圈",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1783247",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-22T05:30:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
+                      "title":  "中職第2位美職百勝洋投 龍招手卡拉斯科",
+                      "url":  "https://sports.ltn.com.tw/news/paper/1783252",
+                      "source":  "自由時報",
+                      "pubDate":  "2026-12-22T05:30:00+08:00",
+                      "teams":  [
+
+                                ]
+                  },
+                  {
                       "title":  "中職洋帥30年首見 台日教頭平分半壁江山",
                       "url":  "https://sports.ltn.com.tw/news/paper/1783245",
                       "source":  "自由時報",
@@ -393,24 +573,6 @@
                   {
                       "title":  "2登台日籍投手 當上日職一軍監督",
                       "url":  "https://sports.ltn.com.tw/news/paper/1783253",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-22T05:30:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "戰力外乏人問津 徐博瑋準備破圈",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1783247",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-22T05:30:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "中職第2位美職百勝洋投 龍招手卡拉斯科",
-                      "url":  "https://sports.ltn.com.tw/news/paper/1783252",
                       "source":  "自由時報",
                       "pubDate":  "2026-12-22T05:30:00+08:00",
                       "teams":  [
@@ -738,169 +900,6 @@
                       "url":  "https://www.cna.com.tw/news/aspt/202612170327.aspx",
                       "source":  "中央社",
                       "pubDate":  "2026-12-17T19:42:38+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "王齊麟、林義傑、味全龍集結　迪卡儂推北區運動金三角",
-                      "url":  "https://sports.ettoday.net/news/3290642",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T19:18:00+08:00",
-                      "teams":  [
-                                    "味全龍"
-                                ]
-                  },
-                  {
-                      "title":  "陳晨威伴愛妻啾啾亮相　休賽季享受育兒時光",
-                      "url":  "https://www.cna.com.tw/news/aspt/202612170287.aspx",
-                      "source":  "中央社",
-                      "pubDate":  "2026-12-17T18:19:13+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "統一獅迷快筆記！1、2月春訓開放日期出爐　初五開訓揭年度口號",
-                      "url":  "https://sports.ettoday.net/news/3290620",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T18:15:00+08:00",
-                      "teams":  [
-                                    "統一7-ELEVEn獅"
-                                ]
-                  },
-                  {
-                      "title":  "棒球》轉戰中國棒壇發展？ 昔日兄弟明星王牌最新動向曝光",
-                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5675974",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-17T18:13:00+08:00",
-                      "teams":  [
-                                    "中信兄弟"
-                                ]
-                  },
-                  {
-                      "title":  "前龍隊隊長吳東融引退　最大遺憾無緣明星賽",
-                      "url":  "https://www.cna.com.tw/news/aspt/202612170279.aspx",
-                      "source":  "中央社",
-                      "pubDate":  "2026-12-17T18:10:56+08:00",
-                      "teams":  [
-                                    "味全龍"
-                                ]
-                  },
-                  {
-                      "title":  "棒球》林佾葳放棄韓職、有意挑戰中職  吳昇峰提出中肯建議",
-                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5676073",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-17T18:04:57+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "棒球》當年卡在4道難關  吳昇峰決心放棄挑戰職棒",
-                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5676054",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-17T17:58:40+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "接住鐵飯碗或拚職棒　吳昇峰以過來人看林佾葳",
-                      "url":  "https://www.cna.com.tw/news/aspt/202612170267.aspx",
-                      "source":  "中央社",
-                      "pubDate":  "2026-12-17T17:42:30+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "歐力士160公里火球男大幅加薪56％　山崎颯一郎曝留長髮原因",
-                      "url":  "https://sports.ettoday.net/news/3290584",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T17:29:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "董子恩、岳少華返鄉訪3校！分享棒球閱讀　帶學弟唱跳卡加布列島",
-                      "url":  "https://sports.ettoday.net/news/3290554",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T16:56:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "中職》前隊長引退！味全擴編選秀砸4200萬選8人 只剩1人是現役龍將",
-                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5675936",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-17T16:49:17+08:00",
-                      "teams":  [
-                                    "味全龍"
-                                ]
-                  },
-                  {
-                      "title":  "梁家榮打音波瘦臉！簽2820萬大約有新動力　明年拚全勤",
-                      "url":  "https://sports.ettoday.net/news/3290548",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T16:45:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "中職》沒預期離開兄弟被味全挑走 吳東融引退有2大遺憾",
-                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5675919",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-17T16:38:36+08:00",
-                      "teams":  [
-                                    "中信兄弟",
-                                    "味全龍"
-                                ]
-                  },
-                  {
-                      "title":  "與張建銘赴福岡取經　吳東融談轉教練規劃：先顧好研究所課業",
-                      "url":  "https://sports.ettoday.net/news/3290541",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T16:38:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "奪冠餐會送別葉君璋眾將爆哭 　吳東融：大家對葉總都有情感",
-                      "url":  "https://sports.ettoday.net/news/3290528",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T16:30:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "吳東融卸下戰袍轉教練！揭職棒生涯最大遺憾是沒打過明星賽",
-                      "url":  "https://sports.ettoday.net/news/3290533",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T16:29:00+08:00",
-                      "teams":  [
-
-                                ]
-                  },
-                  {
-                      "title":  "中職》放棄轉隊再戰有原因 味全前隊長吳東融宣布引退",
-                      "url":  "https://sports.ltn.com.tw/news/breakingnews/5675893",
-                      "source":  "自由時報",
-                      "pubDate":  "2026-12-17T16:23:09+08:00",
-                      "teams":  [
-                                    "味全龍"
-                                ]
-                  },
-                  {
-                      "title":  "陳晨威攜愛妻啾啾同台放閃！享受奶爸生活　FA提前換約交給經紀人",
-                      "url":  "https://sports.ettoday.net/news/3290525",
-                      "source":  "ETtoday",
-                      "pubDate":  "2026-12-17T16:19:00+08:00",
                       "teams":  [
 
                                 ]
