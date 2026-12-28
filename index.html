@@ -122,6 +122,16 @@ svg.section-icon { width: 28px; height: 28px; }
 
 /* ── Standings ── */
 .standings-wrap { padding: 32px 40px 36px; background: #FFF; }
+/* 開幕前：六隊都是 0 勝 0 敗，整張表收成標題那一行；右邊「開幕後開始計算」可以點開 */
+.standings-wrap.is-folded { padding-top: 22px; padding-bottom: 22px; }
+.standings-wrap.is-folded .section-header { margin-bottom: 0; }
+.standings-wrap.is-folded .ps-seats, .standings-wrap.is-folded .standings-tabs, .standings-wrap.is-folded .standings-caption, .standings-wrap.is-folded .standings-table, .standings-wrap.is-folded .standings-table + div { display: none; }
+.st-fold { position: relative; display: inline-flex; align-items: center; gap: 4px; background: none; border: none; border-radius: 6px; padding: 3px 0 3px 6px; font: inherit; color: inherit; cursor: pointer; }
+.st-fold::before { content: ''; position: absolute; left: -6px; right: 0; top: -9px; bottom: -9px; }   /* 字很小，可以點的範圍上下加大到 40px 左右，看起來不變 */
+.st-fold:hover { color: #9B8E7E; }
+.st-fold:focus-visible { outline: 2px solid #C2573A; outline-offset: 2px; }
+.st-fold svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.st-fold[aria-expanded="true"] svg { transform: rotate(180deg); }
 .standings-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .standings-title { font-size: 14px; font-weight: 600; color: #4A3728; }
 .standings-sub { font-size: 12px; color: #B8A692; }
@@ -214,21 +224,74 @@ svg.section-icon { width: 28px; height: 28px; }
 .ob-note { gap: 2px; }
 .ob-note .ob-k { margin-bottom: 10px; }
 .ob-note p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.7; color: #6B5D4D; }
+/* 完整版開幕看板（切到新球季後、第一場打完之前；視覺稿第 1 節）：開幕戰可收藏、第三格是主隊的開季、底下一條「去年的你」 */
+/* 第三格至少要放得下一整行（標籤＋日期＋對手球場＋收藏），不夠寬時由中間那格讓；再窄（≤1024px）就移到下面一整排 */
+.ob-full { grid-template-columns: auto minmax(0, 1fr) minmax(max-content, 1.15fr); }
+.ob-open { position: relative; }
+.ob-date small { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px; color: #7A6E5E; margin-left: 6px; letter-spacing: 0; }
+.ob-fav { position: relative; }
+.ob-fav::before { content: ''; position: absolute; left: -8px; right: -8px; top: -8px; bottom: -8px; }   /* 圖示 28px，可以點的範圍加大到 44px，看起來不變 */
+.ob-open .ob-fav { position: absolute; top: 14px; right: 14px; }
+.ob-mine { gap: 2px; }
+.ob-row { display: grid; grid-template-columns: 74px auto 1fr 28px; align-items: center; gap: 10px; padding: 7px 0; }
+.ob-row + .ob-row { border-top: 1px solid #F3E6C8; }
+.ob-row .lab { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 12px; font-weight: 500; color: #9B8E7E; letter-spacing: 1px; }
+.ob-row b { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 16px; color: #C2573A; white-space: nowrap; }
+.ob-row .d { display: flex; align-items: center; gap: 5px; font-size: 13px; color: #4A3728; min-width: 0; }
+.ob-row .d img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+.ob-row.wk { grid-template-columns: 1fr 28px; }
+.ob-row.wk .d { gap: 6px; font-size: 13.5px; flex-wrap: wrap; }
+.ob-row.wk .v { color: #9B8E7E; font-size: 12.5px; margin-left: 4px; }
+.ob-row.wk .v::before { content: '· '; color: #D4C4AB; }
+.ob-krow { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ob-setteam { position: relative; background: none; border: none; border-radius: 4px; padding: 0; cursor: pointer; font-family: 'Noto Sans TC', sans-serif; font-size: 12.5px; letter-spacing: 0; color: #C2573A; text-decoration: underline; white-space: nowrap; }
+.ob-setteam::before { content: ''; position: absolute; left: -8px; right: -8px; top: -14px; bottom: -7px; }   /* 可以點的範圍加大（主要往上，下面緊鄰第一場的收藏鈕），看起來不變 */
+.ob-setteam:focus-visible, .ob-fav:focus-visible { outline: 2px solid #C2573A; outline-offset: 2px; }
+.ob-foot:focus-visible { outline: 2px solid #C2573A; outline-offset: -3px; }
+.ob-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 12px 24px; border: none; border-top: 1.5px dashed #EBD9B4; border-radius: 0; background: color-mix(in srgb, var(--tc, #C9A46B) 10%, #FFFAF0); font-family: inherit; font-size: 13.5px; line-height: 1.5; color: #4A3728; text-align: left; cursor: pointer; }
+.ob-foot .k { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; color: #9B8E7E; margin-right: 4px; white-space: nowrap; flex-shrink: 0; }
+.ob-foot .t { min-width: 0; }
+.ob-foot b { font-family: 'Inter', sans-serif; font-weight: 800; color: #C2573A; }
+.ob-go { margin-left: auto; display: inline-flex; align-items: center; flex-shrink: 0; font-size: 13px; font-weight: 600; color: #C2573A; white-space: nowrap; }
+.ob-foot:hover .ob-go { text-decoration: underline; }
+.ob-chev { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-left: 2px; }
+/* 完整版看板出現時，Hero 的資訊列收起（倒數、場次都在看板上了） */
+.hero.hero-preseason .hero-info { display: none; }
 @media (min-width: 769px) and (max-width: 1024px) {
   .ob-wrap { padding: 2px 24px 24px; }
+  /* 完整版：三格並排放不下，主隊的開季移到下面一整排（每場仍是一行） */
+  .ob-full { grid-template-columns: auto 1fr; }
+  .ob-zone.ob-mine { grid-column: 1 / -1; border-left: none; border-top: 1.5px dashed #EBD9B4; padding: 10px 24px 12px; }
 }
 @media (max-width: 768px) {
   .ob-wrap { padding: 0 16px 18px; }
-  .ob { grid-template-columns: auto 1fr; }
+  .ob, .ob-full { grid-template-columns: auto 1fr; }
   .ob-zone { padding: 14px 16px; }
   .ob-cd { padding: 14px 14px; gap: 6px; }
   .ob-tile { width: 40px; height: 52px; font-size: 34px; border-radius: 10px; box-shadow: 0 2px 0 rgba(212,196,171,.4); }
   .ob-tile.today { font-size: 26px; padding: 0 14px; letter-spacing: 3px; text-indent: 3px; }
   .ob-unit { font-size: 16px; margin-left: 4px; }
+  .ob-count.d3 { gap: 4px; }
+  .ob-count.d3 .ob-tile { width: 32px; height: 44px; font-size: 27px; border-radius: 9px; }
+  .ob-count.d3 .ob-unit { font-size: 14px; margin-left: 2px; }
   .ob-chip { display: table; margin: 5px 0 0; }
   .ob-date { font-size: 20px; }
   .ob-vs { font-size: 13.5px; }
   .ob-zone.ob-note { grid-column: 1 / -1; border-left: none; border-top: 1.5px dashed #EBD9B4; padding: 8px 16px; }
+  /* 完整版：倒數和開幕戰並排，主隊的開季獨佔下面一排、每場兩行 */
+  .ob-open .ob-fav { top: 10px; right: 10px; }
+  .ob-full .ob-vs { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .ob-zone.ob-mine { grid-column: 1 / -1; border-left: none; border-top: 1.5px dashed #EBD9B4; padding: 8px 16px; }
+  .ob-row { grid-template-columns: 62px 1fr 28px; grid-template-areas: "lab date fav" "lab det fav"; row-gap: 1px; column-gap: 8px; padding: 8px 0; }
+  .ob-row .lab { grid-area: lab; }
+  .ob-row b { grid-area: date; font-size: 15px; }
+  .ob-row .d { grid-area: det; font-size: 12.5px; }
+  .ob-row .ob-fav { grid-area: fav; align-self: center; }
+  .ob-row.wk { grid-template-columns: 1fr 28px; grid-template-areas: "det fav"; padding: 7px 0; }
+  .ob-row.wk .d { font-size: 13px; gap: 4px; }
+  .ob-foot { padding: 10px 16px; font-size: 12.5px; gap: 6px; }
+  /* 手機放不下整句：「走過」「現場」「看 2026 球季回顧」這幾個字畫面上不顯示，報讀軟體仍然讀得到 */
+  .ob-d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* ══ 季後賽專區（Hero 下方，只放對戰樹；視覺稿 design/postseason-page-preview.html）══ */
 .po-wrap { padding: 32px 40px 32px; background: #FFFCF7; border-bottom: 1px solid #F3EADB; }
@@ -1656,6 +1719,7 @@ function firstHalfMaxSno() {
 }
 let currentHalf = null;        // 'first' | 'second' | 'full'，null 時 buildStandings 依當天日期決定預設
 let standingsTabsBound = false;
+let standingsFoldOpen = false;  // 開幕前戰績表收成一行；使用者點開後維持展開（重新整理會再收起）
 let statusFilter = 'future'; // 'all' | 'future' | 'past'
 let weatherCache = {};      // { stadium: { data, ts } }
 let weatherLoading = false;
@@ -1792,18 +1856,20 @@ function pastCheckinSeasons() {
 // retryFailed：上次讀取失敗的再試一次。只在使用者有動作時傳（進「我的」、開打卡視窗、按重試），
 // 重畫時不傳，免得一直失敗時無限重抓
 function ensurePastSeasonsLoaded(retryFailed) {
-  pastCheckinSeasons().forEach(y => {
-    if (seasonGamesState[y] && !(retryFailed && seasonGamesState[y] === 'error')) return;
-    seasonGamesState[y] = 'loading';
-    fetch('data/seasons/' + y + '/games.json')
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(data => {
-        seasonGamesCache[y] = buildGames(data.games || []);
-        seasonGamesState[y] = 'ready';
-      })
-      .catch(() => { seasonGamesState[y] = 'error'; })
-      .then(onPastSeasonLoaded);
-  });
+  pastCheckinSeasons().forEach(y => loadPastSeason(y, retryFailed));
+}
+// 讀某一季的場次（讀過、正在讀就不重複）。首頁開幕看板的「去年的你」只需要去年那一季，直接叫這個
+function loadPastSeason(y, retryFailed) {
+  if (seasonGamesState[y] && !(retryFailed && seasonGamesState[y] === 'error')) return;
+  seasonGamesState[y] = 'loading';
+  fetch('data/seasons/' + y + '/games.json')
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(data => {
+      seasonGamesCache[y] = buildGames(data.games || []);
+      seasonGamesState[y] = 'ready';
+    })
+    .catch(() => { seasonGamesState[y] = 'error'; })
+    .then(onPastSeasonLoaded);
 }
 function retryPastSeason() {
   ensurePastSeasonsLoaded(true);
@@ -1812,6 +1878,7 @@ function retryPastSeason() {
 function onPastSeasonLoaded() {
   const myEl = document.getElementById('my-view');
   if (myEl && myEl.style.display !== 'none') renderMyView();
+  renderNextOpener();   // 開幕看板的「去年的你」補上球場數、現場戰績
 }
 function pastSeasonsReady() {
   return pastCheckinSeasons().every(y => seasonGamesState[y] === 'ready');
@@ -1912,6 +1979,7 @@ async function syncPull(opts) {
       if (rerender) {
         if (typeof render === 'function') render();
         if (typeof renderMyView === 'function') renderMyView();
+        if (typeof renderNextOpener === 'function') renderNextOpener();   // 開幕看板上的收藏、去年的你
       }
     } else {
       // 遠端空 → 本地有資料時 seed 上去（首次同步沒東西可拉的場景）
@@ -3361,35 +3429,138 @@ function buildHeroPostseason(todayStr) {
 //       https://www.cpbl.com.tw/news/cont?sid=0Q328606205264427553
 const NEXT_OPENER = { season: '2027', date: '2027-03-27', visitor: '中信兄弟', home: '味全龍' };
 
+// 兩種看板共用的小零件
+const obTeam = (t, tail) => '<span class="ob-team">' + (TEAM_LOGO[t] ? '<img src="' + TEAM_LOGO[t] + '" alt="">' : '') + (TEAM_SHORT[t] || t) + (tail || '') + '</span>';
+// 主隊剛好打開幕戰才加標籤（味全龍首戰・主場）
+const obChip = (mine, visitor, home) => mine && (mine === visitor || mine === home)
+  ? '<span class="ob-chip" style="--tc:' + getTeamColor(mine) + '">' + (TEAM_SHORT[mine] || mine) + '首戰・' + (mine === home ? '主場' : '客場') + '</span>'
+  : '';
+// 倒數：一位數一格；當天改成「今天」。三位數（100 天以上）時加 d3，手機上格子縮小一點，免得把旁邊的開幕戰擠壞
+const obCount = days => '<div class="ob-count' + (days >= 100 ? ' d3' : '') + '">' + (days > 0
+  ? String(days).split('').map(n => '<span class="ob-tile">' + n + '</span>').join('') + '<span class="ob-unit">天</span>'
+  : '<span class="ob-tile today">今天</span>') + '</div>';
+
 function renderNextOpener() {
   const el = document.getElementById('next-opener');
   if (!el) return;
+  // 已經切到新球季、第一場還沒打完 → 完整版看板，Hero 的資訊列收起
+  const pre = preseasonOpener();
+  const hero = document.querySelector('.hero');
+  if (hero) hero.classList.toggle('hero-preseason', !!pre);
+  if (pre) { el.innerHTML = renderOpeningBoard(pre); return; }
   const o = NEXT_OPENER;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const days = o ? Math.round((new Date(o.date + 'T00:00:00') - today) / 86400000) : -1;
-  // 只在「本季已結束、網站還沒切到下一季、開幕日還沒過」時顯示。
+  // 精簡版：只在「本季已結束、網站還沒切到下一季、開幕日還沒過」時顯示。
   // 這裡只管內容：清空後由 CSS :empty 收起；display 留給 switchView（只在賽程頁出現，「我的」「新聞」、Box 頁不出現）
   if (!o || siteSeason() >= o.season || !recapIsOffseason() || days < 0) {
     el.innerHTML = '';
     return;
   }
   const mine = userState.profile.mainTeam;
-  const team = (t, tail) => '<span class="ob-team">' + (TEAM_LOGO[t] ? '<img src="' + TEAM_LOGO[t] + '" alt="">' : '') + (TEAM_SHORT[t] || t) + (tail || '') + '</span>';
-  // 主隊剛好打開幕戰才加標籤
-  const chip = mine && (mine === o.visitor || mine === o.home)
-    ? '<span class="ob-chip" style="--tc:' + getTeamColor(mine) + '">' + (TEAM_SHORT[mine] || mine) + '首戰・' + (mine === o.home ? '主場' : '客場') + '</span>'
-    : '';
-  const count = days > 0
-    ? String(days).split('').map(n => '<span class="ob-tile">' + n + '</span>').join('') + '<span class="ob-unit">天</span>'
-    : '<span class="ob-tile today">今天</span>';
   el.innerHTML = '<div class="ob">' +
-    '<div class="ob-zone ob-cd"><div class="ob-k">' + (days > 0 ? '距離 ' + o.season + ' 開幕' : o.season + ' 開幕日') + '</div><div class="ob-count">' + count + '</div></div>' +
-    '<div class="ob-zone ob-open"><div class="ob-k">' + o.season + ' 開幕戰' + chip + '</div>' +
+    '<div class="ob-zone ob-cd"><div class="ob-k">' + (days > 0 ? '距離 ' + o.season + ' 開幕' : o.season + ' 開幕日') + '</div>' + obCount(days) + '</div>' +
+    '<div class="ob-zone ob-open"><div class="ob-k">' + o.season + ' 開幕戰' + obChip(mine, o.visitor, o.home) + '</div>' +
       '<div class="ob-date">' + poMd(o.date) + '（' + poDow(o.date) + '）</div>' +
-      '<div class="ob-vs">' + team(o.visitor, '<i>vs</i>') + team(o.home) + '</div>' +
+      '<div class="ob-vs">' + obTeam(o.visitor, '<i>vs</i>') + obTeam(o.home) + '</div>' +
       '<div class="ob-meta">場地與開賽時間待官方公布</div></div>' +
     '<div class="ob-zone ob-note"><div class="ob-k">' + o.season + ' 賽程</div>' +
       '<p>官方已公布日程對戰，場地與時間還沒公布。</p><p>完整賽程出來後，整個網站會換成 ' + o.season + '。</p></div>' +
+  '</div>';
+}
+
+// ── 開幕看板（完整版）──
+// 網站已經切到新球季、這一季第一場還沒打完的這段時間用：倒數、開幕戰、主隊的開季，底下一條「去年的你」，每一場都能收藏。
+// 這段時間 Hero 的資訊列收起（renderNextOpener）、戰績表收成一行（buildStandings）。資料全部來自賽程，不用手動填。
+// 視覺稿：design/season-2027-preview.html 第 1 節
+const obByTime = (a, b) => (a.date + a.time + a.sno).localeCompare(b.date + b.time + b.sno);
+
+// 現在是不是「開幕前」。是 → 回傳開幕戰、倒數天數、還沒延賽的全部場次（依時間排）；不是 → null。
+// 開幕戰 = 還沒延賽的最早一場：官方開幕戰延賽的話，往後順延到實際最早的那一場，看板等它打完才收。
+// 已經有比賽打完、或那一場的日期已經過了（比分還沒更新進來）→ 不算開幕前。
+function preseasonOpener() {
+  const reg = siteGames.filter(g => !g.isPost);
+  if (!reg.length || reg.some(g => g.completed)) return null;
+  const games = reg.filter(g => !g.postponed).sort(obByTime);
+  if (!games.length) return null;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((games[0].d - today) / 86400000);
+  return days < 0 ? null : { open: games[0], days, games };
+}
+
+// 主隊的開季放兩場：首戰和主場開幕；已經是開幕戰的不重複列，改放客場首戰或下一場
+function openerTeamPicks(team, pre) {
+  const gs = pre.games.filter(g => g.visitor === team || g.home === team);
+  const first = gs[0], homeOp = gs.find(g => g.home === team), awayOp = gs.find(g => g.visitor === team);
+  const picks = [];
+  const add = (g, lab) => { if (g && g !== pre.open && !picks.some(p => p.g === g)) picks.push({ g, lab }); };
+  if (first === homeOp) add(first, '首戰・主場'); else { add(first, '首戰'); add(homeOp, '主場開幕'); }
+  if (picks.length < 2) add(awayOp, '客場首戰');
+  for (let i = 1; picks.length < 2 && i < gs.length; i++) add(gs[i], '第 ' + (i + 1) + ' 戰');
+  return picks.sort((a, b) => obByTime(a.g, b.g)).slice(0, 2);
+}
+
+// 收藏鈕：和賽程卡片同一顆（.card-fav-btn、#bb-favorite），點擊由 #next-opener 的監聽處理
+function obFavBtn(g) {
+  const on = isFavorited(g.sno);
+  const what = poMd(g.date) + ' ' + (TEAM_SHORT[g.visitor] || g.visitor) + ' vs ' + (TEAM_SHORT[g.home] || g.home);
+  return '<button type="button" class="card-fav-btn ob-fav' + (on ? ' active' : '') + '" data-fav-sno="' + g.sno + '" aria-pressed="' + on + '"' +
+    ' aria-label="收藏 ' + what + '" title="' + (on ? '已收藏' : '收藏') + '"><svg aria-hidden="true"><use href="#bb-favorite"/></svg></button>';
+}
+
+// 第三格：有主隊 → 主隊的開季（兩場）；沒設主隊 → 開幕戰之後第一個比賽日的場次（最多三場）＋「設定主隊」
+function obMineZone(pre, mine) {
+  const short = t => TEAM_SHORT[t] || t;
+  const md = g => poMd(g.date) + '（' + g.dayName + '）';
+  if (mine) {
+    const rows = openerTeamPicks(mine, pre).map(p => {
+      const g = p.g, opp = g.visitor === mine ? g.home : g.visitor;
+      return '<div class="ob-row"><span class="lab">' + p.lab + '</span><b>' + md(g) + '</b>' +
+        '<span class="d">' + (TEAM_LOGO[opp] ? '<img src="' + TEAM_LOGO[opp] + '" alt="">' : '') +
+          '<span>' + (g.home === mine ? 'vs ' : '@ ') + short(opp) + (g.field ? ' · ' + escapeHtml(g.field) : '') + '</span></span>' +
+        obFavBtn(g) + '</div>';
+    }).join('');
+    return '<div class="ob-zone ob-mine"><div class="ob-k">' + short(mine) + '的開季</div>' + rows + '</div>';
+  }
+  const rest = pre.games.filter(g => g !== pre.open);
+  const wk = rest.length ? rest.filter(g => g.date === rest[0].date).slice(0, 3) : [];
+  const head = wk.length ? (wk[0].isWE ? '開幕週末' : '開幕週') + ' · ' + md(wk[0]) : '開幕週';
+  return '<div class="ob-zone ob-mine"><div class="ob-k ob-krow"><span>' + head + '</span>' +
+      '<button type="button" class="ob-setteam" data-main-action="setup">設定主隊</button></div>' +
+    wk.map(g => '<div class="ob-row wk"><span class="d">' + obTeam(g.visitor, '<i>vs</i>') + obTeam(g.home) +
+      (g.field ? '<span class="v">' + escapeHtml(g.field) + '</span>' : '') + '</span>' + obFavBtn(g) + '</div>').join('') +
+  '</div>';
+}
+
+// 底下那一條「去年的你」：去年有打卡才出現，整條可以點，開「我的」那一季的球季回顧。
+// 場數先用打卡筆數；球場數和現場戰績要等那一季的場次讀進來（只有去年有打卡的人才會去讀）
+function obLastSeasonFoot() {
+  const ly = String(Number(siteSeason()) - 1);
+  const count = Object.keys(seasonCheckins(ly)).length;
+  if (!count) return '';
+  loadPastSeason(ly);   // 讀完會經 onPastSeasonLoaded 重畫看板
+  const r = seasonGamesState[ly] === 'ready' ? withSeason(ly, buildRecapData) : null;
+  let txt = '進場 <b>' + (r && r.n ? r.n : count) + '</b> 次';
+  if (r && r.n) {
+    txt += ' · <span class="ob-d">走過 </span><b>' + r.venueCount + '</b> 座球場';
+    if (r.teamGames) txt += ' · <span class="ob-d">現場 </span><b>' + r.w + '</b> 勝 <b>' + r.l + '</b> 敗' + (r.t ? ' <b>' + r.t + '</b> 和' : '');
+  }
+  return '<button type="button" class="ob-foot" data-ob-recap="' + ly + '"><span class="k">去年的你</span><span class="t">' + txt + '</span>' +
+    '<span class="ob-go"><span class="ob-d">看 ' + ly + ' 球季回顧</span><svg class="ob-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>';
+}
+
+function renderOpeningBoard(pre) {
+  const mine = userState.profile.mainTeam;
+  const o = pre.open;
+  const time = o.time && o.time !== '00:00' ? '<small>' + o.time + '</small>' : '';
+  return '<div class="ob ob-full"' + (mine ? ' style="--tc:' + getTeamColor(mine) + '"' : '') + '>' +
+    '<div class="ob-zone ob-cd"><div class="ob-k">' + (pre.days > 0 ? '距離開幕' : '開幕日') + '</div>' + obCount(pre.days) + '</div>' +
+    '<div class="ob-zone ob-open"><div class="ob-k">開幕戰' + obChip(mine, o.visitor, o.home) + '</div>' +
+      '<div class="ob-date">' + poMd(o.date) + '（' + o.dayName + '）' + time + '</div>' +
+      '<div class="ob-vs">' + obTeam(o.visitor, '<i>vs</i>') + obTeam(o.home) + '</div>' +
+      '<div class="ob-meta">' + (o.field ? escapeHtml(o.field) : '場地待公布') + '</div>' + obFavBtn(o) + '</div>' +
+    obMineZone(pre, mine) +
+    obLastSeasonFoot() +
   '</div>';
 }
 
@@ -3493,7 +3664,16 @@ function buildStandings() {
   const hasPost = allGames.some(g => g.isPost);
   renderPostseasonSeats(secondHalfStart && todayStr >= secondHalfStart && !hasPost);
   const subEl = document.getElementById('standings-sub');
-  if (subEl) subEl.textContent = siteSeason() + (isPostseasonPeriod() ? ' 例行賽・已結束' : ' 例行賽');
+  // 開幕前（完整版開幕看板出現的那段時間）：六隊都是 0 勝 0 敗，整張表收成標題那一行，右邊的「開幕後開始計算」可以點開
+  const preseason = !!preseasonOpener();
+  const wrapEl = document.getElementById('standings-wrap');
+  if (wrapEl) wrapEl.classList.toggle('is-folded', preseason && !standingsFoldOpen);
+  if (subEl && preseason) {
+    subEl.innerHTML = '<button type="button" class="st-fold" aria-expanded="' + standingsFoldOpen + '" aria-controls="standings-table">開幕後開始計算' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+  } else if (subEl) {
+    subEl.textContent = siteSeason() + (isPostseasonPeriod() ? ' 例行賽・已結束' : ' 例行賽');
+  }
   const poMarks = {};
   if (hasPost && currentHalf === 'full') {
     const seeds = postseasonSeeds();
@@ -3756,6 +3936,15 @@ function bindStandingsTabs() {
     currentHalf = btn.dataset.half;
     buildStandings();
   });
+  // 開幕前收成一行時，右邊的「開幕後開始計算」展開／收回整張表
+  const sub = document.getElementById('standings-sub');
+  if (sub) sub.addEventListener('click', e => {
+    if (!e.target.closest('.st-fold')) return;
+    standingsFoldOpen = !standingsFoldOpen;
+    buildStandings();
+    const btn = sub.querySelector('.st-fold');   // 按鈕重畫過，焦點放回去
+    if (btn) btn.focus();
+  });
   standingsTabsBound = true;
 }
 
@@ -3933,6 +4122,7 @@ function toggleFavorite(sno, season) {
   saveUserState(userState);
   render();
   renderMyView();
+  renderNextOpener();   // 開幕看板上同一場的收藏鈕
 }
 
 // ── 主隊設定（Phase 1）──
@@ -4586,6 +4776,26 @@ document.getElementById('card-list').addEventListener('click', function(e) {
   }
 });
 
+// 開幕看板（完整版）：收藏、設定主隊、去年的球季回顧
+document.getElementById('next-opener').addEventListener('click', function(e) {
+  const favBtn = e.target.closest('.card-fav-btn');
+  if (favBtn) {
+    const sno = favBtn.dataset.favSno;
+    toggleFavorite(sno);
+    const again = this.querySelector('.card-fav-btn[data-fav-sno="' + sno + '"]');   // 看板重畫過，焦點放回同一顆
+    if (again) again.focus();
+    return;
+  }
+  if (e.target.closest('[data-main-action="setup"]')) { showMainTeamModal(); return; }
+  const recapBtn = e.target.closest('[data-ob-recap]');
+  if (recapBtn) {
+    // 開「我的」→ 去年 → 球季回顧（和點 Nav 的「我的」一樣記在網址上）
+    switchMySeason(recapBtn.dataset.obRecap, 'recap');
+    history.replaceState(null, '', '#my');
+    switchView('my');
+  }
+});
+
 // 鍵盤：已完賽卡片 focus 後按 Enter / Space 開 box
 document.getElementById('card-list').addEventListener('keydown', function(e) {
   if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -4774,6 +4984,7 @@ function switchView(view) {
   if (schedLink) schedLink.classList.toggle('active', !showMy && !showNews);
   if (showMy) { ensurePastSeasonsLoaded(true); renderMyView(); }
   if (showNews) renderNewsView();
+  if (!hideMain) renderNextOpener();   // 回到賽程頁：在「我的」改過打卡的話，開幕看板的「去年的你」跟著更新
 }
 
 // ══ Box 檢視頁（單場戰績表）══════════════════════════════════════════════
