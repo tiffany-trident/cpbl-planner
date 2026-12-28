@@ -762,13 +762,19 @@ button.card-weather.clickable:active { transform: scale(0.96); }
 
 /* Phase 2-C 球季回顧（視覺稿 design/season-recap-preview.html） */
 /* ══ 「我的」球季切換＋這一季還沒打卡時的本季卡／往年卡、打卡紀錄空白提示（視覺稿 design/season-2027-preview.html 第 3 節）══ */
-.my-seasonrow { display: flex; align-items: center; gap: 14px; margin: 0 8px 14px; }
-.my-seasonrow-label { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 13px; font-weight: 500; color: #9B8E7E; letter-spacing: 2px; flex-shrink: 0; }
-.my-seg { display: inline-flex; background: #F0E9DD; border-radius: 12px; padding: 3px; gap: 2px; max-width: 100%; overflow-x: auto; }
-.my-seg-btn { border: none; background: transparent; padding: 7px 18px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 500; color: #7A6E5E; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+/* 球季切換的位置（2026-12-28 改）：放得下就併在分頁那一排的右邊（電腦）；放不下就自己一排、靠右、排在分頁上面（手機）。
+   .my-head 只在有球季切換時才包一層，沒有往年紀錄的人仍然是單獨一個 .my-tabs */
+.my-head { display: flex; flex-flow: row-reverse wrap; align-items: center; gap: 0 12px; border-bottom: 1px solid #E8DDBE; margin: 0 auto 24px; padding: 0 8px; max-width: 1200px; }
+.my-head .my-tabs { flex: 1 1 auto; min-width: 0; max-width: none; margin: 0; padding: 0; border-bottom: none; }
+.my-seasonrow { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; max-width: 100%; margin-bottom: 5px; }
+.my-seasonrow-label { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 12px; font-weight: 500; color: #9B8E7E; letter-spacing: 1px; flex-shrink: 0; }
+.my-seg { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; background: #F4EEE4; border-radius: 12px; padding: 2px; gap: 2px; min-width: 0; max-width: 100%; }
+.my-seg-btn { position: relative; border: none; background: transparent; padding: 4px 13px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 500; color: #7A6E5E; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+/* 按鈕本身只有 24px 高，觸控時把可以點的範圍上下加大，看起來不變 */
+@media (pointer: coarse) { .my-seg-btn::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; bottom: -6px; } }
 .my-seg-btn:hover { color: #4A3728; }
 .my-seg-btn.active { background: #FFF; color: #C2573A; box-shadow: 0 1px 3px rgba(0,0,0,0.08); font-weight: 600; cursor: default; }
-.my-seg-n { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: #9B8E7E; background: #FFF; border-radius: 9px; padding: 1px 7px; }
+.my-seg-n { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700; color: #9B8E7E; background: #FFF; border-radius: 9px; padding: 0 6px; }
 .my-seg-btn.active .my-seg-n { background: #FDF6EE; color: #C2573A; }
 .sn-wrap { max-width: 1136px; margin: 0 auto; }
 .sn-shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -808,7 +814,7 @@ button.card-weather.clickable:active { transform: scale(0.96); }
 .sn-prevrow b { font-family: 'Inter', sans-serif; font-weight: 800; color: #C2573A; }
 .sn-go { margin-left: auto; font-size: 13px; color: #C2573A; font-weight: 600; white-space: nowrap; }
 @media (max-width: 768px) {
-  .my-seasonrow { margin: 0 4px 10px; }
+  .my-seasonrow { margin-bottom: 2px; }
   .sn-shelf { grid-template-columns: 1fr; gap: 12px; }
   .sn-card { min-height: 0; padding: 18px 18px 16px; }
   .sn-title { margin-top: 14px; font-size: 22px; }
@@ -5265,21 +5271,27 @@ function renderMyView() {
   const season = myViewSeason();
   const seasonRow = renderMySeasonRow(season, past);
   if (season !== siteSeason() && seasonGamesState[season] !== 'ready') {
-    body.innerHTML = seasonRow + renderMySeasonPending(season);
+    body.innerHTML = renderMyHead(seasonRow, '') + renderMySeasonPending(season);
     return;
   }
-  body.innerHTML = seasonRow + withSeason(season, () => {
+  body.innerHTML = withSeason(season, () => {
     const hasCheckins = Object.keys(seasonCheckins()).length > 0;
     // 休賽期（往年一律算）第一次打開預設停在球季回顧；使用者自己點過分頁就尊重選擇
     if (!myTabChosen && hasCheckins && recapIsOffseason()) currentMyTab = 'recap';
     if (!hasCheckins && currentMyTab === 'recap') currentMyTab = 'stats';   // 還沒打卡的球季沒有回顧分頁
-    return renderMyShell(hasCheckins, past);
+    return renderMyShell(hasCheckins, past, seasonRow);
   });
   bindMyTabEvents();
   if (currentMyTab === 'recap') onRecapShown();
 }
 
-// 最上面一排球季切換。只有往年有打卡紀錄的人才看得到（從沒打過卡、或只有本季紀錄 → 不出現）
+// 分頁那一排。有球季切換時包成 .my-head：切換併在分頁同一排的右邊，放不下（手機）就自己一排、排在分頁上面。
+// 球季切換寫在分頁前面（先選球季、再選分頁），左右位置交給 CSS 的 row-reverse
+function renderMyHead(seasonRow, tabsNav) {
+  return seasonRow ? '<div class="my-head">' + seasonRow + tabsNav + '</div>' : tabsNav;
+}
+
+// 球季切換。只有往年有打卡紀錄的人才看得到（從沒打過卡、或只有本季紀錄 → 不出現）
 function renderMySeasonRow(active, past) {
   if (!past.length) return '';
   const btn = y => {
@@ -5361,7 +5373,7 @@ function renderSeasonAlbum(y) {
 }
 
 // hasCheckins：正在看的這一季有沒有打卡。沒有 → 統計放本季卡／往年卡、打卡紀錄放空白提示，也沒有球季回顧分頁
-function renderMyShell(hasCheckins, past) {
+function renderMyShell(hasCheckins, past, seasonRow) {
   const viewingPast = currentSeason() !== siteSeason();
   let statsPanelHtml;
   if (!hasCheckins) {
@@ -5382,14 +5394,14 @@ function renderMyShell(hasCheckins, past) {
   const offseason = recapIsOffseason();
   const recapTab = !hasCheckins ? '' : '<button type="button" class="' + cls('recap') + '" data-my-tab="recap">球季回顧' +
     (offseason && !viewingPast && !recapSeen() ? '<span class="new">NEW</span>' : '') + '</button>';
-  return '<nav class="my-tabs">' +
+  return renderMyHead(seasonRow, '<nav class="my-tabs">' +
       (offseason ? recapTab : '') +
       '<button type="button" class="' + cls('stats') + '" data-my-tab="stats">統計</button>' +
       '<button type="button" class="' + cls('badges') + '" data-my-tab="badges">徽章</button>' +
       '<button type="button" class="' + cls('timeline') + '" data-my-tab="timeline">打卡紀錄</button>' +
       '<button type="button" class="' + cls('favorites') + '" data-my-tab="favorites">收藏</button>' +
       (offseason ? '' : recapTab) +
-    '</nav>' +
+    '</nav>') +
     '<div class="my-tab-panels">' +
       '<div class="' + panelCls('stats') + '" data-my-panel="stats">' + statsPanelHtml + '</div>' +
       '<div class="' + panelCls('badges') + '" data-my-panel="badges">' + badgesPanelHtml + '</div>' +
