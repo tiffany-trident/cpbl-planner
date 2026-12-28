@@ -263,6 +263,11 @@ svg.section-icon { width: 28px; height: 28px; }
   .ob-full { grid-template-columns: auto 1fr; }
   .ob-zone.ob-mine { grid-column: 1 / -1; border-left: none; border-top: 1.5px dashed #EBD9B4; padding: 10px 24px 12px; }
 }
+@media (min-width: 1025px) and (max-width: 1080px) {
+  /* 倒數三位數（.ob-long）時第一格多一格寬，這個寬度三格並排會擠到中間的開幕戰，同樣把第三格移到下面 */
+  .ob-full.ob-long { grid-template-columns: auto 1fr; }
+  .ob-full.ob-long .ob-zone.ob-mine { grid-column: 1 / -1; border-left: none; border-top: 1.5px dashed #EBD9B4; padding: 10px 24px 12px; }
+}
 @media (max-width: 768px) {
   .ob-wrap { padding: 0 16px 18px; }
   .ob, .ob-full { grid-template-columns: auto 1fr; }
@@ -3553,7 +3558,7 @@ function renderOpeningBoard(pre) {
   const mine = userState.profile.mainTeam;
   const o = pre.open;
   const time = o.time && o.time !== '00:00' ? '<small>' + o.time + '</small>' : '';
-  return '<div class="ob ob-full"' + (mine ? ' style="--tc:' + getTeamColor(mine) + '"' : '') + '>' +
+  return '<div class="ob ob-full' + (pre.days >= 100 ? ' ob-long' : '') + '"' + (mine ? ' style="--tc:' + getTeamColor(mine) + '"' : '') + '>' +
     '<div class="ob-zone ob-cd"><div class="ob-k">' + (pre.days > 0 ? '距離開幕' : '開幕日') + '</div>' + obCount(pre.days) + '</div>' +
     '<div class="ob-zone ob-open"><div class="ob-k">開幕戰' + obChip(mine, o.visitor, o.home) + '</div>' +
       '<div class="ob-date">' + poMd(o.date) + '（' + o.dayName + '）' + time + '</div>' +
