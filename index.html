@@ -245,7 +245,8 @@ svg.section-icon { width: 28px; height: 28px; }
 .ob-setteam::before { content: ''; position: absolute; left: -8px; right: -8px; top: -14px; bottom: -7px; }   /* 可以點的範圍加大（主要往上，下面緊鄰第一場的收藏鈕），看起來不變 */
 .ob-setteam:focus-visible, .ob-fav:focus-visible { outline: 2px solid #C2573A; outline-offset: 2px; }
 .ob-foot:focus-visible { outline: 2px solid #C2573A; outline-offset: -3px; }
-.ob-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 12px 24px; border: none; border-top: 1.5px dashed #EBD9B4; border-radius: 0; background: color-mix(in srgb, var(--tc, #C9A46B) 10%, #FFFAF0); font-family: inherit; font-size: 13.5px; line-height: 1.5; color: #4A3728; text-align: left; cursor: pointer; }
+/* 寬度寫 0＋min-width 100%：這一條橫跨三欄，句子的長度不能反過來決定上面三欄的寬度（寫 100% 時句子一長，開幕戰那一欄就被擠窄） */
+.ob-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; width: 0; min-width: 100%; margin: 0; padding: 12px 24px; border: none; border-top: 1.5px dashed #EBD9B4; border-radius: 0; background: color-mix(in srgb, var(--tc, #C9A46B) 10%, #FFFAF0); font-family: inherit; font-size: 13.5px; line-height: 1.5; color: #4A3728; text-align: left; cursor: pointer; }
 .ob-foot .k { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; color: #9B8E7E; margin-right: 4px; white-space: nowrap; flex-shrink: 0; }
 .ob-foot .t { min-width: 0; }
 .ob-foot b { font-family: 'Inter', sans-serif; font-weight: 800; color: #C2573A; }
@@ -3567,7 +3568,7 @@ function obMineZone(pre, mine) {
 // 預告版底下那一條：說明哪些還沒公布（只是說明，不能點）。手機放不下整句，畫面上只留中間那一句
 function obPreviewFoot(season) {
   return '<div class="ob-foot ob-foot-note"><span class="k">' + season + ' 賽程</span><span class="t">' +
-    '<span class="ob-d">官方已公布日程對戰，</span>場地與開賽時間還沒公布<span class="ob-d">。完整賽程出來後，整個網站會換成 ' + season + '。</span></span></div>';
+    '<span class="ob-d">日期與對戰依官方公告，</span>場地與開賽時間尚未公布<span class="ob-d">。完整賽程公布後，網站將更新為 ' + season + ' 球季。</span></span></div>';
 }
 
 // 底下那一條「去年的你」：去年有打卡才出現，整條可以點，開「我的」那一季的球季回顧。
