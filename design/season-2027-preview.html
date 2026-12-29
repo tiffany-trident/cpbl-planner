@@ -135,7 +135,7 @@ a { color: #C2573A; }
   </ul>
 </div>
 <div class="stages">
-  <div class="stage now"><b>階段 0</b><i>現在 → API 有賽程</i><p>網站維持 2026，標題區下方先放精簡版開幕看板（第 2 節的 B）。<span class="tag ok">已確認</span></p></div>
+  <div class="stage now"><b>階段 0</b><i>現在 → API 有賽程</i><p>網站維持 2026，標題區下方先放開幕看板（第 2 節的 B；12/29 加上主隊的開季）。<span class="tag ok">已確認</span></p></div>
   <div class="stage s1"><b>階段 1</b><i>切換 → 開幕戰打完</i><p>首頁是開幕看板；「我的」多一排球季切換。這份視覺稿主要畫這一段（第 1、3、4 節）。</p></div>
   <div class="stage"><b>階段 2</b><i>開幕戰打完 → 你第一次進場</i><p>看板收起，資訊列和戰績表換回現在的樣子。「我的」不變。</p></div>
   <div class="stage"><b>階段 3</b><i>第一次打卡之後</i><p>跳「本季第一場」；統計分頁換回現在的大卡。</p></div>
@@ -216,6 +216,41 @@ a { color: #C2573A; }
 <!-- ═════ 2 階段 0 ═════ -->
 <h2 id="stage0">2　現在到切換前<small>階段 0 · 選 B</small> <span class="tag ok">已確認</span></h2>
 <p class="sec-p">開幕戰日期已經公布，但網站要等 API 有完整賽程才會切換。這段時間要不要先讓人看到開幕倒數，有三種做法。<b>2026-12-23 你選了 B。</b>B 另外在分支 feat/next-opener-board 實作，可以比換季先上線；切到 2027 後這塊會自動收起。</p>
+<div class="note" id="stage0-1229">
+  <ul>
+    <li><b>2026-12-29 改：B 的第三格換成「主隊的開季」。</b>你說各隊主場開幕的資訊新聞都有、先用。查過之後：各隊主場開幕的<b>日期和對手</b>，11/24 的報導（中央社、聯合、自由、ETtoday、中時）都有寫，和官方日程圖一致；<b>場地和開賽時間都還沒有</b>（ETtoday：「尚未安排詳細比賽場地及開賽時間。聯盟表示，預計於明年正式公告完整賽程表」）。只有味全龍開幕週兩場被中央社寫成「預期將安排在台北大巨蛋」，所以畫面上標「大巨蛋（預計）」，其他場次不寫場地。</li>
+    <li>下面是新的樣子（已經做進分支，還沒上線）。這一節再往下的圖是 12/23 的舊版 B，留著對照。</li>
+  </ul>
+</div>
+<div class="crops">
+  <div class="frame-cap"><b>新的 B · 電腦</b> · 味全龍迷：開幕戰就是主場開幕，右邊列第 2 戰和客場首戰</div>
+  <div class="crop"><img src="season-2027/stage0b-desktop.png" width="2560" height="428" alt="切換前的看板：味全龍迷"></div>
+  <div class="frame-cap"><b>富邦悍將迷</b>：首戰作客味全龍，主場開幕 3/30</div>
+  <div class="crop"><img src="season-2027/stage0b-desktop-fubon.png" width="2560" height="428" loading="lazy" alt="切換前的看板：富邦悍將迷"></div>
+  <div class="frame-cap"><b>台鋼雄鷹迷</b>：主場開幕要到 4/5</div>
+  <div class="crop"><img src="season-2027/stage0b-desktop-hawks.png" width="2560" height="428" loading="lazy" alt="切換前的看板：台鋼雄鷹迷"></div>
+  <div class="frame-cap"><b>沒設主隊</b>：列開幕戰隔天的三場</div>
+  <div class="crop"><img src="season-2027/stage0b-desktop-none.png" width="2560" height="500" loading="lazy" alt="切換前的看板：沒設主隊"></div>
+</div>
+<div class="frame-cap"><b>新的 B · 手機</b>（寬 375）· 由左到右：味全龍迷、富邦悍將迷、台鋼雄鷹迷、沒設主隊</div>
+<div class="frame-phones"><img src="season-2027/stage0b-phones.png" width="1620" height="910" loading="lazy" alt="切換前的看板，手機四種情況"></div>
+<div class="rules">
+  <div class="rule"><span class="tag ok">已確認</span>
+    <ul>
+      <li>官方完整賽程出來前，先用新聞上各隊主場開幕的資訊。</li>
+    </ul>
+  </div>
+  <div class="rule"><span class="tag mine">我補的</span>
+    <ul>
+      <li>除了主場開幕也列<em>首戰</em>（規則和第 1 節的看板一樣）。這些場次的日期、對戰、主客場都抄自官方 11/24 的日程圖，抄到六隊都打過主場開幕為止（3/27–4/5，22 場）。</li>
+      <li>場地：只有報導寫了「預期」的那兩場寫「大巨蛋（預計）」；開賽時間不放。</li>
+      <li>原本第三格的賽程說明，移到底下那一條。</li>
+      <li>還沒有場次編號，所以這個階段不能收藏，也沒有「去年的你」。</li>
+      <li>標題區的資訊列、2026 的戰績表都不動。</li>
+    </ul>
+  </div>
+</div>
+<h3>12/23 的舊版（對照用）</h3>
 <div class="opt-grid">
   <div class="opt">
     <span class="opt-tag">A</span><h3>資訊列多一格</h3> <span class="tag mine">我原本的建議，沒選</span>
