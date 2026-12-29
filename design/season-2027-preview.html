@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 換季視覺稿（選定版）</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'jf-openhuninn';
+  src: url('https://cdn.jsdelivr.net/gh/marsnow/open-huninn-font@1.1/font/jf-openhuninn.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/marsnow/open-huninn-font@1.1/font/jf-openhuninn.woff') format('woff');
+  font-display: swap;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; background: #F4EFE6; color: #4A3728; padding: 28px 0 80px; line-height: 1.75; }
+a { color: #C2573A; }
+
+/* ═════ 說明區（視覺稿外框，不上 production）═════ */
+.doc { max-width: 1232px; margin: 0 auto; padding: 0 16px; }
+.doc h1 { font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 26px; color: #3D3122; letter-spacing: 1px; }
+.lead { font-size: 14px; color: #6B5F50; margin-top: 8px; max-width: 860px; }
+.doc h2 { font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 20px; color: #3D3122; margin: 56px 0 10px; letter-spacing: 1px; scroll-margin-top: 16px; }
+.doc h2 small { font-family: 'Noto Sans TC', sans-serif; font-size: 12.5px; color: #9B8E7E; font-weight: 400; margin-left: 10px; letter-spacing: 0; }
+.doc h3 { font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 15px; color: #3D3122; margin: 26px 0 8px; letter-spacing: .5px; }
+.sec-p { font-size: 13.5px; color: #6B5F50; max-width: 860px; margin-bottom: 12px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; }
+.toc a { border: 1px solid #E8DCC8; background: #FFF; padding: 6px 13px; border-radius: 12px; font-size: 13px; color: #7A6E5E; text-decoration: none; }
+.toc a:hover { background: #FDF0E8; border-color: #E8B9A5; color: #C2573A; }
+
+.note { font-size: 13px; color: #6B5F50; background: #FFF; border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+.note li { margin-left: 18px; }
+.note li + li { margin-top: 4px; }
+.real { color: #3E7D54; font-weight: 600; }
+.sim { color: #8A5CC2; font-weight: 600; }
+
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 8px; padding: 0 9px; line-height: 1.8; letter-spacing: .5px; white-space: nowrap; }
+.tag.ok { color: #2F6B45; background: #E3F1E7; }
+.tag.mine { color: #B04A2F; background: #FBE7DD; }
+.tag.pend { color: #6B45A8; background: #EEE6F8; }
+
+/* 階段 */
+.stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 6px; }
+.stage { background: #FFF; border-radius: 12px; padding: 14px 16px; border-top: 4px solid #E8DCC8; }
+.stage.now { border-top-color: #8A5CC2; }
+.stage.s1 { border-top-color: #C2573A; }
+.stage b { display: block; font-family: 'jf-openhuninn', sans-serif; font-weight: 500; font-size: 15px; color: #3D3122; }
+.stage i { display: block; font-style: normal; font-size: 12px; color: #9B8E7E; margin-bottom: 6px; }
+.stage p { font-size: 13px; color: #6B5F50; line-height: 1.7; }
+
+/* 畫面 */
+.frame-cap { font-size: 12px; color: #9B8E7E; margin: 16px 0 5px; }
+.frame-cap b { color: #6B5F50; font-weight: 600; }
+.frame-desk { width: 100%; max-width: 1200px; background: #FDFCFA; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+.frame-desk img, .frame-phones img, .opt img, .toast img { display: block; width: 100%; height: auto; }
+.frame-phones { width: 100%; max-width: 1200px; border-radius: 8px; overflow: hidden; }
+.frame-phones.two { max-width: 798px; }
+.crops { display: grid; gap: 4px; }
+.crop { background: #FFF; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); max-width: 1200px; }
+.crop img { display: block; width: 100%; height: auto; }
+
+/* 規則 */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 4px; max-width: 1200px; }
+.rule { background: #FFF; border-radius: 12px; padding: 14px 18px; font-size: 13.5px; color: #4A3728; }
+.rule .tag { margin-bottom: 6px; }
+.rule li { margin-left: 18px; line-height: 1.75; }
+.rule li + li { margin-top: 3px; }
+.rule em { font-style: normal; color: #C2573A; font-weight: 600; }
+
+/* 選項 */
+.opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1200px; }
+.opt { background: #FFF; border-radius: 12px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+.opt.wide { grid-column: 1 / -1; }
+.opt-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #FFF; background: #C2573A; border-radius: 8px; padding: 1px 10px; margin-right: 6px; }
+.opt-tag.b { background: #C79A2E; }
+.opt-tag.c { background: #9B8E7E; }
+.opt h3 { display: inline; font-size: 15.5px; margin: 0; }
+.opt p { font-size: 13px; color: #6B5F50; margin: 6px 0 10px; }
+.opt .mini { border: 1px solid #EEE6D8; border-radius: 10px; overflow: hidden; }
+
+.toasts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 960px; }
+.toast { background: #FFF; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.toast p { font-size: 12.5px; color: #6B5F50; padding: 8px 12px 10px; }
+
+.steps { background: #FFF; border-radius: 12px; padding: 16px 20px 16px 40px; font-size: 13.5px; max-width: 900px; }
+.steps li + li { margin-top: 8px; }
+.steps small { display: block; font-size: 12.5px; color: #9B8E7E; }
+
+.asks { display: grid; gap: 10px; max-width: 900px; }
+.ask { background: #FFF; border-left: 4px solid #8A5CC2; border-radius: 0 12px 12px 0; padding: 12px 18px; font-size: 13.5px; }
+.ask b { color: #3D3122; }
+.ask p { color: #6B5F50; font-size: 13px; margin-top: 2px; }
+
+@media (max-width: 820px) {
+  .stages, .rules, .opt-grid { grid-template-columns: 1fr; }
+  .toasts { grid-template-columns: 1fr; max-width: 360px; }
+}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<h1>2027 換季視覺稿（選定版）</h1>
+<p class="lead">你在 2026-12-23 選定的組合：決定 1 選 D、決定 2 選 E、決定 3 照 C 再加「本季第一場」、決定 4 選 A。這份把四個決定合成一套，電腦和手機都畫出來。畫面是拿網站現在的程式加上新設計截的圖，還沒寫進網站；你確認後才開始實作。</p>
+
+<nav class="toc">
+  <a href="#now">現況：還不能切換</a>
+  <a href="#home">1 首頁開幕看板</a>
+  <a href="#stage0">2 現在到切換前</a>
+  <a href="#my">3 「我的」</a>
+  <a href="#ms">4 里程碑與跳窗</a>
+  <a href="#switch">5 切換怎麼發生</a>
+  <a href="#ask">6 還要你決定的</a>
+</nav>
+
+<div class="note">
+  <ul>
+    <li><span class="real">真實</span>：2026 的比分與打卡統計（示意球迷的 10 場都是真實場次）；2027 前三週（3/27–4/11）的日期、對戰、主客場，來自官方 11/24 公告。</li>
+    <li><span class="sim">示意</span>：2027 的場地與開賽時間（官方還沒公布。開幕戰放大巨蛋是依報導的「預計」，其他場次一律放主隊主場，假日 17:05、平日 18:35）；4/13 之後的賽程（拿 2026 的平移）；「今天」設在 2027/1/20；示意球迷是味全龍迷，去年進場 10 次、今年已收藏 3 場。</li>
+    <li>沒有畫：2027 開打之後的畫面。那需要比賽結果，不能編。</li>
+    <li>標籤：<span class="tag ok">已確認</span> 是你選定的；<span class="tag mine">我補的</span> 是這次新加的細節，請看有沒有要改；<span class="tag pend">待你決定</span>。</li>
+  </ul>
+</div>
+
+<!-- ═════ 現況 ═════ -->
+<h2 id="now">先講現況：開幕戰公布了，但還不能切換</h2>
+<div class="note">
+  <ul>
+    <li>官方 2026/11/24 公告了 2027 例行賽賽程，內容是兩張「日程對戰」圖：有日期、對戰、主客場；場地欄是空的，也沒有開賽時間。（<a href="https://www.cpbl.com.tw/news/cont?sid=0Q328606205264427553" target="_blank" rel="noopener">官方公告</a>）</li>
+    <li>開幕戰是 3/27（六），中信兄弟作客味全龍。場地官方沒寫；商周 12/03 的報導寫「預計安排在台北大巨蛋」。（<a href="https://www.businessweekly.com.tw/style/blog/3023702" target="_blank" rel="noopener">商周報導</a>）</li>
+    <li>2026/12/23 直接查官方賽程 API，2027 還是空的。網站的賽程都從這個 API 來。</li>
+    <li>所以照決定 4 的 A（賽程一公布就切），現在還不能切。切換點是「API 有 2027 完整賽程」那一天。</li>
+  </ul>
+</div>
+<div class="stages">
+  <div class="stage now"><b>階段 0</b><i>現在 → API 有賽程</i><p>網站維持 2026，標題區下方先放開幕看板（第 2 節的 B；12/29 加上主隊的開季）。<span class="tag ok">已確認</span></p></div>
+  <div class="stage s1"><b>階段 1</b><i>切換 → 開幕戰打完</i><p>首頁是開幕看板；「我的」多一排球季切換。這份視覺稿主要畫這一段（第 1、3、4 節）。</p></div>
+  <div class="stage"><b>階段 2</b><i>開幕戰打完 → 你第一次進場</i><p>看板收起，資訊列和戰績表換回現在的樣子。「我的」不變。</p></div>
+  <div class="stage"><b>階段 3</b><i>第一次打卡之後</i><p>跳「本季第一場」；統計分頁換回現在的大卡。</p></div>
+</div>
+
+<!-- ═════ 1 首頁 ═════ -->
+<h2 id="home">1　首頁：切換後到開幕前<small>決定 2 · E</small></h2>
+<div class="note">
+  <ul>
+    <li><b>2026-12-28：這一節已經照圖做進網站，2026-12-29 上線。</b>下面原本的圖和實際做出來的一樣；另外有幾個圖上沒畫到的地方是 <span class="tag mine">我補的</span>，列在這一節最後面「做的時候補的」。</li>
+  </ul>
+</div>
+<div class="frame-cap"><b>電腦</b>（寬 1280）· 味全龍迷，去年進場 10 次</div>
+<div class="frame-desk"><img src="season-2027/home-desktop.webp" width="2560" height="2020" alt="電腦版首頁：標題下方是開幕看板，戰績表收成一行"></div>
+
+<div class="frame-cap"><b>手機</b>（寬 375）· 左：味全龍迷　中：樂天桃猿迷，去年沒打卡　右：沒設主隊的新訪客</div>
+<div class="frame-phones"><img src="season-2027/home-phone.webp" width="2402" height="1840" loading="lazy" alt="手機版首頁三種情況"></div>
+
+<div class="rules">
+  <div class="rule"><span class="tag ok">已確認</span>
+    <ul>
+      <li>標題區不動，資訊列拿掉。</li>
+      <li>看板三格：倒數、開幕戰、主隊的開季；底下一條「去年的你」。</li>
+      <li>各隊戰績收成一行，寫「開幕後開始計算」。</li>
+      <li>看板上每一場都能直接收藏。</li>
+    </ul>
+  </div>
+  <div class="rule"><span class="tag mine">我補的</span>
+    <ul>
+      <li>主隊那一格放兩場：<em>首戰</em>、<em>主場開幕</em>。已經是開幕戰的不重複列，改放客場首戰或下一場。</li>
+      <li>主隊打開幕戰時，開幕戰多一個標籤（例：味全龍首戰・主場）。</li>
+      <li>沒設主隊：改列開幕戰隔天的場次，右上角放「設定主隊」。</li>
+      <li>去年沒打卡：不顯示「去年的你」。</li>
+      <li>開幕當天：倒數換成「今天」。</li>
+      <li>開幕戰打完：看板收起。開幕戰延賽的話，等實際第一場打完才收。</li>
+      <li>手機：倒數和開幕戰並排，主隊兩場各佔兩行。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>其他情況的看板</h3>
+<div class="crops">
+  <div class="frame-cap"><b>樂天桃猿迷，去年沒打卡</b>：首戰和主場開幕都列出，沒有底下那一條</div>
+  <div class="crop"><img src="season-2027/board-monkeys.webp" width="2400" height="380" loading="lazy" alt="樂天桃猿迷的看板"></div>
+  <div class="frame-cap"><b>中信兄弟迷</b>：開幕戰就是首戰（客場），右邊列主場開幕和第 3 戰</div>
+  <div class="crop"><img src="season-2027/board-brothers.webp" width="2400" height="380" loading="lazy" alt="中信兄弟迷的看板"></div>
+  <div class="frame-cap"><b>沒設主隊的新訪客</b>：右邊改列開幕戰隔天的三場</div>
+  <div class="crop"><img src="season-2027/board-none.webp" width="2400" height="472" loading="lazy" alt="沒設主隊的看板"></div>
+  <div class="frame-cap"><b>開幕當天</b>（味全龍迷）</div>
+  <div class="crop"><img src="season-2027/board-today.webp" width="2400" height="472" loading="lazy" alt="開幕當天的看板"></div>
+</div>
+
+<h3 id="home-built">做的時候補的 <span class="tag mine">我補的</span></h3>
+<div class="rules">
+  <div class="rule">
+    <ul>
+      <li><b>平板寬度</b>（769–1024px）：三格並排會把第三格擠壞，改成主隊的開季在下面一整排（下圖）。電腦和手機照原圖。</li>
+      <li><b>戰績表那一行</b>：「開幕後開始計算」旁邊的箭頭可以點，展開六隊 0 勝 0 敗的表（下圖），再點收回。</li>
+      <li><b>去年的你</b>：整條都能點（手機上右邊只剩一個箭頭，只點箭頭太小），開「我的」裡去年的球季回顧。</li>
+    </ul>
+  </div>
+  <div class="rule">
+    <ul>
+      <li><b>開幕戰延賽</b>：看板改指向實際最早的那一場，等它打完才收。</li>
+      <li><b>開幕日過了、比分還沒更新進來</b>：看板先收起，不顯示錯的倒數。</li>
+      <li><b>沒設主隊那一格的標題</b>：那天是週末寫「開幕週末」，不是的話寫「開幕週」。</li>
+      <li><b>官方資料還沒有時間或球場</b>：時間不顯示、球場寫「場地待公布」。</li>
+    </ul>
+  </div>
+</div>
+<div class="crops">
+  <div class="frame-cap"><b>平板</b>（寬 820）· 味全龍迷</div>
+  <div class="crop"><img src="season-2027/home27-tablet.png" width="1640" height="704" loading="lazy" alt="平板寬度的看板：主隊的開季在下面一整排"></div>
+  <div class="frame-cap"><b>戰績表點開之後</b>（電腦）</div>
+  <div class="crop"><img src="season-2027/home27-standings-open.png" width="2560" height="1096" loading="lazy" alt="開幕前把戰績表點開：六隊都是 0 勝 0 敗"></div>
+</div>
+
+<!-- ═════ 2 階段 0 ═════ -->
+<h2 id="stage0">2　現在到切換前<small>階段 0 · 選 B</small> <span class="tag ok">已確認</span></h2>
+<p class="sec-p">開幕戰日期已經公布，但網站要等 API 有完整賽程才會切換。這段時間要不要先讓人看到開幕倒數，有三種做法。<b>2026-12-23 你選了 B。</b>切到 2027 後這塊會自動換成第 1 節的完整版看板。</p>
+<div class="note" id="stage0-1229">
+  <ul>
+    <li><b>2026-12-29 改：B 的第三格換成「主隊的開季」。</b>你說各隊主場開幕的資訊新聞都有、先用。查過之後：各隊主場開幕的<b>日期和對手</b>，11/24 的報導（中央社、聯合、自由、ETtoday、中時）都有寫，和官方日程圖一致；<b>場地和開賽時間都還沒有</b>（ETtoday：「尚未安排詳細比賽場地及開賽時間。聯盟表示，預計於明年正式公告完整賽程表」）。只有味全龍開幕週兩場被中央社寫成「預期將安排在台北大巨蛋」，所以畫面上標「大巨蛋（預計）」，其他場次不寫場地。</li>
+    <li>下面是新的樣子，2026-12-29 上線（你說「整包上」，和「我的」、第 1 節的開幕看板一起）。這一節再往下的圖是 12/23 的舊版 B，留著對照。</li>
+  </ul>
+</div>
+<div class="crops">
+  <div class="frame-cap"><b>新的 B · 電腦</b> · 味全龍迷：開幕戰就是主場開幕，右邊列第 2 戰和客場首戰</div>
+  <div class="crop"><img src="season-2027/stage0b-desktop.png" width="2560" height="428" alt="切換前的看板：味全龍迷"></div>
+  <div class="frame-cap"><b>富邦悍將迷</b>：首戰作客味全龍，主場開幕 3/30</div>
+  <div class="crop"><img src="season-2027/stage0b-desktop-fubon.png" width="2560" height="428" loading="lazy" alt="切換前的看板：富邦悍將迷"></div>
+  <div class="frame-cap"><b>台鋼雄鷹迷</b>：主場開幕要到 4/5</div>
+  <div class="crop"><img src="season-2027/stage0b-desktop-hawks.png" width="2560" height="428" loading="lazy" alt="切換前的看板：台鋼雄鷹迷"></div>
+  <div class="frame-cap"><b>沒設主隊</b>：列開幕戰隔天的三場</div>
+  <div class="crop"><img src="season-2027/stage0b-desktop-none.png" width="2560" height="500" loading="lazy" alt="切換前的看板：沒設主隊"></div>
+</div>
+<div class="frame-cap"><b>新的 B · 手機</b>（寬 375）· 由左到右：味全龍迷、富邦悍將迷、台鋼雄鷹迷、沒設主隊</div>
+<div class="frame-phones"><img src="season-2027/stage0b-phones.png" width="1620" height="910" loading="lazy" alt="切換前的看板，手機四種情況"></div>
+<div class="rules">
+  <div class="rule"><span class="tag ok">已確認</span>
+    <ul>
+      <li>官方完整賽程出來前，先用新聞上各隊主場開幕的資訊。</li>
+    </ul>
+  </div>
+  <div class="rule"><span class="tag mine">我補的</span>
+    <ul>
+      <li>除了主場開幕也列<em>首戰</em>（規則和第 1 節的看板一樣）。這些場次的日期、對戰、主客場都抄自官方 11/24 的日程圖，抄到六隊都打過主場開幕為止（3/27–4/5，22 場）。</li>
+      <li>場地：只有報導寫了「預期」的那兩場寫「大巨蛋（預計）」；開賽時間不放。</li>
+      <li>原本第三格的賽程說明，移到底下那一條。</li>
+      <li>還沒有場次編號，所以這個階段不能收藏，也沒有「去年的你」。</li>
+      <li>標題區的資訊列、2026 的戰績表都不動。</li>
+    </ul>
+  </div>
+</div>
+<h3>12/23 的舊版（對照用）</h3>
+<div class="opt-grid">
+  <div class="opt">
+    <span class="opt-tag">A</span><h3>資訊列多一格</h3> <span class="tag mine">我原本的建議，沒選</span>
+    <p>現有的資訊列加上「2027 開幕 3/27（六）還有 94 天」。不佔高度，改動最小。</p>
+    <div class="mini"><img src="season-2027/stage0-desktop.webp" width="2560" height="940" loading="lazy" alt="做法 A：資訊列多一格"></div>
+  </div>
+  <div class="opt">
+    <span class="opt-tag b">B</span><h3>先放精簡版看板</h3> <span class="tag ok">已確認</span>
+    <p>只有倒數和開幕戰，場地時間寫「待官方公布」。比較醒目，但上面是 2027、下面的戰績和賽程還是 2026，同一頁兩個年份。</p>
+    <p><span class="tag mine">我補的</span> 只在賽程頁出現，「我的」「新聞」和單場戰績頁不放；主隊剛好打開幕戰才加主隊標籤；沒有收藏按鈕。</p>
+    <div class="mini"><img src="season-2027/stage0-lite-desktop.webp" width="2560" height="1440" loading="lazy" alt="做法 B：精簡版看板"></div>
+  </div>
+  <div class="opt wide">
+    <span class="opt-tag c">C</span><h3>不動</h3>
+    <p>維持現在的樣子，等 API 有賽程直接切到第 1 節的畫面。</p>
+  </div>
+</div>
+<div class="frame-cap"><b>手機</b> · 左：做法 A　右：做法 B</div>
+<div class="frame-phones two"><img src="season-2027/stage0-phone.webp" width="1596" height="1420" loading="lazy" alt="手機版：做法 A 與做法 B"></div>
+<div class="note">
+  <ul>
+    <li>A 和 B 的開幕日期都要手動寫進網站一次（來源是官方公告）。API 有賽程後改用 API 的資料。</li>
+    <li>另一個我沒有建議的做法：照官方的圖把整季對戰手動輸入、現在就切換。圖上沒有場地和時間，手動輸入也容易錯。</li>
+  </ul>
+</div>
+
+<!-- ═════ 3 我的 ═════ -->
+<h2 id="my">3　「我的」<small>決定 1 · D</small></h2>
+<div class="note">
+  <ul>
+    <li><b>2026-12-28 改：球季切換換位置。</b>電腦併到分頁那一排的右邊；手機分頁已經排滿，排在分頁上方靠右（三個排法裡選定的 A）。新的樣子是下面兩張；這一節其餘的圖，球季切換還是舊排法（分頁上面自己一排），其他內容不變。</li>
+  </ul>
+</div>
+<div class="frame-cap"><b>球季切換的新位置</b> · 電腦（標題區省略）</div>
+<div class="frame-desk"><img src="season-2027/my27-seasonrow-desktop.png" width="2560" height="600" loading="lazy" alt="球季切換併到分頁那一排的右邊"></div>
+<div class="frame-cap"><b>手機</b> · 左：看 2027　右：切到 2026</div>
+<div class="frame-phones two"><img src="season-2027/my27-seasonrow-phone.png" width="1644" height="696" loading="lazy" alt="手機版：球季切換排在分頁上方靠右"></div>
+<div class="frame-cap"><b>2027，還沒打卡</b> · 統計分頁：本季卡＋上一季卡</div>
+<div class="frame-desk"><img src="season-2027/my27-stats.webp" width="2560" height="1140" loading="lazy" alt="我的 2027 統計分頁"></div>
+<div class="frame-cap"><b>2027</b> · 打卡紀錄分頁（空的時候多一條通往 2026）</div>
+<div class="frame-desk"><img src="season-2027/my27-timeline.webp" width="2560" height="1080" loading="lazy" alt="我的 2027 打卡紀錄分頁"></div>
+<div class="frame-cap"><b>2027</b> · 收藏分頁（和現在一樣，只多了球季切換）</div>
+<div class="frame-desk"><img src="season-2027/my27-fav.webp" width="2560" height="1160" loading="lazy" alt="我的 2027 收藏分頁"></div>
+<div class="frame-cap"><b>手機</b> · 左：統計　中：打卡紀錄　右：收藏</div>
+<div class="frame-phones"><img src="season-2027/my27-phone.webp" width="2402" height="1720" loading="lazy" alt="手機版我的 2027"></div>
+<div class="frame-cap"><b>切到 2026</b> · 就是現在的「我的」，球季回顧排第一個</div>
+<div class="frame-desk"><img src="season-2027/my26-recap.webp" width="2560" height="2200" loading="lazy" alt="我的 2026 球季回顧"></div>
+
+<div class="rules">
+  <div class="rule"><span class="tag ok">已確認</span>
+    <ul>
+      <li>上方有球季切換，預設本季。（位置 2026-12-28 改到分頁那一排的右邊，見本節開頭）</li>
+      <li>本季還沒打卡時，統計分頁放兩張卡：本季卡、上一季卡。其他分頁不放兩年的統計。</li>
+      <li>切到 2026 就是現在的「我的」。</li>
+    </ul>
+  </div>
+  <div class="rule"><span class="tag mine">我補的</span>
+    <ul>
+      <li>從沒打過卡的人：只有本季卡，沒有球季切換。</li>
+      <li>打卡紀錄空的時候，多一條「2026 球季有 10 筆紀錄 · 切到 2026」。</li>
+      <li>本季第一次打卡後：統計換回現在的大卡，上一季卡收起，往年從球季切換進去。</li>
+      <li>回顧的文字跟著改：「今年你進場」改「這一季你進場」；「明年換你帶運氣來」「等你明年去」在變成往年後拿掉（圖上已改）。</li>
+      <li>2026 的打卡紀錄點進單場戰績頁，要開 2026 那一場。畫面不變，實作時要處理。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═════ 4 里程碑 ═════ -->
+<h2 id="ms">4　里程碑與慶祝跳窗<small>決定 3 · C＋本季第一場</small></h2>
+<div class="frame-cap"><b>2027</b> · 徽章分頁：上面是本季里程碑（從 0 開始），下面是球場巡禮（生涯累計）</div>
+<div class="frame-desk"><img src="season-2027/my27-badges.webp" width="2560" height="2020" loading="lazy" alt="我的 2027 徽章分頁"></div>
+<div class="frame-cap"><b>切到 2026</b> · 本季里程碑顯示那一季哪天達成；球場巡禮和上面同一份</div>
+<div class="frame-desk"><img src="season-2027/my26-badges.webp" width="2560" height="960" loading="lazy" alt="我的 2026 徽章分頁"></div>
+<div class="frame-cap"><b>手機</b> · 左：2027 徽章　中：2026 徽章　右：2026 球季回顧</div>
+<div class="frame-phones"><img src="season-2027/badges-phone.webp" width="2402" height="1840" loading="lazy" alt="手機版徽章與回顧"></div>
+
+<h3>慶祝跳窗</h3>
+<div class="toasts">
+  <div class="toast"><img src="season-2027/toast-first.webp" width="1000" height="1160" loading="lazy" alt="本季第一場跳窗"><p><b>新增</b>：本季第一場。每一季第一次打卡時跳。</p></div>
+  <div class="toast"><img src="season-2027/toast-checkin.webp" width="1000" height="1160" loading="lazy" alt="5 場打卡跳窗"><p><b>改文字</b>：「恭喜累計 5 場現場見證！」改成寫球季。10 場同。</p></div>
+  <div class="toast"><img src="season-2027/toast-venue.webp" width="1000" height="1160" loading="lazy" alt="球場巡禮跳窗"><p><b>改文字</b>：「你已走訪 6 座球場」前面加「生涯」。</p></div>
+</div>
+<p class="frame-cap">跳窗上的「第 5 場」「6 座球場」「澄清湖」是<span class="sim">示意</span>文字，2027 還沒有任何打卡。</p>
+
+<div class="rules">
+  <div class="rule"><span class="tag ok">已確認</span>
+    <ul>
+      <li>進場里程碑每季從 0 開始：第一場、5 場、10 場。</li>
+      <li>球場巡禮生涯累計，不分球季。</li>
+      <li>新增「本季第一場」。</li>
+    </ul>
+  </div>
+  <div class="rule"><span class="tag mine">我補的</span>
+    <ul>
+      <li>球場每一格標上哪一年解鎖，最近一次的日期加年份。</li>
+      <li>同一次打卡達成兩個（例如本季第一場，又是第一次去那座球場）：一個一個跳。這是現在就有的做法。</li>
+      <li>2026 跳過的不會再跳。2026 的「第一場」不補跳，但徽章頁會顯示 3/29 達成。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═════ 5 切換 ═════ -->
+<h2 id="switch">5　切換怎麼發生<small>決定 4 · A</small></h2>
+<ol class="steps">
+  <li>你確認這份視覺稿後，我在分支上實作，本機給你看。<small>線上網站不變。</small></li>
+  <li>官方 API 出現 2027 賽程：每天的自動更新會存一份到 data/seasons/2027/，記錄檔寫一行 NEXT SEASON。<small>這是現在就有的功能。線上網站還是不變。</small></li>
+  <li>我更新球場清單、國定假日、主題日，把分支對上真的賽程，本機給你看。</li>
+  <li>你說可以，才合併上線。<small>上線那一刻首頁變成第 1 節的開幕看板。</small></li>
+</ol>
+<p class="frame-cap">第 2 步現在不會主動通知。每次開工我會先看記錄檔；你看到新聞說完整賽程出來了，也可以直接告訴我。</p>
+
+<!-- ═════ 6 待決定 ═════ -->
+<h2 id="ask">6　還要你決定的</h2>
+<div class="asks">
+  <div class="ask"><b>切換後，2026 的戰績表、季後賽對戰圖、完整賽程要放哪？</b><p>資料都留著，只是切換後沒有畫面可以看。我建議這次先不做，先確保「我的」裡 2026 的紀錄都能照常開；要不要做「歷年球季」頁之後再說。</p></div>
+  <div class="ask"><b>「我補的」那些細節，有沒有要改的？</b>（第 1、3、4 節）</div>
+</div>
+<p class="sec-p" style="margin-top:18px">確認後的下一步：在分支 feat/season-2027-rollover 實作 → 本機驗證 → 給你看 → 你說可以才合併上線。</p>
+
+</div>
+</body>
+</html>
