@@ -221,9 +221,6 @@ svg.section-icon { width: 28px; height: 28px; }
 .ob-team img { width: 22px; height: 22px; object-fit: contain; }
 .ob-team i { font-style: normal; color: #B8A692; margin: 0 4px 0 5px; font-size: 12px; font-weight: 400; }
 .ob-meta { font-size: 12.5px; color: #9B8E7E; }
-.ob-note { gap: 2px; }
-.ob-note .ob-k { margin-bottom: 10px; }
-.ob-note p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.7; color: #6B5D4D; }
 /* 完整版開幕看板（切到新球季後、第一場打完之前；視覺稿第 1 節）：開幕戰可收藏、第三格是主隊的開季、底下一條「去年的你」 */
 /* 第三格至少要放得下一整行（標籤＋日期＋對手球場＋收藏），不夠寬時由中間那格讓；再窄（≤1024px）就移到下面一整排 */
 .ob-full { grid-template-columns: auto minmax(0, 1fr) minmax(max-content, 1.15fr); }
@@ -235,7 +232,7 @@ svg.section-icon { width: 28px; height: 28px; }
 .ob-mine { gap: 2px; }
 .ob-row { display: grid; grid-template-columns: 74px auto 1fr 28px; align-items: center; gap: 10px; padding: 7px 0; }
 .ob-row + .ob-row { border-top: 1px solid #F3E6C8; }
-.ob-row .lab { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 12px; font-weight: 500; color: #9B8E7E; letter-spacing: 1px; }
+.ob-row .lab { font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif; font-size: 12px; font-weight: 500; color: #9B8E7E; letter-spacing: 1px; white-space: nowrap; }
 .ob-row b { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 16px; color: #C2573A; white-space: nowrap; }
 .ob-row .d { display: flex; align-items: center; gap: 5px; font-size: 13px; color: #4A3728; min-width: 0; }
 .ob-row .d img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
@@ -255,6 +252,11 @@ svg.section-icon { width: 28px; height: 28px; }
 .ob-go { margin-left: auto; display: inline-flex; align-items: center; flex-shrink: 0; font-size: 13px; font-weight: 600; color: #C2573A; white-space: nowrap; }
 .ob-foot:hover .ob-go { text-decoration: underline; }
 .ob-chev { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-left: 2px; }
+/* 預告版（還沒切到下一季，資料是手動那份）：沒有收藏鈕，每場少一欄；底下那一條是說明，不能點 */
+.ob-preview .ob-row { grid-template-columns: 74px auto 1fr; }
+.ob-preview .ob-row.wk { grid-template-columns: 1fr; }
+.ob-foot-note { cursor: default; color: #6B5D4D; background: color-mix(in srgb, #C9A46B 10%, #FFFAF0); }   /* 說明用中性底色，不跟主隊色 */
+.ob-full.ob-solo { grid-template-columns: auto 1fr; }   /* 只有開幕戰一筆：沒有第三格 */
 /* 完整版看板出現時，Hero 的資訊列收起（倒數、場次都在看板上了） */
 .hero.hero-preseason .hero-info { display: none; }
 @media (min-width: 769px) and (max-width: 1024px) {
@@ -282,18 +284,19 @@ svg.section-icon { width: 28px; height: 28px; }
   .ob-chip { display: table; margin: 5px 0 0; }
   .ob-date { font-size: 20px; }
   .ob-vs { font-size: 13.5px; }
-  .ob-zone.ob-note { grid-column: 1 / -1; border-left: none; border-top: 1.5px dashed #EBD9B4; padding: 8px 16px; }
-  /* 完整版：倒數和開幕戰並排，主隊的開季獨佔下面一排、每場兩行 */
+  /* 倒數和開幕戰並排，主隊的開季獨佔下面一排、每場兩行 */
   .ob-open .ob-fav { top: 10px; right: 10px; }
   .ob-full .ob-vs { flex-direction: column; align-items: flex-start; gap: 3px; }
   .ob-zone.ob-mine { grid-column: 1 / -1; border-left: none; border-top: 1.5px dashed #EBD9B4; padding: 8px 16px; }
-  .ob-row { grid-template-columns: 62px 1fr 28px; grid-template-areas: "lab date fav" "lab det fav"; row-gap: 1px; column-gap: 8px; padding: 8px 0; }
+  .ob-row { grid-template-columns: 66px 1fr 28px; grid-template-areas: "lab date fav" "lab det fav"; row-gap: 1px; column-gap: 8px; padding: 8px 0; }   /* 66px：放得下最長的標籤「首戰・主場」 */
   .ob-row .lab { grid-area: lab; }
   .ob-row b { grid-area: date; font-size: 15px; }
   .ob-row .d { grid-area: det; font-size: 12.5px; }
   .ob-row .ob-fav { grid-area: fav; align-self: center; }
   .ob-row.wk { grid-template-columns: 1fr 28px; grid-template-areas: "det fav"; padding: 7px 0; }
   .ob-row.wk .d { font-size: 13px; gap: 4px; }
+  .ob-preview .ob-row { grid-template-columns: 66px 1fr; grid-template-areas: "lab date" "lab det"; }
+  .ob-preview .ob-row.wk { grid-template-columns: 1fr; grid-template-areas: "det"; }
   .ob-foot { padding: 10px 16px; font-size: 12.5px; gap: 6px; }
   /* 手機放不下整句：「走過」「現場」「看 2026 球季回顧」這幾個字畫面上不顯示，報讀軟體仍然讀得到 */
   .ob-d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -3427,12 +3430,31 @@ function buildHeroPostseason(todayStr) {
   set('hero-status', status);
 }
 
-// ── 下一季開幕預告（休賽期，Hero 下方的精簡版看板）──
-// 官方先公布開幕戰、賽程 API 還沒有下一季資料的這段時間用。這一筆是手動填的；
-// 網站切到新球季（RAW_DATA 換年）後 currentSeason() 追上來，這塊就自動不顯示。
-// 來源：CPBL 官網 2026/11/24 公告「2027 中華職棒例行賽賽程」（日程對戰圖：有日期、對戰、主客場；場地與開賽時間未公布）
-//       https://www.cpbl.com.tw/news/cont?sid=0Q328606205264427553
-const NEXT_OPENER = { season: '2027', date: '2027-03-27', visitor: '中信兄弟', home: '味全龍' };
+// ── 下一季開幕預告（休賽期，Hero 下方的看板・預告版）──
+// 官方先公布日程對戰、賽程 API 還沒有下一季資料的這段時間用。這一份是手動填的；
+// 網站切到新球季（RAW_DATA 換年）後 siteSeason() 追上來，看板改成直接讀賽程（完整版），這份就不再使用。
+// 來源：
+//   日期、對戰、主客場：CPBL 官網 2026/11/24 公告「2027 中華職棒例行賽賽程」的日程對戰圖
+//     https://www.cpbl.com.tw/news/cont?sid=0Q328606205264427553
+//     只抄到六隊都打過主場開幕為止（3/27–4/5，22 場）。六隊主場開幕的日期與對手，中央社、ETtoday 2026/11/24 的報導寫的一樣。
+//   場地：官方還沒公布（ETtoday 2026/11/24：「尚未安排詳細比賽場地及開賽時間」）。只有味全龍開幕週兩場，
+//     中央社 2026/11/24 寫「開幕週龍隊主場預期將安排在台北大巨蛋」，所以填大巨蛋、第 5 欄填 1（畫面上標「預計」）。
+//     https://www.cna.com.tw/news/aspt/202611240248.aspx
+//   開賽時間：官方還沒公布，不填。
+// 欄位：[日期, 客隊, 主隊, 場地（還沒公布就不填）, 場地只是預計的填 1]。第一筆要是開幕戰；只知道開幕戰時填一筆也可以。
+const NEXT_OPENER = {
+  season: '2027',
+  games: [
+    ['2027-03-27', '中信兄弟', '味全龍', '大巨蛋', 1],
+    ['2027-03-28', '富邦悍將', '味全龍', '大巨蛋', 1], ['2027-03-28', '台鋼雄鷹', '中信兄弟'], ['2027-03-28', '樂天桃猿', '統一7-ELEVEn獅'],
+    ['2027-03-30', '味全龍', '統一7-ELEVEn獅'], ['2027-03-30', '台鋼雄鷹', '樂天桃猿'], ['2027-03-30', '中信兄弟', '富邦悍將'],
+    ['2027-03-31', '味全龍', '統一7-ELEVEn獅'], ['2027-03-31', '台鋼雄鷹', '樂天桃猿'], ['2027-03-31', '中信兄弟', '富邦悍將'],
+    ['2027-04-02', '味全龍', '中信兄弟'], ['2027-04-02', '台鋼雄鷹', '富邦悍將'], ['2027-04-02', '統一7-ELEVEn獅', '樂天桃猿'],
+    ['2027-04-03', '味全龍', '中信兄弟'], ['2027-04-03', '台鋼雄鷹', '富邦悍將'], ['2027-04-03', '統一7-ELEVEn獅', '樂天桃猿'],
+    ['2027-04-04', '味全龍', '中信兄弟'], ['2027-04-04', '台鋼雄鷹', '富邦悍將'], ['2027-04-04', '統一7-ELEVEn獅', '樂天桃猿'],
+    ['2027-04-05', '樂天桃猿', '中信兄弟'], ['2027-04-05', '統一7-ELEVEn獅', '台鋼雄鷹'], ['2027-04-05', '富邦悍將', '味全龍']
+  ]
+};
 
 // 兩種看板共用的小零件
 const obTeam = (t, tail) => '<span class="ob-team">' + (TEAM_LOGO[t] ? '<img src="' + TEAM_LOGO[t] + '" alt="">' : '') + (TEAM_SHORT[t] || t) + (tail || '') + '</span>';
@@ -3452,32 +3474,31 @@ function renderNextOpener() {
   const pre = preseasonOpener();
   const hero = document.querySelector('.hero');
   if (hero) hero.classList.toggle('hero-preseason', !!pre);
-  if (pre) { el.innerHTML = renderOpeningBoard(pre); return; }
-  const o = NEXT_OPENER;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const days = o ? Math.round((new Date(o.date + 'T00:00:00') - today) / 86400000) : -1;
-  // 精簡版：只在「本季已結束、網站還沒切到下一季、開幕日還沒過」時顯示。
-  // 這裡只管內容：清空後由 CSS :empty 收起；display 留給 switchView（只在賽程頁出現，「我的」「新聞」、Box 頁不出現）
-  if (!o || siteSeason() >= o.season || !recapIsOffseason() || days < 0) {
-    el.innerHTML = '';
-    return;
-  }
-  const mine = userState.profile.mainTeam;
-  el.innerHTML = '<div class="ob">' +
-    '<div class="ob-zone ob-cd"><div class="ob-k">' + (days > 0 ? '距離 ' + o.season + ' 開幕' : o.season + ' 開幕日') + '</div>' + obCount(days) + '</div>' +
-    '<div class="ob-zone ob-open"><div class="ob-k">' + o.season + ' 開幕戰' + obChip(mine, o.visitor, o.home) + '</div>' +
-      '<div class="ob-date">' + poMd(o.date) + '（' + poDow(o.date) + '）</div>' +
-      '<div class="ob-vs">' + obTeam(o.visitor, '<i>vs</i>') + obTeam(o.home) + '</div>' +
-      '<div class="ob-meta">場地與開賽時間待官方公布</div></div>' +
-    '<div class="ob-zone ob-note"><div class="ob-k">' + o.season + ' 賽程</div>' +
-      '<p>官方已公布日程對戰，場地與時間還沒公布。</p><p>完整賽程出來後，整個網站會換成 ' + o.season + '。</p></div>' +
-  '</div>';
+  // 還沒切到下一季 → 預告版（同一張看板，資料換成手動那份）。都不是 → 清空，由 CSS :empty 收起。
+  // 這裡只管內容；display 留給 switchView（只在賽程頁出現，「我的」「新聞」、Box 頁不出現）
+  const board = pre || nextOpenerPreview();
+  el.innerHTML = board ? renderOpeningBoard(board) : '';
 }
 
-// ── 開幕看板（完整版）──
-// 網站已經切到新球季、這一季第一場還沒打完的這段時間用：倒數、開幕戰、主隊的開季，底下一條「去年的你」，每一場都能收藏。
-// 這段時間 Hero 的資訊列收起（renderNextOpener）、戰績表收成一行（buildStandings）。資料全部來自賽程，不用手動填。
-// 視覺稿：design/season-2027-preview.html 第 1 節
+// 預告版用的資料：把 NEXT_OPENER 轉成和賽程一樣形狀的場次（只有看板用得到的欄位）。
+// 只在「本季已結束、網站還沒切到下一季、開幕日還沒過」時回傳；沒有場次編號，所以預告版不能收藏。
+function nextOpenerPreview() {
+  const o = NEXT_OPENER;
+  if (!o || !o.games || !o.games.length || siteSeason() >= o.season || !recapIsOffseason()) return null;
+  const games = o.games.map(r => {
+    const d = new Date(r[0] + 'T00:00:00'), dow = d.getDay();
+    return { date: r[0], d, dayName: DAYS[dow], isWE: dow === 0 || dow === 6, time: '', sno: '', visitor: r[1], home: r[2], field: r[3] || '', fieldTbc: !!r[4] };
+  });
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((games[0].d - today) / 86400000);
+  return days < 0 ? null : { open: games[0], days, games, preview: o.season };
+}
+
+// ── 開幕看板 ──
+// 完整版：網站已經切到新球季、這一季第一場還沒打完的這段時間用：倒數、開幕戰、主隊的開季，底下一條「去年的你」，每一場都能收藏。
+//   這段時間 Hero 的資訊列收起（renderNextOpener）、戰績表收成一行（buildStandings）。資料全部來自賽程，不用手動填。
+// 預告版：還沒切到新球季時用同一張看板，資料換成 NEXT_OPENER 手動那份（nextOpenerPreview）；Hero 和戰績表不動。
+// 視覺稿：design/season-2027-preview.html 第 1、2 節
 const obByTime = (a, b) => (a.date + a.time + a.sno).localeCompare(b.date + b.time + b.sno);
 
 // 現在是不是「開幕前」。是 → 回傳開幕戰、倒數天數、還沒延賽的全部場次（依時間排）；不是 → null。
@@ -3513,17 +3534,23 @@ function obFavBtn(g) {
     ' aria-label="收藏 ' + what + '" title="' + (on ? '已收藏' : '收藏') + '"><svg aria-hidden="true"><use href="#bb-favorite"/></svg></button>';
 }
 
-// 第三格：有主隊 → 主隊的開季（兩場）；沒設主隊 → 開幕戰之後第一個比賽日的場次（最多三場）＋「設定主隊」
+// 場地。預告版裡只是預計的場地，後面加「（預計）」
+const obField = g => g.field ? escapeHtml(g.field) + (g.fieldTbc ? '（預計）' : '') : '';
+
+// 第三格：有主隊 → 主隊的開季（兩場）；沒設主隊 → 開幕戰之後第一個比賽日的場次（最多三場）＋「設定主隊」。
+// 有主隊、但資料裡還排不出主隊的場次（預告版手動那份沒抄到）時，也列第一個比賽日，只是不放「設定主隊」
 function obMineZone(pre, mine) {
   const short = t => TEAM_SHORT[t] || t;
   const md = g => poMd(g.date) + '（' + g.dayName + '）';
-  if (mine) {
-    const rows = openerTeamPicks(mine, pre).map(p => {
+  const fav = g => pre.preview ? '' : obFavBtn(g);   // 預告版沒有場次編號，不能收藏
+  const picks = mine ? openerTeamPicks(mine, pre) : [];
+  if (picks.length) {
+    const rows = picks.map(p => {
       const g = p.g, opp = g.visitor === mine ? g.home : g.visitor;
       return '<div class="ob-row"><span class="lab">' + p.lab + '</span><b>' + md(g) + '</b>' +
         '<span class="d">' + (TEAM_LOGO[opp] ? '<img src="' + TEAM_LOGO[opp] + '" alt="">' : '') +
-          '<span>' + (g.home === mine ? 'vs ' : '@ ') + short(opp) + (g.field ? ' · ' + escapeHtml(g.field) : '') + '</span></span>' +
-        obFavBtn(g) + '</div>';
+          '<span>' + (g.home === mine ? 'vs ' : '@ ') + short(opp) + (g.field ? ' · ' + obField(g) : '') + '</span></span>' +
+        fav(g) + '</div>';
     }).join('');
     return '<div class="ob-zone ob-mine"><div class="ob-k">' + short(mine) + '的開季</div>' + rows + '</div>';
   }
@@ -3531,10 +3558,16 @@ function obMineZone(pre, mine) {
   const wk = rest.length ? rest.filter(g => g.date === rest[0].date).slice(0, 3) : [];
   const head = wk.length ? (wk[0].isWE ? '開幕週末' : '開幕週') + ' · ' + md(wk[0]) : '開幕週';
   return '<div class="ob-zone ob-mine"><div class="ob-k ob-krow"><span>' + head + '</span>' +
-      '<button type="button" class="ob-setteam" data-main-action="setup">設定主隊</button></div>' +
+      (mine ? '' : '<button type="button" class="ob-setteam" data-main-action="setup">設定主隊</button>') + '</div>' +
     wk.map(g => '<div class="ob-row wk"><span class="d">' + obTeam(g.visitor, '<i>vs</i>') + obTeam(g.home) +
-      (g.field ? '<span class="v">' + escapeHtml(g.field) + '</span>' : '') + '</span>' + obFavBtn(g) + '</div>').join('') +
+      (g.field ? '<span class="v">' + obField(g) + '</span>' : '') + '</span>' + fav(g) + '</div>').join('') +
   '</div>';
+}
+
+// 預告版底下那一條：說明哪些還沒公布（只是說明，不能點）。手機放不下整句，畫面上只留中間那一句
+function obPreviewFoot(season) {
+  return '<div class="ob-foot ob-foot-note"><span class="k">' + season + ' 賽程</span><span class="t">' +
+    '<span class="ob-d">官方已公布日程對戰，</span>場地與開賽時間還沒公布<span class="ob-d">。完整賽程出來後，整個網站會換成 ' + season + '。</span></span></div>';
 }
 
 // 底下那一條「去年的你」：去年有打卡才出現，整條可以點，開「我的」那一季的球季回顧。
@@ -3554,18 +3587,22 @@ function obLastSeasonFoot() {
     '<span class="ob-go"><span class="ob-d">看 ' + ly + ' 球季回顧</span><svg class="ob-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>';
 }
 
+// 完整版和預告版共用。預告版（pre.preview = 下一季的年份）：標題帶年份、沒有收藏鈕，底下那一條換成賽程說明。
+// 資料只有開幕戰一筆時（預告版手動那份只填了開幕戰）不放第三格。
 function renderOpeningBoard(pre) {
   const mine = userState.profile.mainTeam;
   const o = pre.open;
+  const yr = pre.preview ? pre.preview + ' ' : '';
   const time = o.time && o.time !== '00:00' ? '<small>' + o.time + '</small>' : '';
-  return '<div class="ob ob-full' + (pre.days >= 100 ? ' ob-long' : '') + '"' + (mine ? ' style="--tc:' + getTeamColor(mine) + '"' : '') + '>' +
-    '<div class="ob-zone ob-cd"><div class="ob-k">' + (pre.days > 0 ? '距離開幕' : '開幕日') + '</div>' + obCount(pre.days) + '</div>' +
-    '<div class="ob-zone ob-open"><div class="ob-k">開幕戰' + obChip(mine, o.visitor, o.home) + '</div>' +
+  const solo = pre.games.length < 2;
+  return '<div class="ob ob-full' + (pre.preview ? ' ob-preview' : '') + (solo ? ' ob-solo' : '') + (pre.days >= 100 ? ' ob-long' : '') + '"' + (mine ? ' style="--tc:' + getTeamColor(mine) + '"' : '') + '>' +
+    '<div class="ob-zone ob-cd"><div class="ob-k">' + (pre.days > 0 ? '距離' + (yr && ' ' + yr) + '開幕' : yr + '開幕日') + '</div>' + obCount(pre.days) + '</div>' +
+    '<div class="ob-zone ob-open"><div class="ob-k">' + yr + '開幕戰' + obChip(mine, o.visitor, o.home) + '</div>' +
       '<div class="ob-date">' + poMd(o.date) + '（' + o.dayName + '）' + time + '</div>' +
       '<div class="ob-vs">' + obTeam(o.visitor, '<i>vs</i>') + obTeam(o.home) + '</div>' +
-      '<div class="ob-meta">' + (o.field ? escapeHtml(o.field) : '場地待公布') + '</div>' + obFavBtn(o) + '</div>' +
-    obMineZone(pre, mine) +
-    obLastSeasonFoot() +
+      '<div class="ob-meta">' + (obField(o) || '場地待公布') + '</div>' + (pre.preview ? '' : obFavBtn(o)) + '</div>' +
+    (solo ? '' : obMineZone(pre, mine)) +
+    (pre.preview ? obPreviewFoot(pre.preview) : obLastSeasonFoot()) +
   '</div>';
 }
 
