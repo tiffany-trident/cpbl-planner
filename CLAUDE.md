@@ -19,7 +19,8 @@
 | 現有功能清單 | [docs/features.md](docs/features.md) |
 | 資料來源 / API / RAW_DATA 格式 | [docs/data-source.md](docs/data-source.md) |
 | 自動更新 / 部署方案 | [docs/scoreupdate.md](docs/scoreupdate.md) / [docs/scoreupdate-history.md](docs/scoreupdate-history.md) |
-| 換季（切到新球季、每季資料存放、國定假日更新） | [docs/season-rollover.md](docs/season-rollover.md) |
+| 換季（切到新球季、每季資料存放、國定假日更新、切換前手動填的開幕預告 `NEXT_OPENER`） | [docs/season-rollover.md](docs/season-rollover.md) |
+| 開幕看板（休賽期的預告版、切到新球季後的完整版） | [docs/features.md](docs/features.md)「下一季開幕預告」「開幕看板」段；視覺稿 `design/season-2027-preview.html` |
 | 天氣預報 | [docs/weather.md](docs/weather.md) |
 | 賽事記錄 | [docs/briefings.md](docs/briefings.md) |
 | Box 單場戰績頁（點卡片開 #box=NNN） | [docs/box.md](docs/box.md) |
